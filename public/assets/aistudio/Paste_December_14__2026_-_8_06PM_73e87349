@@ -1,0 +1,1423 @@
+# LOOKOUT – COMPLETE PROFESSIONAL POST-PRODUCTION SOFTWARE UPGRADE
+
+## MASTER ENGINEERING INSTRUCTION
+
+Upgrade the existing LOOKOUT application into a professional-grade video editing, visual effects, colour grading and audio post-production software.
+
+Use Adobe Premiere Pro, Adobe After Effects, DaVinci Resolve, Blackmagic Fusion and Foundry Nuke as professional workflow and engineering benchmarks.
+
+This is a major upgrade of the existing application, not a new project.
+
+**MOST IMPORTANT REQUIREMENT:**
+Every feature must work through its actual processing engine. Do not create visual-only controls, placeholder effects, simulated functionality or buttons that do not perform their intended operations.
+
+The objective is to achieve professional-level functionality, precision, reliability, responsiveness and rendering quality.
+
+---
+
+# 1. PROJECT ANALYSIS AND PRESERVATION
+
+Before modifying anything:
+
+1. Analyse the complete existing source code.
+2. Understand the existing workspace architecture.
+3. Inspect the editing engine, composition engine, rendering pipeline and GPU backend.
+4. Inspect shapes, masking, rotoscoping, tracking and layer implementations.
+5. Identify incomplete algorithms, duplicated processing, performance bottlenecks and disconnected components.
+6. Identify existing features that work correctly and preserve them.
+7. Upgrade existing implementations wherever possible instead of unnecessarily replacing them.
+
+Do not break:
+- Existing project files.
+- Media imports.
+- Timeline operations.
+- Existing keyboard shortcuts.
+- Undo/redo.
+- Existing workspace navigation.
+- Existing rendering functionality.
+- Project saving and restoration.
+
+Remove the unnecessary Manual Presets interface and the unused Lab interfaces, including the associated navigation entries, workspace routing, obsolete components and redundant code.
+
+Do not remove useful engines or functionality simply because their dedicated interface is being removed.
+
+Keep the following primary workspaces:
+
+1. Media
+2. Edit
+3. VFX
+4. Colour
+5. Audio
+6. Deliver
+
+Each workspace must have its own dedicated professional interface, tools, panels, inspectors and workflow.
+
+---
+
+# 2. WORKSPACE ARCHITECTURE
+
+Every interface must be designed around its actual purpose.
+
+Do not duplicate complete processing engines between workspaces.
+
+Instead, implement shared underlying engines with different contextual interfaces.
+
+For example:
+- Edit and VFX can use the same masking engine.
+- Edit and VFX can use the same rotoscoping engine.
+- Edit and VFX can use the same tracking engine.
+- Edit and VFX can share the same shape engine.
+- Colour and Edit can share colour-processing algorithms.
+- Audio and Edit can share audio playback and routing infrastructure.
+
+However, their interfaces, available controls and complexity should be appropriate to their respective workflows.
+
+A professional editor should not have to navigate through unnecessary controls to perform a simple operation.
+
+---
+
+# 3. EDIT INTERFACE – PROFESSIONAL MULTITRACK VIDEO EDITING
+
+The Edit interface is the primary video editing workspace.
+
+Its purpose is to assemble multiple shots, arrange clips, perform precision editing, apply effects, create titles, manage transitions and complete the main editing process.
+
+Use Adobe Premiere Pro and DaVinci Resolve editing workflows as benchmarks.
+
+## 3.1 Advanced timeline
+
+Implement a professional multitrack timeline.
+
+Requirements:
+
+- Multiple video tracks.
+- Multiple audio tracks.
+- Independent track controls.
+- Unlimited practical clip arrangement.
+- Drag-and-drop clip placement.
+- Clip splitting and precision trimming.
+- Ripple, roll, slip and slide editing.
+- J-cut and L-cut editing.
+- Track locking, muting and disabling.
+- Track targeting and selection.
+- Snapping and magnetic editing.
+- Frame-accurate editing.
+- Waveform and thumbnail generation.
+- Timeline zoom and navigation.
+- Nested sequences.
+- Compound clips.
+- Multicam editing.
+- Proxy media support.
+- Audio/video synchronisation.
+- Clip grouping and linking.
+
+The timeline must accommodate multiple clips simultaneously without excessive congestion.
+
+Do not allocate unnecessarily large vertical spaces to individual clips. Provide compact, balanced and expanded timeline layouts.
+
+## 3.2 Basic professional effects
+
+The Edit interface should provide frequently used effects without requiring the user to enter VFX.
+
+Include:
+
+- Position, scale, rotation and anchor point.
+- Opacity.
+- Crop and transform.
+- Speed and reverse playback.
+- Stabilisation.
+- Basic blur and sharpen.
+- Glow and shadow.
+- Basic distortion.
+- Colour adjustment.
+- Blend modes.
+- Basic compositing.
+- Keyframes and easing.
+- Motion interpolation.
+
+Every effect must have:
+- Adjustable parameters.
+- Real-time preview.
+- Keyframe animation.
+- Enable/disable controls.
+- Effect stacking.
+- Reset and bypass.
+- Undo/redo.
+- Preset saving where appropriate.
+
+## 3.3 Transitions
+
+Implement a professional transition engine.
+
+Include:
+- Cross dissolve.
+- Dip to colour.
+- Fade in/out.
+- Wipes.
+- Iris transitions.
+- Push and slide.
+- Zoom transitions.
+- Blur transitions.
+- Directional transitions.
+- Light transitions.
+- Distortion transitions.
+- Custom transitions.
+
+Transitions must be adjustable, frame-accurate and compatible with different clip lengths and frame rates.
+
+## 3.4 Titles and text
+
+Create a professional title editor.
+
+Include:
+- Font family and weight.
+- Font size and colour.
+- Alignment and spacing.
+- Stroke and outline.
+- Background and shadow.
+- Gradient fills.
+- Position and transformation.
+- Text animation.
+- Keyframes.
+- Basic reveal animations.
+- Fade in/out.
+- Slide in/out.
+- Scale and rotation.
+- Text presets.
+
+Simple titles must be created entirely inside Edit.
+
+Example: A red title appearing with a smooth fade-in should not require entering VFX.
+
+Complex particle-based titles, 3D text and physics-based title animations must be created in VFX.
+
+## 3.5 Masking and rotoscoping in Edit
+
+Provide contextual versions of the shared professional mask and roto engines.
+
+Include:
+- Rectangle and ellipse masks.
+- Polygon masks.
+- Bezier masks.
+- Freehand masks.
+- Mask tracking.
+- Feathering.
+- Expansion and contraction.
+- Inversion.
+- Add, subtract and intersect.
+- Roto contour editing.
+- Matte preview.
+- Object tracking.
+
+The user should be able to isolate an area, apply an effect and track the mask without leaving Edit.
+
+Do not expose every advanced VFX parameter in this workspace.
+
+---
+
+# 4. VFX INTERFACE – PROFESSIONAL VISUAL EFFECTS CREATION
+
+This is one of the most important workspaces in LOOKOUT.
+
+VFX must be a complete environment for creating original visual effects, not simply a collection of ready-made effects.
+
+Use After Effects, Fusion and Nuke as benchmarks.
+
+Users should be able to build an effect from scratch, control its behaviour, render it and save it as a reusable VFX preset.
+
+## 4.1 VFX workspace layout
+
+Create a dedicated VFX interface containing:
+
+- Composition viewer.
+- Node graph.
+- Layer and object hierarchy.
+- Timeline and keyframe editor.
+- Inspector.
+- Asset and material browser.
+- Particle controls.
+- Physics controls.
+- Camera and lighting controls.
+- Mask and roto controls.
+- Render settings.
+- Preset library.
+
+The interface must dynamically adapt to the selected node or object.
+
+Do not display all controls simultaneously.
+
+Use context-sensitive inspectors, tabs, expandable sections, sliders, numeric inputs and node-specific controls.
+
+## 4.2 Node-based VFX architecture
+
+Implement a fully functional node-based system.
+
+Provide categories such as:
+
+**Input and footage**
+- Media input.
+- Image sequence.
+- Video input.
+- Solid.
+- Text.
+- Shape.
+- Camera.
+- Light.
+
+**Compositing**
+- Merge.
+- Alpha.
+- Matte.
+- Mask.
+- Transform.
+- Blend.
+- Roto.
+- Track.
+
+**Particles**
+- Particle emitter.
+- Particle generator.
+- Particle renderer.
+- Particle forces.
+- Particle collision.
+- Particle turbulence.
+- Particle trails.
+- Particle instancing.
+
+**Physics**
+- Gravity.
+- Mass.
+- Velocity.
+- Acceleration.
+- Collision.
+- Friction.
+- Drag.
+- Elasticity.
+- Viscosity.
+- Force fields.
+- Rigid body.
+- Soft body.
+- Cloth.
+- Fluid simulation.
+
+**Materials and textures**
+- Noise.
+- Procedural textures.
+- Surface materials.
+- Metal.
+- Glass.
+- Emission.
+- Roughness.
+- Reflection.
+- Refraction.
+- Displacement.
+- Normal maps.
+
+**Mathematics and controls**
+- Add.
+- Subtract.
+- Multiply.
+- Divide.
+- Clamp.
+- Remap.
+- Interpolate.
+- Random.
+- Expression.
+- Value.
+- Vector.
+- Time.
+- Switch.
+- Mix.
+
+**Lighting and optical effects**
+- Glow.
+- Lens flare.
+- Light rays.
+- Volumetric lighting.
+- Bloom.
+- Shadow.
+- Reflection.
+- Refraction.
+- Depth of field.
+
+**Output**
+- Composite.
+- Render.
+- Export.
+- Cache.
+- Preset output.
+
+Every node must have working inputs, outputs, parameters, connection validation and actual processing logic.
+
+Implement:
+- Node connections.
+- Multiple inputs.
+- Grouped nodes.
+- Rerouting.
+- Node bypass.
+- Node duplication.
+- Node organisation.
+- Graph evaluation.
+- Dependency tracking.
+- Circular dependency prevention.
+- Node caching.
+- Graph serialization.
+
+Use sliders and direct controls for ordinary values. Use nodes for complex relationships, mathematical operations, procedural effects, physics and compositing.
+
+## 4.3 2D, 2.5D and 3D systems
+
+Provide three distinct working environments.
+
+### 2D
+- Vector graphics.
+- Text animation.
+- 2D particles.
+- Shape animation.
+- 2D compositing.
+- 2D tracking.
+- 2D physics.
+
+### 2.5D
+- Depth layers.
+- Camera projections.
+- Parallax.
+- Depth-based lighting.
+- 2.5D particle systems.
+- Layer extrusion.
+- 3D camera movement through 2D planes.
+- Depth-based compositing.
+
+### 3D
+- 3D objects.
+- 3D text.
+- Mesh creation.
+- Solids.
+- Materials.
+- Cameras.
+- Lights.
+- Shadows.
+- Reflections.
+- Refractions.
+- Environment lighting.
+- Object transformations.
+- 3D tracking.
+- Camera projection.
+- 3D compositing.
+
+Support perspective and orthographic cameras, camera animation, depth of field and physically meaningful lighting.
+
+## 4.4 Advanced particle system
+
+Build a complete particle simulation engine.
+
+Include:
+- Particle emission.
+- Birth rate.
+- Particle lifetime.
+- Initial velocity.
+- Direction.
+- Randomness.
+- Particle size.
+- Scale over lifetime.
+- Colour over lifetime.
+- Opacity over lifetime.
+- Rotation.
+- Turbulence.
+- Gravity.
+- Wind.
+- Vortex.
+- Attraction and repulsion.
+- Collision.
+- Deflection.
+- Trails.
+- Instancing.
+- Particle inheritance.
+- Particle-to-mesh conversion.
+- Particle rendering.
+
+Support millions of particles where hardware and simulation complexity permit, using GPU simulation, adaptive quality and memory budgeting.
+
+## 4.5 Physics simulation
+
+Implement real simulation rather than visually approximated movement.
+
+Include:
+- Rigid-body dynamics.
+- Soft-body simulation.
+- Cloth.
+- Particle collision.
+- Fluid simulation.
+- Gas and smoke simulation.
+- Liquid simulation.
+- Viscosity.
+- Surface tension.
+- Buoyancy.
+- Gravity.
+- Wind.
+- Friction.
+- Collision meshes.
+- Force fields.
+
+Use appropriate simulation solvers for each domain.
+
+Physics should support:
+- Adjustable quality.
+- Simulation caching.
+- Deterministic playback where possible.
+- Bake and rebake.
+- Timeline synchronisation.
+- Simulation reset.
+- Frame-range simulation.
+- Persistent cache storage.
+
+Do not use one simplified particle algorithm as a substitute for fluid, smoke, rigid-body and soft-body solvers.
+
+## 4.6 Keying and rotoscoping
+
+Implement:
+- Chroma key.
+- Luma key.
+- Colour difference keying.
+- Matte extraction.
+- Spill suppression.
+- Edge refinement.
+- Hair refinement.
+- Motion blur preservation.
+- Alpha processing.
+- Matte combination.
+- Advanced Bezier roto.
+- B-Spline contours.
+- Tracking and propagation.
+- Occlusion handling.
+
+## 4.7 Motion tracking
+
+Include:
+- Point tracking.
+- Planar tracking.
+- Surface tracking.
+- Camera tracking.
+- 3D camera solving.
+- Object tracking.
+- Motion stabilisation.
+- Track export.
+- Track-to-camera integration.
+- Track-to-particle integration.
+
+Tracking data must be reusable by text, shapes, particles, lights, masks and 3D objects.
+
+## 4.8 Professional lighting and optical effects
+
+Include:
+- Point lights.
+- Spotlights.
+- Directional lights.
+- Area lights.
+- Environment lights.
+- Volumetric lighting.
+- Contact shadows.
+- Soft shadows.
+- Reflection.
+- Refraction.
+- Fresnel effects.
+- Optical flares.
+- Lens dirt.
+- Bloom.
+- Glow.
+- God rays.
+- Light scattering.
+
+Implement physically meaningful material and lighting interactions where the rendering method supports them.
+
+## 4.9 Advanced 3D titles
+
+VFX must support cinematic title creation.
+
+Include:
+- 3D typography.
+- Extrusion.
+- Bevel.
+- Metallic surfaces.
+- Glass surfaces.
+- Emission.
+- Reflection.
+- Refraction.
+- Particle-based text.
+- Text-to-particle conversion.
+- Particle-to-text formation.
+- Explosive text.
+- Text disintegration.
+- Physics-driven text.
+- Camera animation.
+- Lighting animation.
+- Motion blur.
+
+Example:
+
+A car explodes and the particles produced by the explosion subsequently assemble into a cinematic title.
+
+The particles must retain their spatial movement and interact with the title formation. The title must support its own materials, lighting, shadows and reflections.
+
+## 4.10 Reusable VFX preset creation
+
+Users must be able to save their own creations as reusable effects.
+
+Implement a professional VFX preset library.
+
+Each saved preset must store:
+- Node graph.
+- Parameters.
+- Animation curves.
+- Keyframes.
+- Materials.
+- Particle settings.
+- Physics settings.
+- Text settings.
+- Dependencies.
+- Required assets.
+- Preview thumbnail.
+- Version information.
+
+Provide:
+- Save as preset.
+- Update preset.
+- Duplicate.
+- Rename.
+- Delete.
+- Categorise.
+- Search.
+- Preview.
+- Import and export.
+- Dependency checking.
+
+Presets must be reusable across different projects without breaking their node connections or dependencies.
+
+### VFX-to-Edit integration
+
+Every successfully saved and compatible VFX preset must appear in the Edit interface's VFX effects browser.
+
+The user should be able to drag the preset onto a clip or title.
+
+Expose appropriate controls in Edit without exposing the entire node graph.
+
+Provide an option to open the effect in VFX for advanced modifications.
+
+Changes to a preset must not silently modify existing projects. Use versioned presets and explicit update controls.
+
+---
+
+# 5. COLOUR INTERFACE – PROFESSIONAL COLOUR GRADING
+
+The Colour interface must be a dedicated professional colour grading environment.
+
+Use DaVinci Resolve as the primary benchmark.
+
+Its objective is to create consistent, cinematic and technically accurate colour across all shots in a scene or project.
+
+## 5.1 Colour workspace layout
+
+Provide:
+- Source viewer.
+- Reference viewer.
+- Node graph.
+- Primary colour controls.
+- Secondary isolation controls.
+- Curves.
+- Colour wheels.
+- Scopes.
+- LUT browser.
+- Gallery.
+- Shot comparison.
+- Inspector.
+
+## 5.2 Primary colour and tonal tools
+
+Implement:
+- Lift.
+- Gamma.
+- Gain.
+- Offset.
+- Contrast.
+- Pivot.
+- Exposure.
+- Temperature.
+- Tint.
+- Saturation.
+- Vibrance.
+- Highlights.
+- Shadows.
+- Whites.
+- Blacks.
+- Midtone detail.
+
+All controls must work through actual colour-processing algorithms.
+
+## 5.3 Curves and colour manipulation
+
+Include:
+- Master RGB curve.
+- Individual RGB curves.
+- Hue vs Hue.
+- Hue vs Saturation.
+- Hue vs Luminance.
+- Luminance vs Saturation.
+- Saturation vs Saturation.
+- Custom curves.
+- Colour warper.
+- Colour wrapping.
+- Colour remapping.
+
+Provide accurate curve interaction, point editing, interpolation and reset controls.
+
+## 5.4 Secondary isolation
+
+Include:
+- Qualifier selection.
+- Hue range.
+- Saturation range.
+- Luminance range.
+- HSL selection.
+- Power windows.
+- Mask combination.
+- Tracking.
+- Matte refinement.
+- Blur and clean black/white.
+- Spill suppression.
+
+Allow multiple secondary corrections in a single grading node graph.
+
+## 5.5 Spatial, texture and detail tools
+
+Include:
+- Sharpen.
+- Blur.
+- Noise reduction.
+- Film grain.
+- Texture.
+- Midtone detail.
+- Glow.
+- Halation.
+- Vignette.
+- Chromatic aberration.
+- Lens correction.
+- Spatial masking.
+- Detail recovery.
+
+## 5.6 LUT and grading preset management
+
+Support:
+- Import LUTs.
+- Export LUTs.
+- 3D LUTs.
+- LUT intensity.
+- LUT bypass.
+- LUT comparison.
+- Custom grading presets.
+- Shared grading presets.
+- Node graph saving.
+- Shot-to-shot grading transfer.
+
+A user must be able to grade one shot, save the complete grade and apply it to multiple shots.
+
+Provide independent adjustments after applying a shared grade.
+
+## 5.7 Colour management
+
+Implement professional colour management.
+
+Include:
+- Input colour space.
+- Output colour space.
+- Transfer functions.
+- Gamma.
+- Primaries.
+- White point.
+- Rec.709.
+- Rec.2020.
+- sRGB.
+- ACES workflows where supported.
+- Log footage decoding.
+- HDR workflows.
+- Bit-depth management.
+- Working colour space.
+- Display transforms.
+
+Use a consistent colour pipeline and prevent accidental double transforms.
+
+## 5.8 Scopes
+
+Include:
+- Waveform.
+- RGB parade.
+- Vectorscope.
+- Histogram.
+- CIE chromaticity.
+- False colour.
+- Skin-tone reference.
+
+Scopes must display data from the actual processed image, not decorative or simulated readings.
+
+## 5.9 Shot matching
+
+Implement:
+- Split-screen comparison.
+- Reference stills.
+- Gallery.
+- Previous/next shot comparison.
+- Grade copying.
+- Grade versioning.
+- Scene-based organisation.
+- Group grading.
+- Automatic shot metadata comparison.
+
+The same grade must remain consistent across different shots while allowing shot-specific corrections.
+
+---
+
+# 6. AUDIO INTERFACE – PROFESSIONAL AUDIO POST-PRODUCTION
+
+The Audio workspace must be a dedicated professional audio editing, mixing and sound design environment.
+
+Use professional DAW workflows and DaVinci Resolve Fairlight as benchmarks.
+
+## 6.1 Audio workspace layout
+
+Provide:
+- Multitrack audio timeline.
+- Mixer.
+- Channel strips.
+- Effects rack.
+- Equaliser.
+- Dynamics.
+- Routing.
+- Automation editor.
+- Loudness meters.
+- Spectrum analyser.
+- Waveform display.
+- Surround and spatial audio controls.
+
+## 6.2 Equalisation and spectral shaping
+
+Implement:
+- Parametric EQ.
+- Graphic EQ.
+- High-pass filter.
+- Low-pass filter.
+- Band-pass filter.
+- Notch filter.
+- Shelving filters.
+- Dynamic EQ.
+- Frequency analyser.
+- Spectral editing.
+- Resonance control.
+
+## 6.3 Dynamics processing
+
+Include:
+- Compressor.
+- Multiband compressor.
+- Limiter.
+- Expander.
+- Gate.
+- De-esser.
+- Transient shaper.
+- Sidechain compression.
+- Envelope controls.
+
+## 6.4 Audio restoration
+
+Include:
+- Noise reduction.
+- Hum removal.
+- Click and pop removal.
+- De-reverberation.
+- Spectral repair.
+- Wind noise reduction.
+- Clipping repair.
+- Voice isolation where supported by deterministic processing.
+
+## 6.5 Spatial audio, reverb and panning
+
+Include:
+- Stereo panning.
+- Surround panning.
+- 3D positioning.
+- Reverb.
+- Room simulation.
+- Delay.
+- Echo.
+- Stereo width.
+- Binaural monitoring.
+- Spatial automation.
+- Distance-based attenuation.
+
+## 6.6 Mixing, routing and automation
+
+Include:
+- Audio buses.
+- Subgroups.
+- Sends and returns.
+- Insert effects.
+- Sidechain routing.
+- Track automation.
+- Volume automation.
+- Pan automation.
+- Effect automation.
+- Mute and solo.
+- Group mixing.
+- Master bus.
+
+## 6.7 Metering and broadcast compliance
+
+Include:
+- Peak meter.
+- True peak.
+- RMS.
+- LUFS integrated.
+- LUFS short-term.
+- LUFS momentary.
+- Loudness range.
+- Phase correlation.
+- Stereo analysis.
+- Clipping detection.
+- Broadcast loudness targets.
+- Export compliance reports.
+
+Support common sample rates and bit depths, and maintain accurate audio synchronisation with the video timeline.
+
+## 6.8 Sound design integration
+
+Users must be able to combine audio with VFX.
+
+For example, when a car explosion occurs:
+- Explosion sound.
+- Low-frequency impact.
+- Debris sounds.
+- Metal deformation.
+- Fire and smoke ambience.
+- Reverb.
+- Spatial movement.
+
+The sound effects must be synchronised to the VFX animation and timeline.
+
+Do not automatically generate audio from visual events unless the user explicitly configures such a workflow.
+
+---
+
+# 7. SHARED PROFESSIONAL PROCESSING ENGINES
+
+Create shared engines that are accessible from the appropriate interfaces.
+
+## Shared systems
+
+1. Shape and vector engine.
+2. Mask and matte engine.
+3. Rotoscoping engine.
+4. Motion tracking engine.
+5. Transform engine.
+6. Keyframe and animation engine.
+7. Compositing engine.
+8. Effects engine.
+9. Colour-processing engine.
+10. Particle engine.
+11. Physics engine.
+12. Camera and lighting engine.
+13. Audio processing engine.
+
+Every engine must expose stable APIs and consistent project data structures.
+
+A mask created in Edit must remain editable in VFX.
+
+A roto matte created in VFX must be usable by the Colour interface.
+
+A shape created in VFX must be exportable as a reusable asset.
+
+A grading preset created in Colour must be reusable across multiple Edit clips.
+
+Do not create separate incompatible implementations of the same feature.
+
+---
+
+# 8. LAYER AND COMPOSITION SYSTEM
+
+Implement a professional layer and composition architecture across the application.
+
+Different workspaces must have different layer presentations according to their purpose.
+
+### Edit
+- Compact multitrack video and audio tracks.
+- Clip-level effects.
+- Track organisation.
+- Linked media.
+- Adjustment layers.
+- Compound clips.
+
+### VFX
+- Hierarchical layers.
+- Nested compositions.
+- 2D/3D objects.
+- Parent-child relationships.
+- Masks and mattes.
+- Particle systems.
+- Cameras and lights.
+- Effect stacks.
+- Node connections.
+
+### Colour
+- Node-based grading layers.
+- Serial and parallel nodes.
+- Shared corrections.
+- Group grades.
+- Power windows.
+
+### Audio
+- Audio tracks.
+- Buses.
+- Groups.
+- Sends.
+- Inserts.
+- Automation lanes.
+
+Ensure correct:
+- Blend modes.
+- Opacity.
+- Visibility.
+- Locking.
+- Solo.
+- Parenting.
+- Group transformations.
+- Track mattes.
+- Alpha operations.
+- Nested composition.
+- Undo/redo.
+- Serialization.
+
+---
+
+# 9. CORE ENGINE – PERFORMANCE AND STABILITY
+
+This is a critical requirement.
+
+The application must remain responsive when multiple demanding effects are active.
+
+Do not attempt to solve performance problems through UI simplification alone.
+
+Upgrade the actual processing and rendering architecture.
+
+## 9.1 Unified rendering pipeline
+
+Implement a unified GPU-aware rendering pipeline.
+
+Use:
+- WebGPU compute.
+- GPU texture processing.
+- GPU compositing.
+- GPU mask rasterisation.
+- GPU vector rendering.
+- GPU particle simulation.
+- GPU effects.
+- GPU colour processing.
+- Hardware-accelerated video decoding and encoding where supported.
+
+Maintain a CPU fallback for unsupported hardware and operations.
+
+Do not unnecessarily move data between CPU and GPU.
+
+## 9.2 Render graph
+
+Implement dependency-aware render graphs.
+
+Each operation must have:
+- Inputs.
+- Outputs.
+- Dependencies.
+- Processing state.
+- Cache identity.
+- Invalidation rules.
+- Execution priority.
+
+Only recompute affected parts of the composition.
+
+A small mask adjustment must not force the entire project to be reprocessed unnecessarily.
+
+## 9.3 Caching
+
+Create dedicated caches for:
+- Decoded media.
+- Video frames.
+- Thumbnails.
+- Audio waveforms.
+- Masks.
+- Roto data.
+- Tracking data.
+- Shapes.
+- Effects.
+- Particles.
+- Physics simulations.
+- Composite frames.
+
+Implement cache invalidation, eviction and memory limits.
+
+## 9.4 Parallel processing
+
+Use dedicated workers for:
+- Media decoding.
+- Background rendering.
+- Tracking.
+- Matte generation.
+- Audio waveform generation.
+- Physics simulation.
+- Thumbnail creation.
+- Cache preparation.
+
+Never perform long-running processing on the main UI thread.
+
+## 9.5 Adaptive playback
+
+Implement adaptive playback quality.
+
+When the system approaches its frame-time budget:
+- Reduce preview resolution.
+- Use cached frames.
+- Defer nonessential background processing.
+- Adjust preview effect quality.
+- Prioritise timeline playback.
+
+Restore full quality when the system has sufficient resources.
+
+Final exports must always use the configured full-resolution render settings.
+
+## 9.6 Memory management
+
+Implement:
+- GPU memory budgeting.
+- Texture pooling.
+- Resource reuse.
+- Automatic cache eviction.
+- Reference counting.
+- Disposal of unused resources.
+- Worker cancellation.
+- Device-loss recovery.
+- Memory leak detection.
+
+Avoid unnecessary memory duplication when working with high-resolution footage.
+
+## 9.7 Rendering quality
+
+Support professional rendering workflows:
+- High-resolution compositions.
+- High bit-depth processing.
+- Linear-light compositing where appropriate.
+- Consistent colour management.
+- Motion blur.
+- Anti-aliasing.
+- Alpha preservation.
+- High-quality resampling.
+- Professional export codecs and formats.
+- Audio/video synchronisation.
+
+Do not sacrifice final rendering quality to achieve fast preview playback.
+
+---
+
+# 10. USER INTERFACE AND WORKFLOW DESIGN
+
+The existing interfaces must evolve according to their new capabilities.
+
+Do not replace the complete existing design without reason.
+
+Maintain LOOKOUT's professional graphite visual identity.
+
+Design direction:
+- Dark graphite background.
+- Subtle liquid-glass and frost-glass elements.
+- Curved navigation panels.
+- Professional neutral colours.
+- Clear visual hierarchy.
+- Minimal unnecessary borders.
+- Smooth animations.
+- Context-sensitive inspectors.
+- Resizable panels.
+- Dockable panels.
+- Expandable tool sections.
+- Customisable workspace layouts.
+
+Each workspace must have a different information architecture.
+
+Do not force identical panels and navigation structures into every interface.
+
+### Edit
+Prioritise the timeline, media viewer, media browser, compact effects inspector and multitrack editing.
+
+### VFX
+Prioritise the composition viewer, node graph, layer hierarchy, animation timeline, asset browser and contextual inspector.
+
+### Colour
+Prioritise the viewer, node graph, scopes, colour wheels, curves and grading controls.
+
+### Audio
+Prioritise the multitrack timeline, mixer, channel strips, effects rack and meters.
+
+The interface must remain responsive while background processing is active.
+
+---
+
+# 11. REAL-WORLD WORKFLOW VALIDATION
+
+Validate the application using complete post-production scenarios.
+
+### Scenario A – Ordinary scene editing
+
+A scene contains multiple shots.
+
+The user must be able to:
+1. Import footage.
+2. Arrange multiple shots.
+3. Trim and synchronise clips.
+4. Add transitions.
+5. Add titles.
+6. Apply basic effects.
+7. Create and animate masks.
+8. Preview the complete scene.
+9. Export the scene.
+
+All operations must work in Edit without unnecessary workspace switching.
+
+### Scenario B – Consistent colour grading
+
+A scene contains 20 shots.
+
+1. Open Colour.
+2. Grade the first shot.
+3. Save the grade as a reusable preset.
+4. Apply the same grade to selected shots.
+5. Modify individual shots where necessary.
+6. Compare the shots using scopes and reference images.
+7. Preserve consistent colour across the scene.
+
+### Scenario C – Car explosion VFX
+
+A scene contains a car, but the explosion needs to be created.
+
+1. Send the selected shot to VFX.
+2. Track the car and scene.
+3. Create a particle-based explosion.
+4. Add rigid-body debris.
+5. Create fire, smoke and gas simulations.
+6. Configure gravity, velocity, turbulence and collisions.
+7. Add lighting, shadows, reflections and glow.
+8. Composite the effect with the original footage.
+9. Refine the edges and matte.
+10. Preview the complete shot.
+11. Save the VFX as a reusable preset if appropriate.
+12. Return the finished composition to Edit.
+
+The explosion must be synchronised with the original footage and must not be a pre-rendered animation pretending to be a simulation.
+
+### Scenario D – Particle-based cinematic title
+
+After the car explodes, the title must form from the particles.
+
+1. Create the title in VFX.
+2. Convert the text into a particle emission source.
+3. Use the explosion debris as the source of particle motion where configured.
+4. Simulate the particles.
+5. Guide the particles towards the title geometry.
+6. Add camera movement.
+7. Add reflections, lighting, shadows and glow.
+8. Animate the final title reveal.
+9. Save it as a reusable VFX preset.
+10. Make the preset available in Edit.
+
+### Scenario E – Professional audio post-production
+
+1. Open Audio.
+2. Import the background music.
+3. Add explosion sound effects.
+4. Create audio tracks and buses.
+5. Apply EQ and dynamics.
+6. Configure reverb and spatial panning.
+7. Automate volume and effects.
+8. Synchronise the explosion impact with the video.
+9. Measure loudness and true peak.
+10. Export the final mix.
+
+All five scenarios must be tested as integrated workflows.
+
+---
+
+# 12. TESTING AND ACCEPTANCE REQUIREMENTS
+
+Do not mark a feature complete merely because its controls appear in the interface.
+
+Every feature must pass functional, visual, performance and integration tests.
+
+Test:
+- Multiple simultaneous clips.
+- Complex compositions.
+- Nested layers.
+- Multiple masks.
+- Multiple roto objects.
+- Complex vector shapes.
+- Particle simulations.
+- Physics simulations.
+- High-resolution footage.
+- Long timelines.
+- Multiple VFX nodes.
+- Colour grading on multiple shots.
+- Audio processing with multiple tracks.
+- Undo/redo during processing.
+- Project save and restoration.
+- Export and rendering.
+
+Performance targets:
+
+- Maintain 30/60 FPS playback where the hardware and project complexity permit.
+- Keep UI interactions responsive during playback.
+- Avoid blocking the main thread.
+- Use adaptive preview quality.
+- Prevent GPU memory exhaustion.
+- Avoid unnecessary full-frame recomputation.
+- Ensure stable export without frame corruption.
+- Ensure consistent audio/video synchronisation.
+
+Use performance telemetry to identify:
+- Frame drops.
+- GPU processing time.
+- CPU processing time.
+- Memory consumption.
+- Cache hit rate.
+- Render queue status.
+- Worker utilisation.
+
+Do not claim that the software is lag-free without testing it under representative workloads.
+
+---
+
+# 13. IMPLEMENTATION RULES
+
+Follow these rules throughout development.
+
+1. Work with the existing project architecture.
+2. Do not replace working components unnecessarily.
+3. Do not remove existing functionality outside the explicitly requested removals.
+4. Do not create decorative or non-functional controls.
+5. Do not simulate advanced physics with simple animations.
+6. Do not describe CPU-only processing as GPU accelerated.
+7. Do not use pre-rendered clips as substitutes for editable VFX systems.
+8. Do not duplicate shared engines.
+9. Do not compromise final render quality for preview performance.
+10. Do not block the main UI thread.
+11. Do not break existing projects.
+12. Do not silently overwrite user-created presets.
+13. Do not add AI services or model integrations in this upgrade.
+14. Use deterministic, testable algorithms for the initial implementation.
+15. Keep advanced processing modules replaceable and extensible.
+
+If a feature requires a new solver, rendering backend, codec integration or external library, evaluate the compatibility, licence, performance and deployment implications before integration.
+
+Do not implement a superficial substitute if the required functionality cannot be achieved with the current architecture.
+
+---
+
+# 14. DEVELOPMENT EXECUTION STRATEGY
+
+Implement the upgrade in controlled stages.
+
+**Stage 1 – Audit and core architecture**
+- Analyse the complete source.
+- Resolve rendering bottlenecks.
+- Establish the shared composition graph.
+- Upgrade GPU/CPU coordination.
+- Improve memory and caching.
+
+**Stage 2 – Layer and composition engine**
+- Complete layer hierarchy.
+- Fix group compositing.
+- Implement track mattes.
+- Complete nested compositions.
+- Integrate shared masks and effects.
+
+**Stage 3 – Edit**
+- Complete multitrack editing.
+- Improve trimming and transitions.
+- Implement professional basic effects.
+- Complete title editing.
+- Integrate mask and roto workflows.
+
+**Stage 4 – VFX**
+- Complete node-based architecture.
+- Upgrade shape, mask and roto engines.
+- Implement tracking.
+- Implement particle simulation.
+- Implement physics and materials.
+- Implement 2D/2.5D/3D workflows.
+- Implement reusable VFX presets.
+
+**Stage 5 – Colour**
+- Complete primary and secondary grading.
+- Implement curves and colour warper.
+- Implement LUT workflows.
+- Implement colour management and scopes.
+- Implement shot matching.
+
+**Stage 6 – Audio**
+- Complete the professional mixer.
+- Implement EQ and dynamics.
+- Implement restoration.
+- Implement routing and automation.
+- Implement spatial audio and metering.
+
+**Stage 7 – Integration and testing**
+- Test all cross-workspace workflows.
+- Test large projects.
+- Benchmark GPU and CPU performance.
+- Fix memory leaks and frame drops.
+- Validate rendering quality.
+- Validate project compatibility.
+
+Do not start a new stage while critical architectural failures from the previous stage remain unresolved.
+
+---
+
+# FINAL DELIVERY REQUIREMENTS
+
+At the end of the upgrade, provide:
+
+1. Fully updated source code.
+2. Updated workspace interfaces.
+3. Working professional editing engines.
+4. Working VFX node and simulation systems.
+5. Updated colour and audio engines.
+6. Updated rendering and performance architecture.
+7. Working preset management.
+8. Automated unit and integration tests.
+9. Performance benchmark results.
+10. A list of completed features.
+11. A list of remaining limitations.
+12. Instructions for running and building the application.
+
+For every feature, report its status as:
+- Implemented and tested.
+- Implemented but not fully validated.
+- Partially implemented.
+- Not implemented.
+
+Do not mark incomplete functionality as complete.
+
+**ULTIMATE OBJECTIVE**
+
+LOOKOUT must become a unified professional post-production application where:
+
+- Edit handles complete video assembly and ordinary editing.
+- VFX handles original, complex and procedural visual effects.
+- Colour handles professional cinematic grading and colour management.
+- Audio handles complete sound editing, mixing and mastering.
+- Deliver handles reliable professional rendering.
+
+All workspaces must share a reliable composition and processing architecture.
+
+The application must support complex professional workflows without unnecessary lag, broken interactions, inaccurate processing, unstable playback or corrupted exports.
+
+Prioritise actual functionality, precision, rendering quality, stability and performance over adding more UI elements or feature names.

@@ -1,0 +1,1455 @@
+# LOOKOUT — PROFESSIONAL ENGINEERING TRANSFORMATION
+## Native Creative Engine, Performance, GPU Architecture, Interface and Professional Feature Control Systems
+
+### PRIMARY OBJECTIVE
+
+Transform the existing LOOKOUT application into a professional-grade, high-performance creative production environment capable of handling demanding cinematic editing, professional colour grading, visual effects, CGI, compositing, advanced audio production and high-quality media delivery.
+
+The objective is to establish an engineering foundation comparable in capability and architectural discipline to professional applications such as DaVinci Resolve, Adobe Premiere Pro, After Effects, Nuke and Blender.
+
+This is an engineering transformation, not merely a UI redesign or feature addition.
+
+Every interface must have its own specialised processing engine, appropriate controls, independent processing pipeline and integration with the unified project architecture.
+
+Do not replace functioning systems unnecessarily. Inspect the existing source code, identify what is already implemented, determine what is incomplete, and upgrade the existing architecture wherever possible.
+
+---
+
+# 1. PROGRAMMING LANGUAGES AND TECHNOLOGY ARCHITECTURE
+
+Establish a hybrid native and GPU-accelerated architecture.
+
+The application must use the following technologies according to their actual responsibilities.
+
+### 1.1 C++ — Native Creative Processing Engine
+
+Introduce C++20 or C++23 as the foundation for performance-critical creative processing.
+
+Develop dedicated native modules for:
+
+- Frame rendering and compositing.
+- Timeline processing.
+- Image-processing operations.
+- Advanced colour grading.
+- VFX processing.
+- CGI and 3D scene computation.
+- Geometry and voxel processing.
+- Masking and rotoscoping computation.
+- Audio DSP and real-time processing.
+- High-performance media pipelines.
+- Memory and resource management.
+
+Use modular C++ libraries rather than one enormous native engine.
+
+The C++ engine must expose well-defined APIs to the existing TypeScript application.
+
+### 1.2 CUDA — NVIDIA GPU Acceleration
+
+Introduce CUDA C++ for NVIDIA-specific compute workloads.
+
+Implement GPU kernels for:
+
+- Image transformations.
+- Colour calculations.
+- Compositing.
+- Denoising.
+- Optical flow.
+- Motion estimation.
+- Image reconstruction.
+- Voxel generation and processing.
+- Complex VFX computations.
+- AI-assisted image-processing operations where appropriate.
+
+Use asynchronous execution, stream management, event synchronization and efficient GPU memory management.
+
+Do not transfer image buffers repeatedly between CPU and GPU.
+
+### 1.3 Rust — Native System Infrastructure
+
+Retain the existing Rust and Tauri desktop architecture.
+
+Use Rust for:
+
+- Native desktop integration.
+- Project and filesystem operations.
+- Application lifecycle.
+- Resource coordination.
+- Secure plugin management.
+- Native IPC.
+- Background task management.
+- Crash recovery.
+- Application updates.
+
+Create a safe and maintainable communication layer between Rust and C++.
+
+### 1.4 TypeScript and React — Application Interface
+
+Retain TypeScript and React.
+
+Use them for:
+
+- Application UI.
+- Workspace navigation.
+- Timeline interactions.
+- Inspector controls.
+- Project management.
+- Parameter interfaces.
+- Interactive previews.
+- Application state and user interaction.
+
+Move performance-critical processing out of the main UI thread.
+
+### 1.5 Python — AI Processing Infrastructure
+
+Use Python for independent AI services and model orchestration.
+
+Responsibilities:
+
+- AI image and video generation.
+- Object detection.
+- Segmentation.
+- AI masking.
+- Rotoscoping assistance.
+- Object tracking.
+- Video restoration.
+- AI enhancement.
+- Scene reconstruction.
+- AI-assisted creative workflows.
+
+Use FastAPI or an appropriate service interface to connect AI processing with the native creative engine.
+
+Python must not become the bottleneck for real-time frame rendering.
+
+### 1.6 Shader Technologies
+
+Use the appropriate GPU shader technology for each backend:
+
+- WGSL for WebGPU.
+- HLSL for DirectX.
+- GLSL for OpenGL/Vulkan-compatible shader workflows.
+- Metal Shading Language for future native Apple GPU support.
+
+Maintain consistent rendering results across supported backends.
+
+### Architecture rules
+
+1. Do not create unused C++ files merely to claim C++ integration.
+2. Do not duplicate existing TypeScript engines.
+3. Implement a genuine native C++ execution path.
+4. Use a stable C++/Rust interoperability layer.
+5. Keep the existing application functional during migration.
+6. Maintain existing project formats and backward compatibility.
+7. Introduce native engines incrementally and benchmark each integration.
+8. Do not remove the CPU fallback.
+9. Do not make NVIDIA CUDA mandatory for application startup.
+10. Clearly distinguish implemented, partially implemented and unsupported capabilities.
+
+---
+
+# 2. CORE PERFORMANCE ARCHITECTURE
+
+Build a unified processing architecture that supports complex professional projects without unnecessary processing delays.
+
+### 2.1 Unified Creative Engine
+
+Establish a central engine coordinator responsible for:
+
+- Rendering requests.
+- Processing requests.
+- GPU resource allocation.
+- CPU workload scheduling.
+- Frame dependency tracking.
+- Cache management.
+- Workspace-specific processing.
+- Resource prioritisation.
+- Error recovery.
+- Performance monitoring.
+
+Each interface must retain its independent engine while communicating through shared infrastructure.
+
+### 2.2 Frame Processing Pipeline
+
+Implement a proper frame-processing pipeline:
+
+Media Ingestion → Decode → Frame Scheduling → Processing Graph → Effects and Compositing → Colour Management → Display Output.
+
+The pipeline must support:
+
+- Frame-accurate processing.
+- Timestamp preservation.
+- Asynchronous decoding.
+- Parallel processing.
+- GPU-resident frame buffers.
+- High-bit-depth image processing.
+- Multi-track compositing.
+- Dependency-aware caching.
+- Efficient frame invalidation.
+- Non-destructive processing.
+
+Avoid unnecessary CPU/GPU readbacks.
+
+### 2.3 Processing Graph
+
+Develop a node-based processing architecture.
+
+Every effect, transformation and processing operation should be represented by a defined processing node.
+
+Each node must support:
+
+- Input and output definitions.
+- Parameter definitions.
+- Processing dependencies.
+- Execution backend selection.
+- Resource requirements.
+- Cache identification.
+- Error handling.
+- Enable/disable state.
+- Version compatibility.
+
+Support graph execution, dependency resolution and incremental recomputation.
+
+### 2.4 Memory Management
+
+Implement:
+
+- GPU memory pools.
+- CPU memory pools.
+- Reference-counted resources.
+- Texture and buffer reuse.
+- Cache eviction policies.
+- Resource lifetime tracking.
+- Memory pressure detection.
+- Automatic proxy and preview resolution changes.
+- Safe cleanup of unused resources.
+
+Prevent memory leaks, duplicated buffers and uncontrolled cache growth.
+
+### 2.5 Multithreading
+
+Use dedicated processing workers for:
+
+- Media decoding.
+- Frame preparation.
+- Rendering.
+- Audio processing.
+- Thumbnail generation.
+- Waveform generation.
+- Background effects.
+- Project saving.
+- Export preparation.
+
+Use lock-free or low-contention structures where appropriate.
+
+Keep the UI responsive during intensive operations.
+
+### 2.6 Real-Time Performance
+
+The application must aim for stable real-time playback at the project's configured frame rate.
+
+Support 24, 25, 30, 50, 60 and higher frame rates where the hardware and media pipeline permit.
+
+Implement:
+
+- Adaptive preview resolution.
+- Proxy playback.
+- Smart frame caching.
+- Playback quality controls.
+- Render prioritisation.
+- Dropped-frame detection.
+- Playback diagnostics.
+
+Do not promise real-time performance when the hardware cannot achieve it. Report actual performance accurately.
+
+---
+
+# 3. SYSTEM PERFORMANCE AND RELIABILITY
+
+Develop a system-level performance manager.
+
+### 3.1 CPU Management
+
+Monitor and manage:
+
+- CPU utilisation.
+- Individual worker utilisation.
+- Thread scheduling.
+- Processing latency.
+- Task queues.
+- Memory consumption.
+- Background workload.
+
+Allow the application to distribute workloads intelligently without starving the UI or audio threads.
+
+### 3.2 RAM Management
+
+Implement:
+
+- Memory allocation tracking.
+- Cache limits.
+- Project memory estimates.
+- Large-media handling.
+- Automatic cache cleanup.
+- Memory pressure warnings.
+- Safe resource eviction.
+
+Support large projects without requiring every source file to be fully loaded into RAM.
+
+### 3.3 Storage Management
+
+Use SQLite with appropriate transactional and WAL settings for desktop metadata and project indexing.
+
+Use filesystem-based media storage for large media assets.
+
+Support:
+
+- Proxy storage.
+- Cache directories.
+- Project recovery.
+- Autosave.
+- Asset indexing.
+- Media relinking.
+- Storage usage monitoring.
+- Background cleanup.
+
+Avoid storing large binary media directly in synchronous localStorage.
+
+### 3.4 Stability
+
+Implement:
+
+- Workspace-level error boundaries.
+- Native engine crash isolation.
+- Processing failure recovery.
+- GPU device-loss recovery.
+- Project autosave.
+- Transactional undo and redo.
+- Safe application shutdown.
+- Background task cancellation.
+- Plugin failure isolation.
+
+One failed effect must not crash the entire application.
+
+### 3.5 Performance Diagnostics
+
+Create a professional performance monitoring panel.
+
+Display actual measurements for:
+
+- CPU utilisation.
+- GPU utilisation when accessible.
+- GPU memory usage when accessible.
+- System RAM.
+- VRAM allocation.
+- Frame render time.
+- Decode time.
+- GPU submission time.
+- GPU readback time.
+- Playback FPS.
+- Dropped frames.
+- Cache hit rate.
+- Processing queue length.
+- Export speed.
+
+Every measurement must distinguish measured, estimated, unavailable and unsupported values.
+
+Never fabricate GPU utilisation or VRAM statistics.
+
+---
+
+# 4. DEDICATED ENGINE FOR EACH INTERFACE
+
+Every LOOKOUT workspace must have a specialised processing engine.
+
+Do not use one generic rendering engine for all interfaces.
+
+## 4.1 MEDIA ENGINE
+
+Purpose: Professional media ingestion, organisation and preparation.
+
+Required systems:
+
+- Media decoding.
+- Metadata extraction.
+- Audio and video stream inspection.
+- Thumbnail generation.
+- Waveform generation.
+- Proxy creation.
+- Transcoding.
+- Media indexing.
+- Asset management.
+- Media relinking.
+- Multi-format handling.
+- Colour metadata detection.
+- Frame-rate interpretation.
+
+Controls:
+
+- Import.
+- Sort.
+- Filter.
+- Search.
+- Preview.
+- Metadata inspector.
+- Proxy quality.
+- Transcoding presets.
+- Cache location.
+- Media relinking.
+- Asset categorisation.
+
+The media engine must communicate with Edit, Audio, CGI and Deliver without duplicating media assets.
+
+## 4.2 EDIT ENGINE
+
+Purpose: Professional non-linear video editing.
+
+Build a dedicated multitrack editing engine.
+
+### Timeline
+
+Support:
+
+- Multiple video tracks.
+- Multiple audio tracks.
+- Nested sequences.
+- Multicam editing.
+- Frame-accurate cuts.
+- Ripple editing.
+- Roll editing.
+- Slip editing.
+- Slide editing.
+- Track targeting.
+- Track locking.
+- Track grouping.
+- Linked audio/video.
+- Markers.
+- Keyframes.
+- Compound clips.
+
+### Clip controls
+
+Each clip must expose:
+
+**Transform**
+- Position X/Y.
+- Scale X/Y.
+- Uniform scaling.
+- Rotation.
+- Anchor point.
+- Crop.
+- Flip.
+- Fit and fill.
+- Perspective transformation where supported.
+
+**Timing**
+- Start time.
+- End time.
+- Duration.
+- Speed.
+- Reverse playback.
+- Freeze frame.
+- Speed ramp.
+- Frame interpolation.
+
+**Opacity and compositing**
+- Opacity.
+- Blend mode.
+- Composite mode.
+- Layer order.
+- Alpha handling.
+
+### Masking
+
+Implement:
+
+- Freehand pen masks.
+- Bézier masks.
+- Polygon masks.
+- Ellipse masks.
+- Rectangle masks.
+- Multiple mask paths.
+- Add and subtract operations.
+- Feather.
+- Expansion.
+- Inversion.
+- Tracking.
+- Animated mask keyframes.
+
+Masks must be editable at individual control-point level.
+
+### Text and graphics
+
+Support:
+
+- Font family.
+- Font size.
+- Font colour.
+- Weight.
+- Alignment.
+- Letter spacing.
+- Line spacing.
+- Text position.
+- Stroke.
+- Shadow.
+- Background.
+- Opacity.
+- Rotation.
+- Text animation.
+- Keyframe animation.
+
+### Transitions
+
+Provide professional transitions with editable parameters.
+
+Examples:
+
+- Dissolve.
+- Dip to colour.
+- Wipe.
+- Push.
+- Slide.
+- Zoom.
+- Blur transition.
+- Light transition.
+
+Every transition must have duration, direction, easing, intensity and other relevant controls.
+
+Do not implement transitions as simple decorative overlays.
+
+## 4.3 COLOUR GRADING ENGINE
+
+Purpose: Professional cinematic colour management and grading.
+
+Build a high-precision colour-processing engine.
+
+### Colour pipeline
+
+Support:
+
+- Linear-light processing.
+- Rec.709.
+- Rec.2020.
+- Display P3.
+- HDR PQ.
+- HLG.
+- ACES-compatible colour management.
+- OpenColorIO integration.
+- Input and output transforms.
+- Display transforms.
+- Alpha preservation.
+
+Use appropriate floating-point processing and avoid unnecessary 8-bit conversion.
+
+### Primary grading controls
+
+- Exposure.
+- Offset.
+- Contrast.
+- Pivot.
+- Lift.
+- Gamma.
+- Gain.
+- Temperature.
+- Tint.
+- Saturation.
+- Vibrance.
+- Hue.
+- Midtone detail.
+
+### Advanced grading
+
+Implement:
+
+- RGB curves.
+- Master curves.
+- Individual channel curves.
+- Hue versus hue.
+- Hue versus saturation.
+- Hue versus luminance.
+- Luminance versus saturation.
+- Colour wheels.
+- Log wheels.
+- HDR wheels.
+- Shadows.
+- Midtones.
+- Highlights.
+- Black and white point.
+- Custom LUT creation.
+- LUT import and export.
+
+### Masking and tracking
+
+Support:
+
+- Power windows.
+- Circular masks.
+- Polygon masks.
+- Gradient masks.
+- Qualifiers.
+- HSL selection.
+- Luminance selection.
+- Tracking.
+- Keyframe animation.
+- Mask feathering.
+- Mask refinement.
+
+### Scopes
+
+Implement:
+
+- Waveform.
+- RGB parade.
+- Vectorscope.
+- Histogram.
+- False colour.
+- Gamut monitoring.
+
+Scopes must represent the actual processed image data.
+
+### Control behaviour
+
+All grading controls must support:
+
+- Numeric input.
+- Mouse dragging.
+- Fine adjustment.
+- Reset.
+- Before/after comparison.
+- Keyframe animation where appropriate.
+- Parameter linking.
+- Copy and paste.
+- Presets.
+- Undo and redo.
+
+## 4.4 VFX ENGINE
+
+Purpose: Professional visual effects creation and compositing.
+
+Build a dedicated node-based VFX environment.
+
+### Node architecture
+
+Support nodes for:
+
+- Media input.
+- Merge.
+- Transform.
+- Colour correction.
+- Blur.
+- Sharpen.
+- Distortion.
+- Keying.
+- Masking.
+- Rotoscoping.
+- Tracking.
+- Light effects.
+- Particles.
+- Noise.
+- Displacement.
+- Optical effects.
+- Image generation.
+- Output.
+
+Each node must expose its own parameter panel and processing connections.
+
+### Effects creation
+
+Users must be able to create custom effects rather than only applying predefined effects.
+
+Support:
+
+- Custom effect graphs.
+- Parameter controls.
+- Keyframe animation.
+- Effect grouping.
+- Effect presets.
+- Effect preview.
+- Effect duplication.
+- Effect versioning.
+- Custom LUT creation and effect integration.
+
+### Rotoscoping
+
+Support:
+
+- Freehand spline creation.
+- Bézier control points.
+- Point editing.
+- Tangent adjustment.
+- Shape interpolation.
+- Animated masks.
+- Tracking-assisted movement.
+- Edge refinement.
+- Feather.
+- Motion blur.
+- Frame-by-frame correction.
+
+### Compositing
+
+Support:
+
+- Alpha compositing.
+- Premultiplied alpha.
+- Additive blending.
+- Screen.
+- Multiply.
+- Difference.
+- Custom blend operations.
+- Multi-layer merging.
+- Matte generation.
+- Keying.
+- Edge refinement.
+
+### VFX controls
+
+Every effect must expose relevant parameters such as:
+
+- Intensity.
+- Radius.
+- Threshold.
+- Scale.
+- Position.
+- Rotation.
+- Direction.
+- Frequency.
+- Speed.
+- Blend.
+- Opacity.
+- Colour.
+- Quality.
+- Sampling.
+
+Only expose controls relevant to the selected effect.
+
+## 4.5 CGI / 3D ENGINE
+
+Purpose: Professional 3D creation, scene composition and rendering.
+
+Build a dedicated 3D engine with an extensible architecture.
+
+### Geometry
+
+Support:
+
+- Mesh creation.
+- Vertex editing.
+- Edge editing.
+- Face editing.
+- Extrusion.
+- Bevel.
+- Subdivision.
+- Welding.
+- Boolean operations.
+- UV editing.
+- Sculpting.
+- Procedural geometry.
+
+### Scene management
+
+Support:
+
+- Object hierarchy.
+- Collections.
+- Scene organisation.
+- Object transforms.
+- Parent-child relationships.
+- Camera management.
+- Light management.
+- Material management.
+
+### Materials
+
+Support:
+
+- Physically based materials.
+- Base colour.
+- Metallic.
+- Roughness.
+- Specular.
+- Normal maps.
+- Displacement.
+- Transparency.
+- Emission.
+- Texture mapping.
+
+### Lighting
+
+Support:
+
+- Directional lights.
+- Point lights.
+- Spotlights.
+- Area lights.
+- Environment lighting.
+- Shadow controls.
+- Light intensity.
+- Colour temperature.
+- Volumetric lighting.
+
+### Animation and rigging
+
+Support:
+
+- Skeleton creation.
+- Bone hierarchy.
+- Forward kinematics.
+- Inverse kinematics.
+- Keyframe animation.
+- Animation curves.
+- Motion paths.
+- Constraints.
+- Rig controls.
+- Animation timeline.
+
+### Rendering
+
+Develop a professional rendering pipeline with:
+
+- Rasterisation.
+- PBR shading.
+- Shadow mapping.
+- Global illumination where supported.
+- Ray-tracing integration where hardware permits.
+- Path-tracing integration where a suitable backend exists.
+- Anti-aliasing.
+- Denoising.
+- Depth of field.
+- Motion blur.
+- Ambient occlusion.
+- Reflection.
+- Refraction.
+- Render passes and AOVs.
+
+### Voxel engine
+
+Provide dedicated voxel processing capabilities:
+
+- Voxel generation.
+- Adaptive resolution.
+- Sparse voxel structures.
+- Voxel editing.
+- Voxel transformation.
+- Voxel sculpting.
+- Object reconstruction.
+- Scene reconstruction.
+- Memory-efficient storage.
+- GPU-based voxel operations.
+
+Do not impose a fixed voxel capacity without measuring actual memory and processing requirements.
+
+## 4.6 AUDIO ENGINE
+
+Purpose: Professional multitrack audio production and post-production.
+
+Build a dedicated low-latency audio engine.
+
+### Audio processing
+
+Support:
+
+- Multitrack mixing.
+- Sample-accurate playback.
+- Audio routing.
+- Bus management.
+- Channel management.
+- Stereo.
+- 5.1.
+- 7.1.
+- Spatial audio architecture.
+
+### Audio controls
+
+**Equalisation**
+- Frequency.
+- Gain.
+- Q.
+- Filter type.
+- Band enable/disable.
+
+**Dynamics**
+- Threshold.
+- Ratio.
+- Attack.
+- Release.
+- Knee.
+- Makeup gain.
+
+**Additional processing**
+- Compression.
+- Limiting.
+- Gate.
+- Expander.
+- De-essing.
+- Reverb.
+- Delay.
+- Distortion.
+- Restoration.
+- Noise reduction.
+
+### Audio interface
+
+Support:
+
+- Waveform editing.
+- Volume automation.
+- Pan automation.
+- Mute.
+- Solo.
+- Track grouping.
+- Bus routing.
+- Sends.
+- Inserts.
+- Metering.
+- Loudness monitoring.
+- Spectrum analysis.
+- MIDI editing.
+
+Provide a professional audio plugin architecture. Only claim VST3, AU or CLAP hosting when actual binary hosting is implemented and verified.
+
+## 4.7 DELIVER ENGINE
+
+Purpose: Professional rendering, encoding and delivery.
+
+Build a dedicated export and quality-control engine.
+
+### Rendering
+
+Support:
+
+- Timeline rendering.
+- Offline rendering.
+- Frame-accurate output.
+- Render queues.
+- Background rendering where supported.
+- Batch export.
+- Multiple output formats.
+- Export presets.
+- Render cancellation.
+- Render recovery.
+
+### Formats
+
+Support appropriate codecs and containers, including:
+
+- H.264.
+- H.265/HEVC.
+- AV1.
+- ProRes.
+- DNxHR.
+- VP9.
+- PNG sequences.
+- EXR sequences.
+- WAV.
+- AIFF.
+
+### Professional delivery
+
+Support:
+
+- 1080p.
+- 2K.
+- 4K.
+- 6K.
+- 8K where hardware and codecs permit.
+- Custom resolution.
+- Custom frame rate.
+- Bit depth selection.
+- Chroma subsampling.
+- HDR output.
+- Audio sample rate.
+- Audio bit depth.
+- Timecode.
+- Subtitle export.
+
+### Cinema delivery
+
+Develop a genuine DCP workflow.
+
+Support JPEG 2000 encoding, XYZ colour conversion, MXF packaging, required XML metadata and validation.
+
+Do not claim DCP support merely because an XML manifest can be generated.
+
+### Quality control
+
+Implement:
+
+- Black-frame detection.
+- Freeze-frame detection.
+- Clipping detection.
+- Audio peak detection.
+- Loudness analysis.
+- Frame-rate verification.
+- Colour metadata verification.
+- Codec verification.
+- Output integrity checks.
+
+---
+
+# 5. USER INTERFACE ARCHITECTURE
+
+Redesign the interface as a professional modular creative workspace without sacrificing usability.
+
+### 5.1 Design language
+
+Use:
+
+- Professional graphite and black theme.
+- Subtle skeuomorphic details.
+- Restrained liquid-glass effects.
+- Frosted surfaces.
+- Fine borders.
+- Clear visual hierarchy.
+- High-contrast text.
+- Consistent spacing.
+- Minimal unnecessary decoration.
+
+Prioritise usability over visual effects.
+
+### 5.2 Modular workspaces
+
+Maintain separate interfaces for:
+
+1. Media.
+2. Edit.
+3. Colour.
+4. VFX.
+5. CGI.
+6. Audio.
+7. Deliver.
+
+Each workspace must have its own layout and tool organisation.
+
+Do not place every tool inside one crowded interface.
+
+### 5.3 Professional panel layout
+
+Use:
+
+- Left: Media, assets or workspace-specific resources.
+- Centre: Main viewer, canvas or viewport.
+- Right: Context-sensitive inspector.
+- Bottom: Workspace-specific timeline, node editor, mixer or other appropriate panel.
+- Toolbar: Workspace-specific tools.
+
+Panels must be resizable, collapsible and rearrangeable.
+
+Support saved workspace layouts.
+
+### 5.4 Inspector
+
+The inspector must change according to the selected object.
+
+Examples:
+
+- Video clip: Transform, timing, opacity and effects.
+- Mask: Shape, points, feather, expansion and tracking.
+- Colour node: Grading parameters.
+- VFX node: Effect-specific parameters.
+- 3D object: Transform, geometry and material.
+- Audio clip: Volume, pan and effects.
+- Transition: Duration, easing and transition-specific parameters.
+
+Do not display irrelevant controls.
+
+### 5.5 Workspace-specific layers
+
+Implement different layer systems for each interface.
+
+**Edit:** Multitrack video and audio layers with compact track organisation.
+
+**Colour:** Node-based grading layers and correction stacks.
+
+**VFX:** Compositing layers, masks, mattes and effect groups.
+
+**CGI:** Scene hierarchy, objects, materials, cameras and lights.
+
+**Audio:** Audio tracks, buses, sends and processing chains.
+
+**Media:** Asset collections, folders, bins and metadata.
+
+**Deliver:** Render jobs, output versions and delivery history.
+
+Layer controls must include:
+
+- Visibility.
+- Lock.
+- Enable/disable.
+- Rename.
+- Group.
+- Reorder.
+- Duplicate.
+- Delete.
+- Context menu.
+- Drag and drop.
+
+Avoid excessive vertical space in multitrack editing.
+
+### 5.6 Interaction
+
+Support:
+
+- Keyboard shortcuts.
+- Context menus.
+- Drag and drop.
+- Multi-selection.
+- Numeric precision inputs.
+- Undo and redo.
+- Tooltips.
+- Customisable shortcuts.
+- Before/after comparison.
+- Viewport navigation.
+- Dockable panels.
+- Multi-monitor layouts.
+
+---
+
+# 6. GPU ARCHITECTURE AND ACCELERATION
+
+This is a critical engineering requirement.
+
+LOOKOUT must move beyond optional GPU shaders and establish a properly managed GPU execution architecture.
+
+### 6.1 GPU backend hierarchy
+
+Design an extensible backend system supporting:
+
+- NVIDIA CUDA.
+- Vulkan.
+- DirectX 12.
+- WebGPU.
+- WebGL2 fallback.
+- CPU fallback.
+
+Metal may be introduced for future Apple support.
+
+Select backends based on the actual operation, platform and device capabilities.
+
+Do not assume that one backend is always best for every workload.
+
+### 6.2 GPU resource management
+
+Implement:
+
+- GPU buffer pools.
+- Texture pools.
+- Resource reuse.
+- Asynchronous transfers.
+- Command batching.
+- GPU event synchronisation.
+- Stream scheduling.
+- Memory pressure handling.
+- Device-loss recovery.
+- Shader compilation and caching.
+
+Keep intermediate processing results on the GPU whenever possible.
+
+### 6.3 Workload allocation
+
+Allocate processing according to workload characteristics.
+
+Examples:
+
+- CPU: project coordination, scheduling and suitable lightweight operations.
+- CUDA: NVIDIA-specific compute-intensive processing.
+- Vulkan/DirectX: native graphics and compute pipelines.
+- WebGPU: supported browser and application GPU operations.
+- Python: AI inference orchestration.
+- Rust: native application and system coordination.
+
+Do not send every operation to CUDA unnecessarily.
+
+### 6.4 GPU capability detection
+
+Detect:
+
+- GPU vendor.
+- GPU model.
+- Available graphics APIs.
+- Supported shader features.
+- Available memory information.
+- Compute capabilities.
+- Hardware encoding support.
+- Hardware decoding support.
+
+Do not advertise hardware capabilities based only on installed drivers or compiler availability.
+
+### 6.5 GPU fallback
+
+If the preferred GPU backend fails:
+
+1. Capture the actual error.
+2. Record the failure.
+3. Release invalid resources.
+4. Attempt a supported fallback.
+5. Preserve project state.
+6. Inform the user if quality or performance is affected.
+
+---
+
+# 7. FEATURE CONTROL AND PARAMETER SYSTEM
+
+All interfaces must use a unified control-definition architecture while preserving workspace-specific controls.
+
+### 7.1 Parameter architecture
+
+Every processing parameter must define:
+
+- Unique parameter ID.
+- Display name.
+- Data type.
+- Default value.
+- Minimum and maximum.
+- Unit.
+- Precision.
+- Step size.
+- Validation rules.
+- Dependencies.
+- Animation support.
+- Reset behaviour.
+- Processing backend mapping.
+
+### 7.2 Control types
+
+Support:
+
+- Sliders.
+- Numeric inputs.
+- Dropdowns.
+- Colour pickers.
+- Curves.
+- Graph editors.
+- Checkboxes.
+- Toggle switches.
+- Vector inputs.
+- Point editors.
+- Keyframe controls.
+- Angle controls.
+- Gradient editors.
+- Node connections.
+
+### 7.3 Precision controls
+
+Every numerical control must support:
+
+- Mouse adjustment.
+- Direct numeric entry.
+- Fine adjustment.
+- Coarse adjustment.
+- Reset.
+- Copy and paste.
+- Undo and redo.
+- Keyboard navigation where appropriate.
+
+### 7.4 Animation controls
+
+Where applicable, parameters must support:
+
+- Keyframe creation.
+- Keyframe deletion.
+- Keyframe movement.
+- Interpolation.
+- Bézier curves.
+- Linear interpolation.
+- Constant interpolation.
+- Easing.
+- Animation preview.
+
+### 7.5 Parameter synchronisation
+
+When a user modifies a parameter:
+
+1. Update the UI state.
+2. Validate the value.
+3. Create a reversible project command.
+4. Update the processing graph.
+5. Invalidate affected caches.
+6. Schedule the necessary computation.
+7. Update the viewer.
+8. Persist the change safely.
+
+Do not trigger full-project rendering for every minor parameter adjustment.
+
+Use debouncing or interactive preview strategies where appropriate.
+
+### 7.6 Feature control consistency
+
+All effects must support consistent:
+
+- Enable/disable.
+- Reset.
+- Bypass.
+- Duplicate.
+- Remove.
+- Reorder.
+- Preset save.
+- Preset load.
+- Parameter animation.
+- Before/after comparison.
+
+The controls should adapt to the actual feature rather than using generic meaningless sliders.
+
+---
+
+# 8. UNIFIED PROJECT AND ENGINE INTEGRATION
+
+All interfaces must operate on a shared project model.
+
+Maintain:
+
+- Canonical project structure.
+- Asset registry.
+- Workspace-specific states.
+- Cross-workspace communication.
+- Typed commands.
+- Transaction management.
+- Undo and redo.
+- Project versioning.
+- Autosave.
+- Recovery.
+- Backward compatibility.
+
+An asset modified in one interface must remain correctly linked when used in another.
+
+Examples:
+
+- A media asset imported in Media must be accessible in Edit.
+- A graded clip must retain its colour-processing state.
+- A VFX composition must be usable in Edit.
+- CGI scenes must be reusable in VFX and Edit.
+- Audio projects must integrate with the master timeline.
+- Deliver must render the actual combined project.
+
+Avoid duplicated media files and inconsistent workspace state.
+
+---
+
+# 9. IMPLEMENTATION AND VALIDATION REQUIREMENTS
+
+Do not implement everything as one massive uncontrolled change.
+
+First inspect the existing repository and establish a verified baseline.
+
+### Stage A — Audit
+
+Inspect:
+
+- Existing source files.
+- All current engines.
+- Current programming languages.
+- GPU backends.
+- Rendering pipeline.
+- Memory architecture.
+- Interface components.
+- Feature controls.
+- Project data structures.
+- Dependencies.
+- Existing tests.
+
+Identify actual gaps.
+
+### Stage B — Architecture
+
+Create a detailed implementation plan showing:
+
+- Existing components to retain.
+- Components to upgrade.
+- New native modules.
+- C++ integration points.
+- Rust/C++ communication.
+- GPU backend architecture.
+- Workspace engine responsibilities.
+- Migration dependencies.
+
+### Stage C — Native and GPU foundation
+
+Implement the native C++ foundation, interoperability layer, GPU backend architecture, resource management and benchmark framework.
+
+Keep existing TypeScript processing operational until equivalent native functionality is verified.
+
+### Stage D — Workspace engine upgrades
+
+Upgrade the dedicated engines for Media, Edit, Colour, VFX, CGI, Audio and Deliver.
+
+Integrate the feature controls with their actual processing implementations.
+
+### Stage E — UI and interaction
+
+Integrate the improved engines with the modular professional interface.
+
+Do not redesign functioning interface components without a demonstrated reason.
+
+### Stage F — Validation
+
+Test:
+
+- TypeScript strict compilation.
+- C++ compilation.
+- Rust compilation.
+- Shader compilation.
+- GPU execution.
+- CPU fallback.
+- Cross-backend output consistency.
+- Project compatibility.
+- Memory behaviour.
+- Multithreading.
+- Playback stability.
+- Export accuracy.
+- Workspace integration.
+- Undo and redo.
+- Crash recovery.
+
+Use actual runtime tests wherever possible.
+
+Mocked tests must be labelled as mocked.
+
+---
+
+# 10. NON-NEGOTIABLE ENGINEERING RULES
+
+1. Do not replace a working engine with a superficial implementation.
+2. Do not create placeholder buttons or fake functionality.
+3. Do not advertise unsupported hardware acceleration.
+4. Do not introduce duplicate processing systems.
+5. Do not break existing project files.
+6. Do not sacrifice output quality for preview speed without an explicit quality mode.
+7. Do not use 8-bit processing as the universal internal image representation.
+8. Do not block the main UI thread with heavy processing.
+9. Do not repeatedly copy full-resolution frames between CPU and GPU.
+10. Do not allow one workspace to corrupt another workspace's state.
+11. Do not make all interfaces visually identical.
+12. Do not create generic controls for specialised effects.
+13. Do not implement a feature without connecting it to the appropriate engine.
+14. Do not report successful implementation without verification.
+15. Do not remove existing working functionality during migration.
+
+### Performance acceptance criteria
+
+Establish repeatable benchmarks for:
+
+- 1080p processing.
+- 4K processing.
+- 6K and 8K processing where supported.
+- Multiple video layers.
+- Complex effect stacks.
+- Colour grading.
+- Masking and rotoscoping.
+- CGI rendering.
+- Audio mixing.
+- Long-duration exports.
+
+Measure frame time, throughput, memory usage, GPU allocation and dropped frames.
+
+Set hardware-specific targets only after establishing a baseline.
+
+### Final expected outcome
+
+LOOKOUT must become a modular, native-capable, GPU-accelerated creative production application.
+
+Its professional capability must come from the actual implementation of its processing engines, not from the number of tools displayed in the interface.
+
+Every interface must have its own specialised engine, every feature must have functional and precise controls, and every processing operation must use an appropriate execution backend.
+
+The application must maintain consistent project data, predictable performance, reliable recovery and professional output quality.
+
+**Priority: Engineering correctness → Processing performance → Output quality → Feature completeness → Interface refinement.**
+
+Begin with repository inspection and an implementation plan. Do not start by replacing the existing application or claiming that the entire transformation has been completed.

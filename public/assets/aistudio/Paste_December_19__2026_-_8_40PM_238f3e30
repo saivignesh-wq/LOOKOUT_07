@@ -1,0 +1,1107 @@
+# LOOKOUT — COMPLETE PROFESSIONAL PRODUCTION TRANSFORMATION
+
+## PRIMARY OBJECTIVE
+
+Transform LOOKOUT into a professional, industry-grade creative production, filmmaking and post-production application capable of supporting demanding cinematic workflows.
+
+The application must provide professional production capabilities across all seven interfaces:
+
+1. MEDIA
+2. EDIT
+3. COLOUR
+4. VFX
+5. CGI
+6. AUDIO
+7. DELIVER
+
+The objective is not simply to add more tools or improve the visual appearance. Build the actual processing engines, rendering infrastructure, algorithms, workflows, integrations and performance systems required to make every feature work professionally.
+
+The intended output quality should target demanding Hollywood-style cinematic production standards across:
+
+- Video editing and storytelling.
+- Cinematography and image processing.
+- Professional colour correction and cinematic grading.
+- Visual effects and compositing.
+- 3D modelling, animation and CGI.
+- Background music, music production and sound design.
+- Dialogue, Foley and audio post-production.
+- Film rendering, mastering and delivery.
+
+Do not claim Hollywood-level capability merely because a feature exists. Implement, validate and benchmark the actual production pipeline.
+
+---
+
+# PHASE 1 — EXISTING CODEBASE AUDIT
+
+Before making changes, thoroughly inspect the entire existing LOOKOUT project.
+
+Understand its current architecture, components, processing engines, data structures, dependencies, APIs, rendering systems and interface connections.
+
+Existing technology includes:
+
+- React and TypeScript.
+- Tauri 2 and Rust.
+- FFmpeg integration.
+- WebGPU processing.
+- Web Workers and CPU fallbacks.
+- Three.js-based 3D foundations.
+- Custom timeline, colour, VFX, audio and rendering engines.
+
+Inspect all existing functionality before modifying it.
+
+For every feature, identify:
+
+1. Whether the feature is implemented.
+2. Whether its UI is connected to the actual engine.
+3. Whether the processing algorithm is complete.
+4. Whether GPU acceleration is implemented.
+5. Whether CPU fallback works.
+6. Whether it works with real media.
+7. Whether its output is technically correct.
+8. Whether it causes performance or memory problems.
+9. Whether it is suitable for professional production.
+10. Whether it needs an engine-level upgrade.
+
+Classify features as:
+
+- WORKING — verified through actual execution.
+- PARTIAL — implemented but incomplete.
+- UNVERIFIED — source exists but behaviour has not been validated.
+- MISSING — not implemented.
+
+Do not unnecessarily rewrite existing working systems.
+
+Preserve existing functionality while upgrading the architecture.
+
+---
+
+# PHASE 2 — PROFESSIONAL SHARED ENGINE ARCHITECTURE
+
+Build a unified production infrastructure that supports all seven interfaces.
+
+Do not create seven isolated applications or duplicate common processing systems.
+
+Build specialised engines connected through stable shared APIs.
+
+## 2.1 GPU COMPUTE ENGINE
+
+Develop a high-performance GPU compute infrastructure.
+
+Requirements:
+
+- WebGPU compute integration.
+- Native GPU compute integration where appropriate.
+- NVIDIA CUDA support through suitable native components.
+- Vulkan or other suitable cross-platform GPU backends.
+- CPU fallback.
+- Automatic hardware capability detection.
+- Dynamic workload allocation.
+- GPU memory management.
+- Asynchronous processing.
+- GPU resource lifecycle management.
+- Efficient texture and buffer transfers.
+- Multi-stage GPU processing.
+- Processing prioritisation.
+- GPU task scheduling.
+- Device failure recovery.
+
+Use the most appropriate backend for each operation rather than forcing every operation through one technology.
+
+## 2.2 UNIFIED RENDER ENGINE
+
+Build a common rendering architecture for the application.
+
+Requirements:
+
+- Render graph architecture.
+- Dependency-aware execution.
+- GPU and CPU task scheduling.
+- Frame-level processing.
+- Multithreaded execution.
+- Asynchronous rendering.
+- Smart render caching.
+- Incremental rendering.
+- Background rendering.
+- Proxy-aware rendering.
+- Render quality management.
+- Intermediate buffer reuse.
+- Render invalidation.
+- Render dependency tracking.
+- Deterministic processing.
+- Render error recovery.
+
+The rendering system must support complex timelines, effects, node graphs, 3D scenes and high-resolution output.
+
+## 2.3 MEMORY AND CACHE ENGINE
+
+Build professional memory management.
+
+Requirements:
+
+- RAM and VRAM monitoring.
+- Dynamic memory allocation.
+- Texture and frame pooling.
+- Cache eviction.
+- Cache prioritisation.
+- Memory pressure detection.
+- Resource cleanup.
+- GPU resource recovery.
+- Proxy and preview caching.
+- Render cache persistence.
+- Prevention of memory leaks.
+- Prevention of uncontrolled VRAM allocation.
+
+The application must remain responsive during extended production sessions.
+
+## 2.4 SHARED PRODUCTION SYSTEMS
+
+Develop:
+
+- Unified project management.
+- Project recovery and autosave.
+- Media dependency management.
+- Shared timecode system.
+- Frame-accurate synchronisation.
+- Unified colour-management architecture.
+- Shared effect and plugin infrastructure.
+- Cross-interface communication.
+- Project versioning.
+- Undo and redo transaction system.
+- Background task management.
+- Application-wide performance monitoring.
+
+All interfaces must exchange data without losing quality or breaking project consistency.
+
+---
+
+# PHASE 3 — MEDIA INTERFACE
+
+## Objective
+
+Transform Media into a professional media ingestion, organisation and management environment.
+
+## Required features
+
+1. Professional media import and batch ingest.
+2. Advanced media browser.
+3. Nested bins and folders.
+4. Smart bins and custom collections.
+5. Advanced metadata extraction.
+6. Camera and lens metadata where available.
+7. Thumbnail and filmstrip generation.
+8. Audio waveform generation.
+9. Scene and shot organisation.
+10. Duplicate media detection.
+11. Media integrity verification.
+12. Missing-media detection and relinking.
+13. Proxy creation and management.
+14. Original/proxy switching.
+15. Multicam media synchronisation.
+16. RAW media support through appropriate integrations.
+17. Media version management.
+18. Search and filtering.
+19. Media dependency tracking.
+20. Network and shared-storage workflows.
+21. Media consolidation.
+22. Background media processing.
+
+## Required Media Engine
+
+Build a dedicated Media Engine containing:
+
+- Professional media decoder.
+- FFmpeg integration.
+- Native RAW decoder integrations where licensed and available.
+- Media metadata extraction.
+- Asset indexing and database.
+- Thumbnail and waveform processor.
+- Proxy generation engine.
+- Media integrity engine.
+- Multicam synchronisation.
+- Media dependency manager.
+
+## UI requirements
+
+Create a professional media-management workspace with:
+
+- Detailed list view.
+- Thumbnail view.
+- Filmstrip view.
+- Metadata inspector.
+- Media preview.
+- Search and filtering.
+- Bin navigation.
+- Proxy status.
+- Media health indicators.
+
+All operations must work with actual imported files.
+
+---
+
+# PHASE 4 — EDIT INTERFACE
+
+## Objective
+
+Build a professional non-linear editing environment capable of complex cinematic editing.
+
+## Required features
+
+### Timeline editing
+
+- Multitrack video and audio.
+- Frame-accurate editing.
+- Advanced trimming.
+- Ripple, roll, slip and slide.
+- J-cuts and L-cuts.
+- Track grouping.
+- Track locking and disabling.
+- Multicam editing.
+- Nested sequences.
+- Compound clips.
+- Adjustment layers.
+- Timeline markers.
+- Precision snapping.
+- Track automation.
+- Linked audio and video.
+- Advanced copy, paste and duplication.
+
+### Cinematic editing
+
+- Professional transitions.
+- Custom transition creation.
+- Speed ramping.
+- Optical-flow retiming.
+- Freeze frames.
+- Reverse playback.
+- Frame interpolation.
+- Motion blur.
+- Stabilisation.
+- Transform animation.
+- Keyframe animation.
+- Motion tracking.
+- Reframing and aspect-ratio conversion.
+
+### Playback
+
+- Real-time playback engine.
+- Multilayer playback.
+- Frame-accurate seeking.
+- Smooth scrubbing.
+- Audio/video synchronisation.
+- Proxy playback.
+- Adaptive playback quality.
+- Background decoding.
+- GPU-accelerated effects preview.
+- Dropped-frame monitoring.
+
+## Required NLE Engine
+
+Build a professional non-linear editing engine containing:
+
+- Timeline execution engine.
+- Frame scheduler.
+- Playback scheduler.
+- Media decoding pipeline.
+- Multitrack compositor.
+- Keyframe and animation engine.
+- Transition engine.
+- Retiming engine.
+- Stabilisation and tracking engine.
+- GPU preview processor.
+- Smart render cache.
+
+The playback engine must prioritise smooth and reliable playback without compromising final render quality.
+
+## UI requirements
+
+Design a professional editing workspace with:
+
+- Large central program monitor.
+- Spacious multitrack timeline.
+- Professional source monitor.
+- Media and effects browser.
+- Context-sensitive inspector.
+- Dockable panels.
+- Customisable workspace layouts.
+- Professional timeline navigation.
+- Clear track organisation.
+
+Do not allow the timeline to become congested.
+
+Provide adjustable track heights, collapsible track groups and efficient navigation.
+
+Editing operations must feel precise, predictable and responsive.
+
+---
+
+# PHASE 5 — COLOUR INTERFACE
+
+## Objective
+
+Build a professional cinematic colour grading and colour science environment.
+
+## Required features
+
+### Primary grading
+
+- Lift, gamma, gain and offset.
+- Exposure.
+- Contrast and pivot.
+- Temperature and tint.
+- Saturation and vibrance.
+- RGB balance.
+- Black and white point.
+- Highlight and shadow control.
+
+### Advanced grading
+
+- RGB curves.
+- Custom spline curves.
+- Hue versus hue.
+- Hue versus saturation.
+- Hue versus luminance.
+- Luminance versus saturation.
+- Log wheels.
+- HDR wheels.
+- Colour warper.
+- HSL qualifiers.
+- Secondary correction.
+- Power windows.
+- Gradient masks.
+- Tracking and animated masks.
+- Shot matching.
+- Group grading.
+- Shared grades.
+- Stills gallery.
+- Film emulation.
+- Grain and halation.
+
+### Professional colour management
+
+Implement:
+
+- OpenColorIO integration.
+- ACES workflows.
+- ACES input and output transforms.
+- Camera input colour transforms.
+- Wide-gamut processing.
+- Rec.709.
+- Rec.2020.
+- DCI-P3.
+- HDR10.
+- HLG.
+- PQ.
+- Gamut mapping.
+- Highlight roll-off.
+- Tone mapping.
+- Display transforms.
+- Colour-space-aware export.
+
+Do not merely display these options. Implement the corresponding mathematical transforms and verify the resulting output.
+
+### Scopes
+
+Implement:
+
+- Waveform.
+- RGB Parade.
+- Vectorscope.
+- Histogram.
+- Skin-tone reference.
+- HDR waveform.
+- Gamut monitoring.
+
+Scopes must represent the actual processed image data.
+
+## Required Colour Science Engine
+
+Build a dedicated high-precision colour engine.
+
+Requirements:
+
+- Floating-point processing.
+- GPU-accelerated colour transforms.
+- OCIO pipeline.
+- ACES integration.
+- 3D LUT processing.
+- High-quality LUT interpolation.
+- HDR processing.
+- Gamut compression.
+- Tone mapping.
+- Colour-accurate scopes.
+- Precision validation.
+- Consistent image transforms across the complete application.
+
+Avoid unintended 8-bit processing in professional grading paths.
+
+## UI requirements
+
+Build a professional colour-grading interface with:
+
+- Large grading viewer.
+- Dedicated grading panels.
+- Customisable colour wheels.
+- Advanced curves editor.
+- HSL and secondary controls.
+- Node-based grading.
+- Professional scopes.
+- Reference viewer.
+- Stills gallery.
+
+The grading controls must be precise and suitable for extended professional use.
+
+---
+
+# PHASE 6 — VFX INTERFACE
+
+## Objective
+
+Develop a dedicated professional visual effects and compositing environment.
+
+VFX must be an independent top-level interface.
+
+## Required features
+
+### Node compositing
+
+- Node-based workflow.
+- Multiple inputs and outputs.
+- Node grouping.
+- Custom node creation.
+- Node templates.
+- Node caching.
+- Node dependency tracking.
+- Multi-branch compositing.
+- High-bit-depth processing.
+
+### Rotoscoping and masking
+
+- Freehand masking.
+- Bézier masking.
+- Polygon masking.
+- B-spline masking.
+- Animated masks.
+- Feathering.
+- Mask expansion and contraction.
+- Roto brush.
+- Matte refinement.
+- Edge refinement.
+- Motion-assisted propagation.
+- Tracking-based mask animation.
+
+### Keying
+
+- Chroma key.
+- Luma key.
+- Advanced matte extraction.
+- Spill suppression.
+- Edge decontamination.
+- Garbage and holdout mattes.
+
+### Tracking
+
+- Point tracking.
+- Planar tracking.
+- Object tracking.
+- 3D camera tracking.
+- Motion estimation.
+- Tracking stabilisation.
+- Track export and reuse.
+
+### Advanced VFX
+
+- Screen replacement.
+- Wire removal.
+- Rig removal.
+- Object removal.
+- Cleanup painting.
+- Set extensions.
+- Digital compositing.
+- Depth compositing.
+- Relighting.
+- Light integration.
+- Motion blur.
+- Lens distortion.
+- Lens flare.
+- Film grain.
+- Particle systems.
+- Volumetric effects.
+- Multi-pass compositing.
+- EXR support.
+- Deep compositing support.
+- Cryptomatte integration.
+
+## Required VFX Engine
+
+Build:
+
+1. Node execution engine.
+2. High-precision compositing engine.
+3. Mask and roto engine.
+4. Tracking and matchmove engine.
+5. Keying and matte engine.
+6. 2D and 3D particle engine.
+7. Image processing engine.
+8. Deep-image and multi-pass processing.
+9. GPU-accelerated effect execution.
+
+Use appropriate external libraries or established technologies where necessary.
+
+All node connections must execute actual processing.
+
+All masks, tracking data and effects must update the rendered output.
+
+---
+
+# PHASE 7 — CGI INTERFACE
+
+## Objective
+
+Build an independent professional 3D creation, animation, simulation and rendering environment.
+
+CGI must not be limited to a basic viewport or simple 3D title generator.
+
+## Required features
+
+### Modelling
+
+- Polygon modelling.
+- Vertex, edge and face editing.
+- Extrusion.
+- Bevel.
+- Subdivision.
+- Boolean operations.
+- Procedural geometry.
+- Sculpting.
+- Retopology.
+- UV mapping.
+- UV unwrapping.
+- Mesh optimisation.
+
+### Materials and shaders
+
+- PBR materials.
+- Metallic and roughness workflows.
+- Physically based shaders.
+- Node-based material editor.
+- Texture mapping.
+- Procedural textures.
+- Displacement.
+- Transparency.
+- Subsurface scattering.
+- Volumetric materials.
+
+### Animation
+
+- Keyframe animation.
+- Graph editor.
+- Animation curves.
+- Character rigging.
+- Skeletal animation.
+- IK and FK.
+- Constraints.
+- Motion paths.
+- Camera animation.
+- Object animation.
+
+### Lighting and rendering
+
+- Area, point, spot and directional lights.
+- HDR environment lighting.
+- Global illumination.
+- Ray tracing.
+- Path tracing.
+- Volumetrics.
+- Depth of field.
+- Motion blur.
+- Reflection and refraction.
+- High-quality shadows.
+- Denoising.
+- Render passes and AOVs.
+
+### Simulation
+
+- Rigid body.
+- Soft body.
+- Cloth.
+- Fluid.
+- Smoke.
+- Fire.
+- Destruction.
+- Particle simulation.
+- Hair and fur.
+
+### Interchange
+
+Support suitable production workflows for:
+
+- USD.
+- Alembic.
+- FBX.
+- OBJ.
+- glTF and GLB.
+- EXR.
+
+## Required CGI Engine
+
+Build:
+
+- 3D scene graph.
+- Geometry engine.
+- Modelling engine.
+- Material and shader engine.
+- Lighting engine.
+- Camera engine.
+- Animation and rigging engine.
+- Physics and simulation engine.
+- Production rendering engine.
+- Denoising system.
+- Render-pass and AOV system.
+
+Use a mature rendering technology such as Blender Cycles or another suitable production renderer through a properly designed integration.
+
+Do not create a fake path-tracing option that only changes the UI.
+
+All modelling, animation, material, lighting and rendering features must operate on actual scene data.
+
+---
+
+# PHASE 8 — AUDIO INTERFACE
+
+## Objective
+
+Transform Audio into a professional DAW and cinematic sound-production environment.
+
+It must support film scoring, background music, songs, sound design, dialogue and final film mixing.
+
+## Required features
+
+### Music production
+
+- Multitrack audio production.
+- MIDI sequencing.
+- Piano roll.
+- Virtual instruments.
+- Synthesiser integration.
+- Sampler.
+- Drum programming.
+- Sample libraries.
+- Instrument tracks.
+- Audio recording.
+- Automation.
+- Tempo and time signature.
+- Musical arrangement.
+- MIDI editing.
+
+### Audio processing
+
+- Parametric EQ.
+- Dynamic EQ.
+- Multiband compression.
+- Limiting.
+- True-peak control.
+- Reverb.
+- Delay.
+- Chorus.
+- Flanger.
+- Phaser.
+- Saturation.
+- Distortion.
+- Transient shaping.
+- Sidechain processing.
+- Stereo imaging.
+
+### Film sound
+
+- Dialogue editing.
+- ADR recording.
+- Foley recording and editing.
+- Sound effects.
+- Ambience.
+- Room tone.
+- Sound design.
+- Dialogue isolation.
+- Noise reduction.
+- De-reverb.
+- De-click.
+- De-hum.
+- De-clip.
+- Wind reduction.
+- Voice processing.
+- Film sound synchronisation.
+
+### Mixing and mastering
+
+- Professional mixer.
+- Channel strips.
+- Bus routing.
+- Sends and returns.
+- Subgroups.
+- Automation.
+- Sidechain routing.
+- Stereo mixing.
+- Surround 5.1.
+- Surround 7.1.
+- Immersive audio architecture.
+- Loudness measurement.
+- True-peak monitoring.
+- Stem export.
+- Final mastering.
+
+### Plugin support
+
+Implement an appropriate VST3 hosting architecture, subject to licensing and SDK requirements.
+
+## Required Audio Engine
+
+Build a professional audio engine with:
+
+- Native low-latency audio backend.
+- Real-time DSP graph.
+- Multichannel processing.
+- MIDI engine.
+- Virtual instrument hosting.
+- Plugin hosting.
+- Audio recording and playback.
+- Audio routing.
+- Synchronised video/audio playback.
+- Professional loudness and metering.
+- Offline and real-time rendering.
+
+Audio must remain synchronised with the editing timeline.
+
+Music and sound production must operate on actual audio signals, not decorative controls or preset-only simulations.
+
+---
+
+# PHASE 9 — DELIVER INTERFACE
+
+## Objective
+
+Build a professional film rendering, mastering and delivery environment.
+
+## Required features
+
+### Rendering
+
+- Full sequence rendering.
+- Selected range rendering.
+- Batch rendering.
+- Render queue.
+- Render prioritisation.
+- Background rendering.
+- Incremental rendering.
+- Render versioning.
+- Render recovery.
+- Render progress monitoring.
+
+### Formats
+
+- ProRes.
+- DNxHR.
+- H.264.
+- HEVC.
+- AV1.
+- DPX.
+- EXR.
+- WAV.
+- AIFF.
+- AAC.
+- Suitable image-sequence and audio-stem formats.
+
+### Colour and mastering
+
+- Rec.709.
+- Rec.2020.
+- DCI-P3.
+- HDR10.
+- HLG.
+- PQ.
+- Colour-space conversion.
+- Bit-depth selection.
+- Output tone mapping.
+- Audio mastering.
+
+### Cinema and broadcast delivery
+
+- DCP packaging and validation.
+- Broadcast delivery presets.
+- Subtitle and caption export.
+- Multichannel audio.
+- Separate audio stems.
+- Metadata handling.
+- Frame-rate validation.
+- Resolution validation.
+
+### Quality control
+
+- Black-frame detection.
+- Frozen-frame detection.
+- Dropped-frame analysis.
+- Audio clipping detection.
+- Loudness verification.
+- Frame-count verification.
+- Synchronisation validation.
+- Colour-range validation.
+- File-integrity checks.
+- Final delivery report.
+
+## Required Deliver Engine
+
+Build:
+
+- Render orchestration.
+- Native encoding.
+- Hardware encoder integration.
+- Audio encoding.
+- Colour-managed export.
+- Image-sequence output.
+- DCP packaging.
+- QC analysis.
+- Render job recovery.
+- Distributed rendering support where feasible.
+
+Every completed render must be checked against its requested delivery settings.
+
+---
+
+# PHASE 10 — PROFESSIONAL UI TRANSFORMATION
+
+The UI must evolve according to the actual requirements of professional production.
+
+Do not force all seven interfaces into one generic layout.
+
+Each interface must have its own workspace structure and specialised panels.
+
+## Common UI principles
+
+- Professional graphite/dark theme.
+- Subtle liquid-glass and frosted-glass elements.
+- Clean and precise typography.
+- Consistent spacing.
+- Minimal unnecessary borders.
+- Customisable dockable panels.
+- Resizable workspaces.
+- Context-sensitive inspectors.
+- Professional keyboard shortcuts.
+- Workspace presets.
+- Multi-monitor support.
+- Clear processing and render indicators.
+
+## Interface-specific layouts
+
+MEDIA:
+Large asset browser, bins, metadata inspector and media preview.
+
+EDIT:
+Large program monitor, source monitor, multitrack timeline, media browser and contextual inspector.
+
+COLOUR:
+Large grading viewer, colour wheels, curves, nodes and professional scopes.
+
+VFX:
+Large composite viewer, node graph, effect controls, roto tools and tracking panels.
+
+CGI:
+3D viewport, scene hierarchy, timeline, materials, lighting and render settings.
+
+AUDIO:
+Multitrack audio timeline, mixer, routing, instruments, effects and metering.
+
+DELIVER:
+Render queue, output configuration, mastering settings, QC reports and delivery history.
+
+Do not overcrowd any workspace.
+
+Make panels resizable, collapsible and dockable.
+
+Allow users to save custom workspace arrangements.
+
+Every visible control must have a real working function.
+
+---
+
+# PHASE 11 — CROSS-INTERFACE INTEGRATION
+
+All seven interfaces must work together as one production ecosystem.
+
+Implement workflows such as:
+
+1. Import footage in Media and use it in Edit.
+2. Send edited clips or sequences to Colour.
+3. Transfer clips and rendered passes to VFX.
+4. Import CGI scenes and renders into VFX and Edit.
+5. Synchronise Audio with the Edit timeline.
+6. Send final sequences to Deliver.
+7. Preserve project settings, media references, frame rates and colour-management information throughout the process.
+
+Implement non-destructive workflows wherever appropriate.
+
+Preserve editable project information when moving between interfaces.
+
+Do not introduce unnecessary intermediate exports that degrade image or audio quality.
+
+---
+
+# PHASE 12 — PROFESSIONAL PERFORMANCE AND STABILITY
+
+The application must be tested under realistic production workloads.
+
+Test:
+
+- Multiple high-resolution video tracks.
+- Multiple simultaneous effects.
+- Large media libraries.
+- Complex node graphs.
+- High-resolution grading.
+- Long audio sessions.
+- Large 3D scenes.
+- High-resolution image sequences.
+- Extended render jobs.
+- High memory and VRAM pressure.
+
+Implement:
+
+- Performance profiling.
+- GPU monitoring.
+- CPU monitoring.
+- Memory monitoring.
+- Frame-time monitoring.
+- Playback diagnostics.
+- Render diagnostics.
+- Crash recovery.
+- Automatic error reporting.
+- Resource cleanup.
+- Regression testing.
+
+Do not sacrifice final output quality to achieve a faster preview.
+
+Use adaptive preview quality where necessary, while keeping final rendering at the requested quality.
+
+---
+
+# PHASE 13 — TESTING AND PROFESSIONAL VALIDATION
+
+Do not consider a feature complete simply because its button, panel or code exists.
+
+Every feature must pass the following:
+
+1. UI interaction test.
+2. Engine integration test.
+3. Real media processing test.
+4. Output correctness test.
+5. Performance test.
+6. Memory stability test.
+7. Error-handling test.
+8. Cross-interface integration test where relevant.
+
+Create representative test projects for each interface.
+
+Use reference images, audio, test footage and technical patterns to validate processing accuracy.
+
+Test colour transforms against known reference values.
+
+Test audio processing with known input signals.
+
+Test timeline operations against exact frame positions.
+
+Test compositing with known alpha and blend results.
+
+Test CGI rendering against expected scene and render properties.
+
+Test final delivery for actual file integrity and format compliance.
+
+Produce an automated test report and a manual validation checklist.
+
+---
+
+# IMPLEMENTATION RULES
+
+1. Do not merely create UI placeholders.
+2. Do not create buttons without real functionality.
+3. Do not simulate professional processing through visual effects on the UI.
+4. Do not replace existing working features unnecessarily.
+5. Do not create duplicate processing engines.
+6. Do not use CPU processing when a suitable GPU implementation is required and available.
+7. Do not force GPU processing where CPU processing is more appropriate.
+8. Do not silently fall back to lower-quality output.
+9. Do not introduce memory leaks or uncontrolled resource allocation.
+10. Do not break existing project compatibility without a migration strategy.
+11. Do not claim support for formats or technologies that are not actually implemented.
+12. Use mature external technologies when they provide better reliability and production quality than a new custom implementation.
+13. Build proper adapters around external technologies so LOOKOUT retains a unified interface.
+14. Preserve editable workflows and non-destructive processing.
+15. Maintain a clear separation between UI, processing logic, engine services and native integrations.
+
+# IMPLEMENTATION STRATEGY
+
+Do not attempt to implement everything through one massive unstructured code change.
+
+Divide the transformation into controlled engineering stages:
+
+STAGE 1 — Existing architecture audit and dependency mapping.
+
+STAGE 2 — Shared GPU, memory, cache and render infrastructure.
+
+STAGE 3 — Media and Edit engine upgrades.
+
+STAGE 4 — Colour science and grading engine upgrades.
+
+STAGE 5 — VFX compositing and tracking engine upgrades.
+
+STAGE 6 — CGI engine and renderer integration.
+
+STAGE 7 — Audio DSP and DAW engine upgrades.
+
+STAGE 8 — Deliver and mastering engine upgrades.
+
+STAGE 9 — UI transformation and cross-interface integration.
+
+STAGE 10 — Full regression testing, performance optimisation and professional validation.
+
+For each stage:
+
+- Inspect the existing implementation.
+- Identify dependencies.
+- Design the engine architecture.
+- Implement the required functionality.
+- Connect the UI.
+- Test real processing.
+- Benchmark performance.
+- Fix regressions.
+- Document the completed work.
+- Proceed only when critical dependencies are stable.
+
+Do not remove or disable existing working functionality to make the upgrade easier.
+
+# FINAL ACCEPTANCE CRITERIA
+
+LOOKOUT must not be declared production-ready until:
+
+- All seven interfaces have their required professional workflows.
+- Each interface has a genuine specialised processing engine.
+- All visible features are connected to working implementations.
+- Shared infrastructure works reliably.
+- Cross-interface workflows preserve project integrity.
+- Colour, image, audio and rendering pipelines are validated.
+- GPU acceleration and CPU fallback work correctly.
+- Large projects can be handled without uncontrolled performance degradation.
+- The application recovers safely from failures.
+- Final outputs meet their specified technical delivery requirements.
+- Automated and manual validation reports are available.
+
+At the end, provide:
+
+1. Complete architecture documentation.
+2. Engine-level implementation report.
+3. Feature implementation matrix.
+4. Working, partial, unverified and missing feature classification.
+5. GPU and CPU performance benchmarks.
+6. Memory and stability report.
+7. Cross-interface integration report.
+8. Known limitations.
+9. Remaining development roadmap.
+
+The final goal is to build LOOKOUT as a unified professional filmmaking and post-production ecosystem, not simply an application that looks similar to established editing software.
+
+Prioritise technical correctness, professional output quality, processing precision, performance, stability, extensibility and a refined editing experience.

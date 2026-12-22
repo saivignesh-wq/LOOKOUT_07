@@ -1,0 +1,1260 @@
+# LOOKOUT — COMPLETE FOUNDATION UPGRADE
+## Part 1: Core Processing, GPU Acceleration, Media, Editing, Layers, Nodes, and Complete UI/UX Redesign
+
+You are working on the existing LOOKOUT desktop video-editing application repository.
+
+Your task is to perform a complete engineering upgrade of the existing application across all the systems specified in this instruction.
+
+This is an implementation task, NOT a documentation task, NOT a planning task, NOT a proposal, and NOT a request to create another development roadmap.
+
+You must inspect the existing source code, understand its architecture, identify incomplete or weak implementations, modify the actual source files, implement the required functionality, integrate all systems, and verify the results.
+
+**The entire Part 1 scope must be implemented in this execution. Do not split it into additional phases, stages, sub-updates, or follow-up prompts.**
+
+---
+
+# 1. PRIMARY OBJECTIVE
+
+Transform LOOKOUT from its current partially implemented editing application into a substantially more professional, integrated, high-performance video-editing foundation.
+
+The application must have:
+
+- A robust native processing architecture.
+- Efficient CPU and GPU processing.
+- A professional media management and playback pipeline.
+- A genuinely functional non-linear editing engine.
+- A professional layer and composition system.
+- A fully executable node-based processing architecture.
+- A redesigned professional desktop interface.
+- Consistent communication between all engines.
+- Reliable project persistence and recovery.
+- A maintainable architecture that can support the advanced Colour, VFX, CGI, Audio and Deliver engines in Part 2.
+
+Do not sacrifice existing working features to achieve the new architecture.
+
+Preserve compatible existing projects, user data, working processing systems, and existing application functionality wherever possible.
+
+# 2. REPOSITORY INSPECTION AND IMPLEMENTATION RULES
+
+Before modifying anything:
+
+1. Inspect the complete repository structure.
+2. Identify the existing languages, frameworks, build systems, native modules, processing engines, UI components, tests and dependencies.
+3. Inspect the existing C++ core, Rust/Tauri infrastructure, TypeScript/React application, GPU backends and media processing modules.
+4. Identify duplicated functionality, incomplete implementations, mock systems, placeholder controls and disconnected modules.
+5. Identify the existing public APIs, IPC contracts, project formats and native interfaces.
+6. Determine which existing systems can be upgraded and which genuinely require replacement.
+
+Do not assume that a feature works merely because a class, interface, component or function exists.
+
+Do not create duplicate engines when an existing engine can be upgraded.
+
+Do not replace functional code with simplified demonstrations.
+
+Do not silently remove existing capabilities.
+
+Do not create fake buttons, decorative processing controls, simulated rendering, placeholder timelines or mock node execution.
+
+Every implemented feature must have a real execution path.
+
+Where a required capability depends on unavailable hardware, platform APIs or external dependencies, implement a suitable architecture and fallback, and explicitly identify the unverified part.
+
+# 3. REQUIRED PROGRAMMING LANGUAGES AND ARCHITECTURE
+
+Use a properly separated multi-language architecture.
+
+## 3.1 C++20 or newer — Native processing foundation
+
+Use C++ for computationally intensive systems:
+
+- Video frame processing.
+- Image processing.
+- Timeline evaluation.
+- Compositing.
+- Effect execution.
+- GPU command orchestration where appropriate.
+- Audio DSP foundations.
+- Memory and buffer management.
+- Native media processing.
+- High-performance mathematical operations.
+- Geometry and simulation foundations.
+- Multithreaded processing.
+
+Use modern C++ practices, RAII, move semantics, appropriate ownership models, thread-safe data structures and predictable memory management.
+
+Keep processing logic independent of UI rendering.
+
+## 3.2 Rust — Desktop and native infrastructure
+
+Use Rust for:
+
+- Tauri desktop infrastructure.
+- Native application services.
+- IPC.
+- File operations.
+- Process management.
+- Background services.
+- Secure plugin communication boundaries.
+- Resource lifecycle management.
+- Platform-specific native integration.
+- Application-level concurrency and task coordination.
+
+## 3.3 TypeScript and React — Application interface
+
+Use TypeScript and React for:
+
+- Workspace interfaces.
+- Timeline interaction.
+- Layer interaction.
+- Node editor interface.
+- Inspector panels.
+- Media browser.
+- Project management.
+- Docking and panel layouts.
+- Application commands.
+- User preferences.
+- Interactive visual controls.
+
+The UI must not perform expensive media processing directly on its main thread.
+
+## 3.4 Python — Production automation
+
+Maintain Python support for:
+
+- Procedural workflows.
+- Batch operations.
+- Pipeline automation.
+- Asset preparation.
+- Development and testing utilities.
+- Future scripting interfaces.
+
+## 3.5 Integration requirements
+
+Use well-defined native interfaces between the languages.
+
+Where appropriate, use Node-API, C ABI or another suitable stable boundary for C++ integration.
+
+Ensure that native integration is genuinely buildable and enabled in the intended production configuration. Do not leave the C++ engine disconnected behind an optional feature that is never activated.
+
+Avoid unnecessary serialization and memory copying between processes.
+
+Use shared-memory or zero-copy approaches where practical and safe.
+
+Document API contracts in source code where needed, but do not turn this task into a documentation-only deliverable.
+
+# 4. CORE PROCESSING ENGINE
+
+Upgrade the core processing engine into the common execution foundation for all LOOKOUT workspaces.
+
+## 4.1 Processing architecture
+
+Implement:
+
+- Central processing scheduler.
+- CPU task scheduler.
+- GPU task scheduler.
+- Dependency-aware execution.
+- Asynchronous job execution.
+- Task prioritisation.
+- Cancellation.
+- Progress reporting.
+- Resource tracking.
+- Processing graph evaluation.
+- Frame evaluation.
+- Incremental recomputation.
+- Shared result caching.
+- Error propagation.
+- Resource cleanup.
+
+The engine must distinguish interactive preview work from background and final-quality work.
+
+Prioritise interactive operations so that a long render does not unnecessarily block editing.
+
+## 4.2 Multithreading
+
+Implement appropriate multithreaded execution for:
+
+- Media decoding.
+- Frame processing.
+- Effects.
+- Compositing.
+- Thumbnail generation.
+- Waveform generation.
+- Background caching.
+- Export.
+- Node graph evaluation.
+
+Avoid uncontrolled thread creation.
+
+Use thread pools, job queues, bounded concurrency and proper synchronisation.
+
+Prevent deadlocks, race conditions and unnecessary contention.
+
+## 4.3 Memory management
+
+Implement a consistent resource-management strategy for:
+
+- CPU memory.
+- GPU memory.
+- Video frames.
+- Audio buffers.
+- Textures.
+- Render targets.
+- Intermediate processing results.
+- Node caches.
+- Media caches.
+
+Include:
+
+- Reusable buffer pools.
+- Memory budgets.
+- Cache eviction.
+- Resource lifetime tracking.
+- Reference-safe ownership.
+- GPU resource cleanup.
+- Out-of-memory handling.
+- Large-project memory management.
+
+Avoid repeatedly allocating large frame buffers during playback.
+
+## 4.4 Processing quality
+
+Support appropriate processing precision, colour formats, image dimensions and frame formats.
+
+Avoid unnecessary precision loss between operations.
+
+Provide suitable intermediate formats for high-quality compositing and future HDR workflows.
+
+Keep preview-quality processing separate from final-quality rendering without changing the underlying project result unpredictably.
+
+# 5. GPU ACCELERATION ENGINE
+
+Upgrade the GPU architecture from a basic graphics or compute demonstration into a real processing backend.
+
+Do not claim that WebGPU, WebGL2, CUDA, Vulkan, Direct3D or Metal is supported unless the implementation actually uses that backend successfully.
+
+## 5.1 GPU architecture
+
+Design a backend abstraction capable of supporting:
+
+- WebGPU.
+- Vulkan.
+- Direct3D 12.
+- Metal.
+- CUDA where appropriate.
+- WebGL2 fallback for compatible operations.
+
+Do not require every backend to be available on every platform.
+
+Use capability detection and select the best supported backend.
+
+Prioritise the currently supported production path and retain reliable fallbacks.
+
+## 5.2 GPU workloads
+
+Implement or upgrade GPU processing for suitable operations:
+
+- Frame scaling.
+- Colour transforms.
+- Image filtering.
+- Blur.
+- Compositing.
+- Blending.
+- Mask processing.
+- Texture processing.
+- Transform operations.
+- Particle computation foundations.
+- Node processing.
+- Video effects.
+- Image conversion.
+
+## 5.3 GPU memory and execution
+
+Implement:
+
+- GPU memory allocation and reuse.
+- Texture and buffer pools.
+- Command queue management.
+- Synchronisation.
+- Resource lifetime tracking.
+- Asynchronous readback.
+- Pipeline caching.
+- Shader compilation and error handling.
+- Device-loss handling.
+- GPU capability reporting.
+- CPU fallback.
+
+Avoid excessive CPU-to-GPU and GPU-to-CPU transfers.
+
+Keep intermediate operations on the GPU whenever possible.
+
+## 5.4 Performance management
+
+Provide:
+
+- GPU utilisation information where available.
+- VRAM usage.
+- GPU task status.
+- CPU/GPU execution selection.
+- Processing time measurements.
+- Fallback reporting.
+
+Never present fabricated hardware utilisation numbers.
+
+# 6. MEDIA ENGINE
+
+Build a professional media foundation suitable for serious video production.
+
+## 6.1 Import and decoding
+
+Implement a reliable media import and decoding pipeline using appropriate existing libraries and FFmpeg integration.
+
+Support, subject to actual codec and platform availability:
+
+- Common video containers.
+- Common professional video formats.
+- Audio files.
+- Still images.
+- Image sequences.
+- High-resolution footage.
+- Variable frame-rate media.
+- Different frame rates.
+- Different resolutions.
+- Different pixel formats.
+- Different audio sample rates and channel layouts.
+
+Use proper media probing and metadata extraction.
+
+## 6.2 Media browser
+
+Redesign the media browser to include:
+
+- Project bins.
+- Folder organisation.
+- Thumbnail view.
+- List view.
+- Metadata display.
+- Search.
+- Filtering.
+- Sorting.
+- Tags.
+- Ratings or labels.
+- Media selection.
+- Multi-selection.
+- Drag-and-drop into timelines.
+- Media preview.
+- Source information.
+- Missing-media indicators.
+- Duplicate detection where practical.
+
+## 6.3 Proxy and cache workflows
+
+Implement:
+
+- Proxy generation.
+- Proxy attachment.
+- Proxy relinking.
+- Original/proxy switching.
+- Resolution selection.
+- Background proxy generation.
+- Thumbnail caching.
+- Waveform caching.
+- Frame caching.
+- Cache invalidation.
+- Cache persistence where appropriate.
+
+The user must be able to work with high-resolution footage using proxies and return to original-quality media for final output.
+
+## 6.4 Playback and decoding
+
+Implement:
+
+- Asynchronous decoding.
+- Frame buffering.
+- Audio buffering.
+- Frame-accurate seeking.
+- Playback prefetch.
+- Scrubbing.
+- Playback at different speeds.
+- Reverse playback where supported.
+- Dropped-frame reporting.
+- Decoder error handling.
+- Variable-frame-rate timestamp handling.
+
+Playback should remain responsive during timeline interaction and background work.
+
+## 6.5 Media relinking
+
+Implement robust missing-media recovery:
+
+- Detect missing files.
+- Display affected media.
+- Relink individual files.
+- Relink folders.
+- Match using filenames and metadata.
+- Preserve timeline references.
+- Validate replacement media before accepting it.
+
+# 7. PROFESSIONAL EDITING ENGINE
+
+This is one of the most important components of Part 1.
+
+Build a genuinely usable non-linear video editing engine.
+
+The timeline must be a real editing environment, not a static visual representation.
+
+## 7.1 Timeline architecture
+
+Implement:
+
+- Multiple video tracks.
+- Multiple audio tracks.
+- Track headers.
+- Track targeting.
+- Track locking.
+- Track visibility.
+- Track muting.
+- Track soloing.
+- Track grouping.
+- Track naming.
+- Track reordering.
+- Track height adjustment.
+- Timeline zoom.
+- Timeline scrolling.
+- Timecode display.
+- Frame display.
+- Ruler.
+- Playhead.
+- Markers.
+- In and out points.
+- Sequence settings.
+
+Use a stable time representation that supports accurate frame-rate and timestamp calculations.
+
+Avoid floating-point time errors accumulating during editing.
+
+## 7.2 Editing operations
+
+Implement real editing behaviour for:
+
+- Insert editing.
+- Overwrite editing.
+- Replace editing.
+- Append editing.
+- Lift.
+- Extract.
+- Ripple delete.
+- Ripple trim.
+- Rolling edit.
+- Slip edit.
+- Slide edit.
+- Split.
+- Cut.
+- Copy.
+- Paste.
+- Duplicate.
+- Move.
+- Trim.
+- Extend.
+- Delete.
+
+Editing operations must update affected clips and track positions correctly.
+
+Do not allow unintended overlaps or gaps when the selected editing operation should prevent them.
+
+## 7.3 Clip interaction
+
+Support:
+
+- Dragging clips.
+- Moving clips between tracks.
+- Trimming clip edges.
+- Snapping.
+- Magnetic alignment where enabled.
+- Multi-clip selection.
+- Range selection.
+- Linked audio/video selection.
+- Group movement.
+- Clip duplication.
+- Context menus.
+- Keyboard shortcuts.
+- Undo and redo.
+
+Implement proper interaction feedback and clear selection states.
+
+## 7.4 Advanced timeline functions
+
+Implement the architecture and functional support for:
+
+- Nested sequences.
+- Compound clips.
+- Sequence nesting.
+- Speed changes.
+- Time remapping.
+- Speed ramps.
+- Freeze frames.
+- Reverse clips where supported.
+- Audio/video synchronisation.
+- Multicam foundations.
+- Sequence markers.
+- Clip markers.
+- Transition handles.
+- Adjustment layers.
+- Track compositing.
+- Keyframe animation.
+
+## 7.5 Playback monitors
+
+Build professional source and program monitors.
+
+Include:
+
+- Source preview.
+- Timeline/program preview.
+- Playback controls.
+- Timecode.
+- In/out points.
+- Frame stepping.
+- Playback resolution.
+- Fit and zoom.
+- Safe-area overlays where appropriate.
+- Full-screen preview.
+- Display quality selection.
+
+The program monitor must show the actual evaluated timeline result.
+
+It must not display a static placeholder image when a project is playing.
+
+## 7.6 Editing inspector
+
+Create a contextual inspector that changes based on the selected item.
+
+For video clips, expose appropriate controls such as:
+
+- Position.
+- Scale.
+- Rotation.
+- Anchor point.
+- Opacity.
+- Crop.
+- Blend mode.
+- Speed.
+- Volume for linked media.
+- Effects.
+- Keyframes.
+- Transform properties.
+
+For audio clips, expose relevant audio controls.
+
+For text, shapes and other layers, expose their respective properties.
+
+Do not display irrelevant controls for the selected item.
+
+## 7.7 Transitions
+
+Implement a proper transition system with:
+
+- Duration.
+- Start and end behaviour.
+- Alignment.
+- Editable parameters.
+- Preview.
+- Keyframe support where appropriate.
+- Presets.
+- GPU processing where appropriate.
+
+Transitions must execute on the timeline and render correctly.
+
+# 8. PROFESSIONAL LAYER ENGINE
+
+Upgrade the layer engine into a common hierarchical composition system.
+
+## 8.1 Layer types
+
+Support the architecture for:
+
+- Video layers.
+- Audio layers.
+- Text layers.
+- Shape layers.
+- Image layers.
+- Solid layers.
+- Adjustment layers.
+- Mask layers.
+- 3D objects.
+- Cameras.
+- Lights.
+- Particle systems.
+- Precompositions.
+- Null/control layers.
+
+## 8.2 Hierarchy and organisation
+
+Implement:
+
+- Layer hierarchy.
+- Parent-child relationships.
+- Groups.
+- Nested groups.
+- Layer ordering.
+- Layer naming.
+- Visibility.
+- Locking.
+- Solo.
+- Shy or hidden-layer organisation where appropriate.
+- Enable/disable.
+- Multi-selection.
+- Group transformations.
+
+## 8.3 Transform system
+
+Provide editable and animatable:
+
+- Position.
+- Scale.
+- Rotation.
+- Anchor point.
+- Opacity.
+- Skew where appropriate.
+- 2D and 3D transforms.
+- Coordinate-space handling.
+
+Ensure parent transformations propagate correctly.
+
+## 8.4 Masks and shapes
+
+Implement actual mask functionality:
+
+- Rectangle.
+- Ellipse.
+- Polygon.
+- Bezier path.
+- Freeform drawing.
+- Multiple masks.
+- Add.
+- Subtract.
+- Intersect.
+- Difference.
+- Feather.
+- Expansion.
+- Inversion.
+- Animated mask paths.
+- Mask opacity.
+
+Masks must affect the selected media or composition correctly.
+
+They must not simply blacken the entire application preview.
+
+## 8.5 Animation
+
+Implement:
+
+- Property keyframes.
+- Bezier interpolation.
+- Linear interpolation.
+- Hold interpolation.
+- Ease in.
+- Ease out.
+- Custom easing.
+- Motion paths.
+- Graph editor foundations.
+- Keyframe copying and pasting.
+- Keyframe selection.
+- Keyframe movement.
+- Keyframe deletion.
+
+Provide clear visual keyframe controls.
+
+# 9. PROFESSIONAL NODE ENGINE
+
+Upgrade the existing node graph into a real processing system.
+
+The node graph must execute operations and produce actual results.
+
+It must not be a decorative diagram.
+
+## 9.1 Node architecture
+
+Implement:
+
+- Node registry.
+- Typed inputs.
+- Typed outputs.
+- Sockets.
+- Connections.
+- Validation.
+- Dependency tracking.
+- Execution order.
+- Graph evaluation.
+- Error reporting.
+- Node bypass.
+- Node enable/disable.
+- Node grouping.
+- Rerouting.
+- Node duplication.
+- Node deletion.
+- Node search.
+- Node categories.
+
+Prevent invalid connections.
+
+Prevent dependency cycles unless a node type explicitly supports a controlled feedback mechanism.
+
+## 9.2 Node categories
+
+Build the architecture to support:
+
+- Media nodes.
+- Image nodes.
+- Transform nodes.
+- Colour nodes.
+- Blur and filtering nodes.
+- Mask nodes.
+- Compositing nodes.
+- Keying nodes.
+- Geometry nodes.
+- Texture nodes.
+- 3D nodes.
+- Particle nodes.
+- Audio nodes.
+- Utility nodes.
+
+## 9.3 Node execution
+
+Implement:
+
+- CPU execution.
+- GPU execution.
+- Backend selection.
+- Input validation.
+- Intermediate result handling.
+- Caching.
+- Incremental recomputation.
+- Dependency-based invalidation.
+- Preview generation.
+- Full-quality evaluation.
+- Error propagation.
+- Performance tracking.
+
+Only recalculate nodes whose inputs or dependencies have changed.
+
+## 9.4 Node editor interface
+
+Build a professional node editor with:
+
+- Zoom.
+- Pan.
+- Selection.
+- Multi-selection.
+- Connection creation.
+- Connection removal.
+- Node search.
+- Context menus.
+- Node previews where appropriate.
+- Grouping.
+- Frame or backdrop organisation.
+- Minimap where useful.
+- Automatic layout where appropriate.
+- Keyboard shortcuts.
+
+Keep the graph responsive even with larger node networks.
+
+## 9.5 Shared execution
+
+The node engine must be designed to connect with the editing, layer, colour, VFX, CGI and audio engines.
+
+Do not create separate incompatible node formats for each workspace.
+
+Provide appropriate node-domain types while retaining shared graph infrastructure.
+
+# 10. COMPLETE UI/UX REDESIGN
+
+Redesign the entire LOOKOUT application interface.
+
+Do not merely reskin the current UI.
+
+The application must visually and behaviourally feel like a serious professional video editing and creative production application.
+
+Use professional desktop creative software as workflow references, including Premiere Pro, After Effects, DaVinci Resolve and Blender.
+
+Do not directly copy their branding, exact interface layouts or proprietary artwork.
+
+## 10.1 Visual direction
+
+Use:
+
+- Deep graphite.
+- Industrial black.
+- Layered dark surfaces.
+- Subtle liquid-glass elements.
+- Controlled transparency.
+- Restrained highlights.
+- Fine borders.
+- Clear hierarchy.
+- Precise typography.
+- Professional spacing.
+- Consistent iconography.
+
+Suggested base palette:
+
+- Main background: #101113.
+- Secondary surface: #141619.
+- Panel surface: #191C20.
+- Elevated surface: #202328.
+- Muted text: neutral grey.
+- Primary text: soft white.
+- Accent: restrained neutral or metallic highlight.
+
+Avoid:
+
+- Bright blue buttons.
+- White opaque navigation boxes.
+- Excessive gradients.
+- Cartoonish icons.
+- Excessive rounded cards.
+- Generic dashboard layouts.
+- Mobile-app-style layouts.
+- Unnecessary animations.
+- Excessive glass blur that reduces readability.
+- Decorative controls that do not work.
+
+## 10.2 Main application layout
+
+Create a professional desktop application shell.
+
+Include:
+
+- Application title bar.
+- Native-compatible window controls.
+- Main menu.
+- Workspace selector.
+- Project tabs.
+- Main working area.
+- Contextual panels.
+- Status information.
+- Notification area.
+- Processing status.
+- Application settings.
+
+The top-right area must be reserved for minimise, maximise/restore and close controls.
+
+Do not add another unnecessary application menu beside the window controls.
+
+Support up to five project/document tabs with clear active-tab behaviour.
+
+## 10.3 Main menus
+
+Implement appropriate menus:
+
+- File.
+- Edit.
+- View.
+- Sequence.
+- Effects.
+- Tools.
+- Windows.
+- Settings.
+- Help.
+
+Include functional commands, keyboard shortcuts, menu states and appropriate disabled states.
+
+Place export functionality inside the File menu and provide suitable delivery access elsewhere when needed.
+
+## 10.4 Seven workspaces
+
+Preserve and improve the seven-workspace application structure:
+
+1. Media.
+2. Edit.
+3. Colour.
+4. VFX.
+5. CGI.
+6. Audio.
+7. Deliver.
+
+For Part 1, fully implement and redesign the Media and Edit workspace workflows and the shared application shell.
+
+Prepare consistent navigation, panel infrastructure and workspace integration for the remaining workspaces.
+
+Do not force every workspace to use the same layout.
+
+Each workspace must eventually have its own suitable visual hierarchy, tools and panels.
+
+## 10.5 Media workspace UI
+
+Create a professional media-management layout with:
+
+- Media browser.
+- Bin hierarchy.
+- Search and filtering.
+- Metadata inspector.
+- Source viewer.
+- Thumbnail/list view.
+- Import controls.
+- Proxy controls.
+- Media status.
+
+## 10.6 Edit workspace UI
+
+This workspace must feel like a professional editing environment immediately.
+
+Provide a carefully balanced layout with:
+
+- Project/media panel.
+- Source monitor.
+- Program monitor.
+- Timeline.
+- Track headers.
+- Tool selection.
+- Effects browser.
+- Transition browser.
+- Inspector.
+- Keyframe controls.
+- Timeline navigation.
+
+The timeline must have sufficient visual prominence.
+
+Do not bury the timeline under unnecessary cards or decorative panels.
+
+Use appropriate panel resizing and layout persistence.
+
+## 10.7 Contextual inspector
+
+The inspector must display controls based on the current selection.
+
+It must support:
+
+- Numeric inputs.
+- Sliders.
+- Toggles.
+- Dropdowns.
+- Colour controls.
+- Keyframe indicators.
+- Expandable sections.
+- Reset controls.
+- Editable values.
+- Parameter grouping.
+
+Changes must update the actual processing engine.
+
+## 10.8 Docking and workspace management
+
+Implement:
+
+- Resizable panels.
+- Dockable panels.
+- Floating panels where supported.
+- Collapsible panels.
+- Panel tabs.
+- Panel reordering.
+- Workspace presets.
+- Layout reset.
+- Layout persistence.
+- Saved user layouts.
+
+Ensure layout changes do not break the underlying application state.
+
+## 10.9 Interaction and visual quality
+
+Implement:
+
+- Consistent hover feedback.
+- Clear selection feedback.
+- Keyboard shortcuts.
+- Context menus.
+- Drag-and-drop.
+- Tooltips.
+- Appropriate transitions.
+- Accessible contrast.
+- Clear disabled states.
+- Undo/redo feedback.
+- Processing feedback.
+
+Animations must never obstruct editing or cause unnecessary UI latency.
+
+# 11. SCREEN 01 — INTRODUCTION AND APPLICATION LOADING
+
+Preserve and improve the existing Screen 01 concept.
+
+Requirements:
+
+- Professional intro video.
+- Display inside a 3:4 application presentation area, even if the original video is 9:16.
+- Curved video container edges.
+- Dark application surroundings.
+- Appropriate video scaling and cropping.
+- Black loading presentation over the video.
+- Loading completion must correspond to actual application readiness, not an arbitrary timer.
+- Smooth transition into Screen 02.
+- Proper error handling if the intro video is unavailable.
+- Do not allow the intro to block startup indefinitely.
+
+# 12. SCREEN 02 — MAIN APPLICATION
+
+Screen 02 must open the actual professional application interface.
+
+Requirements:
+
+- Fully redesigned main shell.
+- Functional menus.
+- Workspace navigation.
+- Project tabs.
+- Media and Edit workspace.
+- Functional panels.
+- Timeline interaction.
+- Contextual inspector.
+- Processing feedback.
+- Dockable layout infrastructure.
+- Project opening and saving.
+- Application settings.
+
+Do not make Screen 02 a static design mockup.
+
+# 13. PROJECT SYSTEM AND DATA INTEGRITY
+
+Upgrade project handling to support the new architecture.
+
+Implement or improve:
+
+- Project creation.
+- Project opening.
+- Project saving.
+- Save As.
+- Autosave.
+- Recovery.
+- Backup.
+- Project versioning.
+- Data validation.
+- Migration support.
+- Missing-media tracking.
+- Relative and absolute media references.
+- Workspace layout persistence.
+- Timeline state persistence.
+- Layer state persistence.
+- Node graph persistence.
+
+Maintain backward compatibility wherever practical.
+
+Use safe migrations for existing projects.
+
+Never silently destroy or overwrite project data during migration.
+
+# 14. UNDO, REDO AND COMMAND ARCHITECTURE
+
+Create a consistent command system for editing operations and application actions.
+
+Support:
+
+- Undo.
+- Redo.
+- Command history.
+- Transactional operations.
+- Grouped commands.
+- Reversible edits.
+- Keyboard shortcuts.
+
+Avoid creating separate incompatible history systems in every workspace.
+
+# 15. PERFORMANCE AND RESPONSIVENESS REQUIREMENTS
+
+Optimise the entire application for real production workloads.
+
+Implement and investigate:
+
+- Efficient frame evaluation.
+- GPU acceleration.
+- Multithreaded execution.
+- Memory pooling.
+- Cache reuse.
+- Proxy playback.
+- Background decoding.
+- Asynchronous processing.
+- UI thread isolation.
+- Efficient timeline rendering.
+- Virtualised large lists.
+- Efficient node graph rendering.
+- Resource cleanup.
+- Large-project handling.
+
+Target 4K and 8K workflows where hardware and codecs permit.
+
+Do not promise real-time 8K playback on all hardware.
+
+Measure:
+
+- Startup time.
+- Media import time.
+- Frame decode time.
+- Timeline interaction latency.
+- Playback performance.
+- Node execution time.
+- Memory usage.
+- GPU memory usage where available.
+- Background task performance.
+
+Do not invent performance measurements.
+
+# 16. ERROR HANDLING AND RELIABILITY
+
+Implement proper handling for:
+
+- Unsupported media.
+- Corrupt media.
+- Missing media.
+- GPU failures.
+- Shader compilation errors.
+- Memory exhaustion.
+- Invalid node connections.
+- Failed processing tasks.
+- Project loading failures.
+- Save failures.
+- Export preparation failures.
+- Native bridge failures.
+
+Provide useful error messages and safe recovery behaviour.
+
+Avoid silent failures.
+
+# 17. TESTING AND VALIDATION
+
+Create or upgrade tests for all major systems.
+
+Include:
+
+- C++ unit tests.
+- Rust tests.
+- TypeScript tests.
+- Native bridge tests.
+- Timeline operation tests.
+- Media decoding tests.
+- Layer hierarchy tests.
+- Mask tests.
+- Node graph execution tests.
+- GPU backend tests where hardware is available.
+- Project save/load tests.
+- Undo/redo tests.
+- UI interaction tests.
+- Integration tests.
+- Performance regression tests.
+
+Verify that:
+
+- Existing features continue to work.
+- Timeline operations produce correct results.
+- Layer operations affect the correct objects.
+- Nodes execute and produce valid outputs.
+- Media playback uses actual decoded frames.
+- Project state survives saving and reopening.
+- GPU fallback works where supported.
+- UI controls connect to actual engine parameters.
+
+Run the available build and test commands.
+
+Fix failures introduced by this upgrade.
+
+Do not claim that tests passed if they were not executed.
+
+# 18. CROSS-PLATFORM AND BUILD REQUIREMENTS
+
+Preserve the existing platform architecture.
+
+Inspect and validate available targets:
+
+- Windows x86_64.
+- Linux x86_64.
+- macOS where development hardware and toolchains are available.
+
+Maintain correct conditional compilation and platform-specific backend selection.
+
+Do not claim a platform is verified without a successful build or runtime test on that platform.
+
+Do not remove existing platform compatibility to simplify implementation.
+
+# 19. IMPLEMENTATION QUALITY RULES
+
+These rules are mandatory:
+
+1. Modify actual source code.
+2. Complete the entire Part 1 scope in this execution.
+3. Do not create another phase or stage.
+4. Do not return a document instead of implementation.
+5. Do not merely describe proposed code.
+6. Do not use fake processing implementations.
+7. Do not create decorative-only UI controls.
+8. Do not duplicate existing systems unnecessarily.
+9. Do not break existing project compatibility without a migration.
+10. Do not disable existing engines to avoid integration work.
+11. Do not claim unverified hardware or platform support.
+12. Do not report a feature as complete if it only has a UI.
+13. Do not leave core processing disconnected from the UI.
+14. Do not leave GPU processing as an unused optional demonstration.
+15. Do not leave timeline, layers and nodes as independent mock systems.
+
+When an implementation is too large to complete safely within the available execution environment, implement the highest-priority functional portions, preserve a buildable repository, and report the exact incomplete scope. Never fabricate completion.
+
+# 20. FINAL ACCEPTANCE CONDITIONS
+
+Part 1 is complete only when the following are achieved:
+
+- The core processing architecture has been upgraded.
+- CPU processing and task scheduling work.
+- GPU backend selection and supported GPU operations work.
+- Media import, decoding and playback work.
+- Proxy and cache workflows work.
+- Timeline editing operations work.
+- Source and program monitors display actual media.
+- Layer hierarchy and transformations work.
+- Masks and keyframes work.
+- Node graphs execute real processing.
+- Timeline, layers and nodes communicate through shared project and processing systems.
+- The Media and Edit workspace interfaces are redesigned and functional.
+- The application shell and workspace infrastructure are redesigned.
+- Screen 01 and Screen 02 operate correctly.
+- Project saving, loading, autosave and recovery work.
+- Existing functionality and compatibility have been preserved wherever practical.
+- Available tests and builds have been executed.
+
+# 21. FINAL EXECUTION REPORT
+
+After implementation, provide a concise, factual report containing:
+
+1. Files and modules changed.
+2. New systems implemented.
+3. Existing systems upgraded.
+4. Architecture changes.
+5. GPU backends actually implemented and tested.
+6. Media formats actually tested.
+7. Timeline operations verified.
+8. Layer operations verified.
+9. Node operations verified.
+10. UI/UX changes completed.
+11. Build results.
+12. Test results.
+13. Performance measurements actually obtained.
+14. Known limitations.
+15. Incomplete features.
+16. Platforms and hardware not tested.
+
+Use these status categories:
+
+- IMPLEMENTED AND VERIFIED.
+- IMPLEMENTED BUT NOT FULLY VERIFIED.
+- PARTIALLY IMPLEMENTED.
+- NOT IMPLEMENTED.
+- NOT TESTED.
+
+Do not use vague statements such as "fully professional", "Hollywood-ready" or "lag-free" as substitutes for evidence.
+
+# FINAL INSTRUCTION
+
+Start by inspecting the existing LOOKOUT repository.
+
+Then implement the complete Part 1 upgrade directly in the existing project.
+
+Do not stop after producing an analysis, plan, architecture document, checklist or design proposal.
+
+Do not ask me to approve each subsystem separately.
+
+Make reasonable engineering decisions independently, preserve working functionality, complete the integration, build the application and run the available tests.
+
+**The expected output is an updated, functional LOOKOUT codebase — not a document describing what should be built.**

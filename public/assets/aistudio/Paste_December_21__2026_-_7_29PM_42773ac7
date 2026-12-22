@@ -1,0 +1,2158 @@
+# LOOKOUT
+# COMPLETE PROFESSIONAL CINEMATIC PRODUCTION SUITE
+## MASTER PRODUCT SPECIFICATION — COMPLETE APPLICATION TRANSFORMATION
+
+**Project:** LOOKOUT Professional Video Editing and Post-Production Application  
+**Objective:** Transform the existing LOOKOUT application into a complete, integrated, professional cinematic production and post-production suite.  
+**Scope:** Application UI, all seven workspaces, processing engines, effects, controls, GPU, CPU, memory, performance, project management, rendering and professional workflows.
+
+---
+
+# PART 1 — THE COMPLETE PRODUCT VISION
+
+## 1.1 Primary Objective
+
+Transform LOOKOUT into a professional cinematic production application capable of handling demanding filmmaking, advertising, documentary, television, streaming, visual-effects and CGI production workflows.
+
+The application must combine the capabilities of professional software categories represented by:
+
+- DaVinci Resolve — editing, colour grading and finishing.
+- Adobe Premiere Pro — nonlinear editing.
+- Adobe After Effects — motion graphics and visual effects.
+- Foundry Nuke — professional node-based compositing.
+- Blender and Autodesk Maya — 3D production.
+- Houdini — procedural workflows and simulations.
+- Pro Tools — audio post-production.
+
+These are capability references, not interfaces or implementations to copy.
+
+LOOKOUT must have its own professional visual identity, architecture, engines, workflows and integrated project environment.
+
+The objective is not to create a simple video editor with many effects.
+
+The objective is to create a complete cinematic production environment.
+
+## 1.2 Core Product Requirements
+
+The finished application must provide:
+
+1. Professional media management.
+2. Professional nonlinear editing.
+3. Advanced cinematic colour grading.
+4. Professional visual-effects compositing.
+5. Full 3D CGI production capabilities.
+6. Professional audio post-production.
+7. Professional rendering and delivery.
+8. Unified project and media management.
+9. Shared effects, animation and processing architecture.
+10. Professional GPU and CPU acceleration.
+11. High-precision colour and HDR workflows.
+12. Reliable project recovery and autosave.
+13. Customisable professional workspaces.
+14. A scalable plugin architecture.
+15. Cross-workspace interoperability.
+
+Every feature must have an actual implementation, functional controls, appropriate engine integration and verification.
+
+---
+
+# PART 2 — EXISTING APPLICATION AUDIT AND PRESERVATION
+
+## 2.1 Existing Application
+
+The current LOOKOUT application already has an existing TypeScript, React, Rust/Tauri and C++ native-processing foundation.
+
+It has undergone previous development stages, including native C++ processing, Node-API, worker scheduling, Tauri integration foundations, unified frame architecture and processing graph development.
+
+Do not assume every component is complete or verified.
+
+Before making modifications, inspect the actual source code.
+
+Audit:
+
+- Existing seven workspace implementations.
+- React and TypeScript application.
+- Rust/Tauri backend.
+- C++20 native core.
+- Node-API integration.
+- Native worker pool.
+- Unified frame and buffer architecture.
+- Unified processing graph.
+- Adaptive CPU scheduler.
+- GPU and WebGPU implementation.
+- Existing effects.
+- Timeline and playback.
+- Colour processing.
+- VFX and CGI foundations.
+- Audio processing.
+- Media decoding.
+- Export and encoding.
+- Project storage.
+- Memory management.
+- Cache management.
+- Existing tests.
+- Existing application UI.
+
+## 2.2 Preservation Rules
+
+Do not rebuild the entire application from scratch.
+
+Preserve:
+
+- Working processing engines.
+- Existing project files.
+- Project loading and saving.
+- Existing APIs.
+- C-ABI v1.0.0 compatibility.
+- Tauri command contracts.
+- Existing effects.
+- Existing keyboard shortcuts.
+- Media references.
+- Plugin contracts.
+- Existing user settings.
+
+Where an existing implementation is incomplete, improve it.
+
+Where an implementation is fundamentally unsuitable, propose a replacement and migration strategy before removing it.
+
+Do not silently discard user data or functionality.
+
+## 2.3 Required Audit Report
+
+Before major modifications, produce:
+
+1. Current architecture.
+2. Existing implementation status.
+3. Working and verified features.
+4. Partially implemented features.
+5. Missing features.
+6. Broken features.
+7. Performance bottlenecks.
+8. UI limitations.
+9. Engine limitations.
+10. Technical dependencies.
+11. Risks.
+12. Complete proposed implementation sequence.
+
+Wait for approval before destructive or major architectural changes.
+
+---
+
+# PART 3 — APPLICATION ARCHITECTURE AND PROGRAMMING LANGUAGES
+
+## 3.1 Architecture Strategy
+
+Use a hybrid architecture combining custom LOOKOUT engines and established professional libraries.
+
+Maintain clear separation between:
+
+**Presentation Layer**
+- React.
+- TypeScript.
+- TSX.
+- CSS.
+
+**Application Core**
+- Project system.
+- Application state.
+- Command system.
+- Workspace coordination.
+- Undo/redo.
+- Plugin management.
+
+**Processing Architecture**
+- Unified frame model.
+- Processing graph.
+- Effect graph.
+- Task scheduling.
+- Cache management.
+- Resource management.
+
+**Native Processing**
+- C++20 or newer.
+- Native libraries.
+- Multithreaded processing.
+- SIMD where beneficial.
+- Safe memory management.
+
+**System Integration**
+- Rust.
+- Tauri.
+- Operating-system services.
+- File operations.
+- Native commands.
+
+**GPU Architecture**
+- WebGPU/WGSL.
+- CUDA where implemented.
+- Vulkan where implemented.
+- Direct3D 12 where implemented.
+- Metal for future macOS support.
+
+## 3.2 Language Responsibilities
+
+### TypeScript
+
+Use for application orchestration, project logic, processing graph coordination, state management, engine communication, plugin contracts and application services.
+
+### React/TSX
+
+Use for all seven workspaces, timelines, inspectors, viewers, node editors, effect browsers and interactive application components.
+
+### C++20+
+
+Use for intensive computational engines including video processing, compositing, colour processing, audio DSP, geometry, particles and simulations.
+
+### Rust
+
+Use for Tauri, system integration, native commands, application services, safe resource management and platform-specific integration.
+
+### WGSL
+
+Use for actual WebGPU shaders and compute operations.
+
+### CUDA C++
+
+Use for optional NVIDIA-specific acceleration when a genuine implementation is justified.
+
+### Vulkan
+
+Use for an optional cross-vendor native GPU backend when implemented and verified.
+
+### Direct3D 12
+
+Prepare a Windows-native GPU backend where required.
+
+### Metal
+
+Prepare the future macOS GPU backend.
+
+### Supporting technologies
+
+Evaluate and integrate suitable technologies including:
+
+- FFmpeg.
+- OpenColorIO.
+- OpenEXR.
+- OpenUSD.
+- SQLite.
+- VST3 SDK.
+- Suitable professional rendering libraries.
+- Suitable media codec libraries.
+
+Do not add technologies merely to increase the number of languages or dependencies.
+
+---
+
+# PART 4 — COMPLETE PROFESSIONAL APPLICATION UI
+
+## 4.1 Visual Identity
+
+LOOKOUT must have a refined, professional, cinematic workstation identity.
+
+Use:
+
+- Deep graphite.
+- Black.
+- Dark neutral surfaces.
+- Subtle liquid-glass panels.
+- Restrained metallic details.
+- Carefully controlled transparency.
+- Refined borders.
+- Professional typography.
+- Consistent iconography.
+- Clear hierarchy.
+- Smooth interactions.
+
+Suggested foundational palette:
+
+- Main background: #101113.
+- Secondary surface: #141619.
+- Panel surface: #191C20.
+- Elevated surface: #202328.
+- Neutral text: appropriate high-contrast greys.
+- Accent: restrained and context-sensitive.
+
+Avoid excessive blue accents, unnecessary gradients, opaque white navigation boxes, decorative clutter and gaming-style visual effects.
+
+The visual design must support long editing sessions and high information density.
+
+## 4.2 Application Structure
+
+Implement:
+
+- Professional top-level application navigation.
+- File menu.
+- Windows menu.
+- Effects menu.
+- Settings menu.
+- Help menu.
+- Up to five project tabs.
+- Standard operating-system window controls.
+- Workspace switching.
+- Customisable panel layouts.
+- Dockable panels.
+- Resizable panels.
+- Multi-monitor support.
+- Context menus.
+- Search.
+- Keyboard shortcuts.
+- Undo and redo.
+- Tooltips.
+- Application preferences.
+
+Keep Export under File as previously specified.
+
+Do not add an unnecessary separate top-right application menu.
+
+## 4.3 Screen 01 — Application Introduction
+
+Preserve the existing intro-video concept.
+
+Requirements:
+
+- 3:4 application presentation box.
+- Curved edges.
+- Support for source videos in other aspect ratios.
+- Proper video fitting.
+- Black loading overlay.
+- Loading progress that reflects actual loading.
+- Smooth transition to the main application.
+- Correct application startup behaviour.
+
+Do not break the existing intro experience while redesigning Screen 02.
+
+## 4.4 Screen 02 — Main Application
+
+Screen 02 is the complete professional production environment.
+
+Its layout must adapt to the active workspace.
+
+Each workspace must have specialised panels and controls instead of forcing identical layouts across all seven interfaces.
+
+---
+
+# PART 5 — WORKSPACE 01: MEDIA
+
+## 5.1 Purpose
+
+Create a professional media-management and preparation environment.
+
+## 5.2 Interface
+
+Include:
+
+- Media browser.
+- Project bin.
+- Folder hierarchy.
+- Asset list.
+- Thumbnail grid.
+- Media viewer.
+- Metadata inspector.
+- Search and filtering.
+- Import panel.
+- Proxy controls.
+- Media processing status.
+- Audio waveform and video thumbnail tools.
+
+## 5.3 Features
+
+Implement:
+
+- Video import.
+- Audio import.
+- Image import.
+- Image-sequence import.
+- RAW format handling where supported.
+- Media metadata extraction.
+- Codec identification.
+- Resolution and frame-rate detection.
+- Colour metadata inspection.
+- Timecode information.
+- Folder and bin management.
+- Smart collections.
+- Tags.
+- Keywords.
+- Favourites.
+- Duplicate detection.
+- Thumbnail generation.
+- Waveform generation.
+- Proxy generation.
+- Proxy relinking.
+- Original media relinking.
+- Transcoding.
+- Offline media detection.
+- Media validation.
+- Batch processing.
+
+## 5.4 Professional Controls
+
+Provide:
+
+- Thumbnail size.
+- List and grid view.
+- Sort by name, date, duration and metadata.
+- Filter by media type.
+- Resolution filtering.
+- Frame-rate filtering.
+- Codec filtering.
+- Proxy quality.
+- Proxy resolution.
+- Transcoding profiles.
+- Metadata visibility.
+- Viewer playback controls.
+
+## 5.5 Engine Requirements
+
+Use appropriate media decoding and metadata libraries.
+
+Avoid unnecessary full-resolution decoding.
+
+Support asynchronous thumbnail and waveform generation.
+
+Use resource-aware background scheduling.
+
+Preserve source media and avoid destructive operations.
+
+---
+
+# PART 6 — WORKSPACE 02: EDIT
+
+## 6.1 Purpose
+
+Develop a professional nonlinear editing environment for complex cinematic projects.
+
+This workspace must be one of the application's strongest engines.
+
+## 6.2 Interface
+
+Include:
+
+- Professional timeline.
+- Multi-track video and audio tracks.
+- Source viewer.
+- Program viewer.
+- Media browser.
+- Effects browser.
+- Inspector.
+- Keyframe editor.
+- Transition controls.
+- Timeline navigation.
+- Audio waveform display.
+- Playback controls.
+- Track controls.
+- Timeline toolbar.
+
+The timeline must support precise editing, dense tracks, large projects and efficient navigation.
+
+## 6.3 Timeline Features
+
+Implement:
+
+- Multiple video tracks.
+- Multiple audio tracks.
+- Track locking.
+- Track muting.
+- Track solo.
+- Track visibility.
+- Track grouping.
+- Track naming.
+- Clip selection.
+- Multiple selection.
+- Clip duplication.
+- Clip splitting.
+- Clip deletion.
+- Clip replacement.
+- Clip trimming.
+- Ripple trim.
+- Roll edit.
+- Slip edit.
+- Slide edit.
+- Insert edit.
+- Overwrite edit.
+- Append edit.
+- Snapping.
+- Markers.
+- Ranges.
+- In/out points.
+- Nested sequences.
+- Multicam editing.
+- Compound clips.
+- Linked audio/video.
+- Audio synchronisation.
+- Frame-accurate timeline editing.
+- Undo/redo.
+- Timeline zoom.
+- Timeline navigation.
+- Timeline ruler and timecode.
+
+Do not allow inserted clips to accidentally overlap existing clips when the chosen edit operation should shift them.
+
+Implement correct track and clip interaction semantics.
+
+## 6.4 Motion and Animation
+
+Implement:
+
+- Position.
+- Scale.
+- Rotation.
+- Anchor point.
+- Crop.
+- Opacity.
+- Transform.
+- Motion paths.
+- Keyframes.
+- Bezier curves.
+- Ease in.
+- Ease out.
+- Custom interpolation.
+- Motion blur.
+- Parenting where appropriate.
+- Animation presets.
+
+Controls must support numerical input, sliders and keyframe animation.
+
+## 6.5 Speed and Retiming
+
+Implement:
+
+- Speed adjustment.
+- Reverse.
+- Freeze frame.
+- Speed ramp.
+- Variable speed curves.
+- Frame blending.
+- Optical flow where implemented.
+- Time remapping.
+- Slow motion.
+- Fast motion.
+
+Expose:
+
+- Speed percentage.
+- Ramp points.
+- Interpolation mode.
+- Motion estimation quality.
+- Preview quality.
+
+Maintain correct audio behaviour when speed changes.
+
+## 6.6 Stabilisation
+
+Implement a real stabilisation system with:
+
+- Translation correction.
+- Rotation correction.
+- Scale correction.
+- Perspective correction where supported.
+- Motion analysis.
+- Smoothing.
+- Crop control.
+- Border handling.
+- Rolling-shutter correction where supported.
+
+Provide tracking analysis and strength controls.
+
+## 6.7 Editing Effects Library
+
+Implement a searchable, categorised effect library.
+
+### Transform effects
+
+- Transform.
+- Crop.
+- Position.
+- Scale.
+- Rotation.
+- Perspective.
+- Corner pin.
+- Mirror.
+- Flip.
+- Distort.
+
+### Blur effects
+
+- Gaussian blur.
+- Directional blur.
+- Radial blur.
+- Zoom blur.
+- Motion blur.
+- Lens blur.
+- Defocus.
+- Bokeh blur.
+
+### Sharpening and detail
+
+- Sharpen.
+- Unsharp mask.
+- Detail enhancement.
+- Edge enhancement.
+
+### Light effects
+
+- Glow.
+- Bloom.
+- Lens flare.
+- Light rays.
+- Light leaks.
+- Glare.
+- Halation.
+- Diffusion.
+- Soft focus.
+
+### Film effects
+
+- Film grain.
+- Film damage.
+- Gate weave.
+- Flicker.
+- Film burn.
+- Vignette.
+- Chromatic aberration.
+- Film halation.
+- Film emulation.
+
+### Distortion effects
+
+- Lens distortion.
+- Barrel distortion.
+- Pincushion distortion.
+- Displacement.
+- Wave distortion.
+- Turbulence.
+- Ripple.
+- Warp.
+- Glitch.
+
+### Stylisation
+
+- Posterisation.
+- Pixelation.
+- Sketch.
+- Threshold.
+- Mosaic.
+- Duotone.
+- Colour isolation.
+- Edge detection.
+
+### Compositing and keying
+
+- Alpha over.
+- Screen.
+- Multiply.
+- Add.
+- Difference.
+- Overlay.
+- Soft light.
+- Hard light.
+- Chroma key.
+- Luma key.
+- Matte controls.
+
+### Cinematic finishing
+
+- Film grain.
+- Glow.
+- Bloom.
+- Vignette.
+- Lens distortion.
+- Chromatic aberration.
+- Diffusion.
+- Highlight halation.
+- Shadow control.
+- Film gate effects.
+
+## 6.8 Effect Controls
+
+Every effect must expose relevant controls.
+
+For example, Glow must include:
+
+- Threshold.
+- Threshold softness.
+- Radius.
+- Spread.
+- Intensity.
+- Gain.
+- Colour.
+- Blend mode.
+- Quality.
+- Mask input.
+- Keyframe support.
+
+Gaussian Blur must include:
+
+- Horizontal radius.
+- Vertical radius.
+- Blur quality.
+- Edge handling.
+- Repeat edge pixels.
+- Mask input.
+- Keyframe support where appropriate.
+
+Film Grain must include:
+
+- Grain size.
+- Grain intensity.
+- Grain distribution.
+- Luma grain.
+- Chroma grain.
+- Temporal variation.
+- Animation.
+- Blend strength.
+
+Do not implement only these three examples. Apply the same professional control philosophy to every effect.
+
+## 6.9 Titles and Motion Graphics
+
+Implement:
+
+- Text layers.
+- Rich text formatting.
+- Font selection.
+- Font weight.
+- Size.
+- Tracking.
+- Leading.
+- Alignment.
+- Colour.
+- Gradient.
+- Stroke.
+- Shadow.
+- Glow.
+- Background.
+- Text animation.
+- Shape layers.
+- Motion graphics.
+- Title presets.
+- Keyframe animation.
+
+Support editable title layers and preserve text data in projects.
+
+---
+
+# PART 7 — WORKSPACE 03: COLOUR
+
+## 7.1 Purpose
+
+Develop a professional colour-grading and colour-science engine.
+
+The objective is high-quality cinematic colour correction and finishing.
+
+## 7.2 Interface
+
+Include:
+
+- Video viewer.
+- Primary colour wheels.
+- Log wheels.
+- Curves.
+- HSL controls.
+- Qualifiers.
+- Node graph.
+- Scopes.
+- LUT browser.
+- Gallery and stills.
+- Colour inspector.
+- HDR controls.
+- Keyframe controls.
+
+## 7.3 Primary Correction
+
+Implement:
+
+- Lift.
+- Gamma.
+- Gain.
+- Offset.
+- Contrast.
+- Pivot.
+- Saturation.
+- Temperature.
+- Tint.
+- Exposure.
+- Highlights.
+- Shadows.
+- Whites.
+- Blacks.
+- RGB balance.
+- Colour density.
+
+Provide numeric controls and interactive wheels.
+
+## 7.4 Advanced Colour Tools
+
+Implement:
+
+- RGB curves.
+- Luma curves.
+- Hue versus Hue.
+- Hue versus Saturation.
+- Hue versus Luma.
+- Saturation versus Saturation.
+- Saturation versus Luma.
+- Custom curves.
+- HSL qualifier.
+- Skin-tone isolation.
+- Secondary grading.
+- Power windows.
+- Gradient windows.
+- Shape masks.
+- Tracked windows.
+- Inversion.
+- Softness.
+- Feathering.
+- Key mixing.
+
+## 7.5 HDR and Colour Science
+
+Implement a high-precision colour pipeline.
+
+Support suitable formats and workflows including:
+
+- Float32 processing.
+- RGBA16F.
+- RGBA32F.
+- Scene-referred processing where appropriate.
+- Display-referred output transforms.
+- HDR metadata handling.
+- Rec.709.
+- Rec.2020.
+- DCI-P3.
+- PQ/ST 2084.
+- HLG.
+- ACES workflows.
+- OpenColorIO integration.
+
+Support proper transfer functions and colour-space conversion.
+
+Preserve values outside the normalised display range during suitable scene-referred operations.
+
+Avoid clipping highlights unnecessarily.
+
+Do not silently convert high-precision processing to RGBA8.
+
+## 7.6 Film Emulation
+
+Develop configurable film-look systems.
+
+Include:
+
+- Film response curves.
+- Highlight roll-off.
+- Shadow response.
+- Colour density.
+- Halation.
+- Grain.
+- Print-film emulation.
+- Contrast characteristics.
+- Colour separation.
+- Custom film profiles.
+
+Do not claim exact film-stock emulation without a validated model or suitable reference data.
+
+## 7.7 Professional Scopes
+
+Implement:
+
+- Waveform.
+- RGB parade.
+- Vectorscope.
+- Histogram.
+- Luma histogram.
+- RGB histogram.
+- CIE chromaticity views where appropriate.
+
+Scopes must represent actual processed image data.
+
+Provide scale, zoom, colour and display controls where relevant.
+
+## 7.8 LUT System
+
+Implement:
+
+- LUT import.
+- LUT export.
+- 1D LUT.
+- 3D LUT.
+- LUT preview.
+- LUT organisation.
+- LUT intensity.
+- LUT blending.
+- Custom LUT creation.
+- Project LUT management.
+
+Ensure correct LUT interpolation and colour-space interpretation.
+
+---
+
+# PART 8 — WORKSPACE 04: VFX
+
+## 8.1 Purpose
+
+Develop a professional visual-effects and compositing environment.
+
+The workspace must support both layer-based and node-based workflows.
+
+## 8.2 Interface
+
+Include:
+
+- Node graph.
+- Composition viewer.
+- Layer panel.
+- Effects browser.
+- Inspector.
+- Mask editor.
+- Tracking controls.
+- Roto tools.
+- Keying controls.
+- Particle controls.
+- Simulation controls.
+- Render preview.
+
+## 8.3 Node System
+
+Support node categories including:
+
+- Input.
+- Output.
+- Transform.
+- Colour.
+- Blur.
+- Sharpen.
+- Composite.
+- Mask.
+- Matte.
+- Key.
+- Tracking.
+- Distortion.
+- Light.
+- Particle.
+- Simulation.
+- 3D.
+- Format conversion.
+- Utility.
+- Cache.
+
+Each node must have:
+
+- Unique identity.
+- Defined inputs.
+- Defined outputs.
+- Parameter model.
+- Connection validation.
+- Format compatibility.
+- Error handling.
+- Execution backend.
+- Resource requirements.
+- Cancellation behaviour.
+
+Implement dependency-aware evaluation.
+
+## 8.4 Rotoscoping
+
+Implement:
+
+- Bezier masks.
+- Polygon masks.
+- Spline masks.
+- Feathering.
+- Mask expansion.
+- Mask contraction.
+- Mask inversion.
+- Mask tracking.
+- Animated points.
+- Motion-assisted interpolation.
+- Shape editing.
+- Multiple masks.
+- Mask compositing.
+
+## 8.5 Tracking
+
+Implement:
+
+- Point tracking.
+- Planar tracking.
+- Feature tracking.
+- Motion estimation.
+- Transform tracking.
+- Stabilisation integration.
+- Track visualisation.
+- Track correction.
+- Track export to transforms and masks.
+
+Do not present tracking as functional when only a marker is displayed.
+
+## 8.6 Keying
+
+Implement:
+
+- Chroma key.
+- Green-screen keying.
+- Blue-screen keying.
+- Luma key.
+- Matte generation.
+- Despill.
+- Edge refinement.
+- Edge blur.
+- Matte cleanup.
+- Spill suppression.
+- Foreground/background compositing.
+
+Expose threshold, tolerance, softness, spill suppression, edge detail and matte controls as applicable.
+
+## 8.7 Particle Effects
+
+Implement a configurable particle system.
+
+Controls should include:
+
+- Emission rate.
+- Particle lifetime.
+- Spawn region.
+- Velocity.
+- Direction.
+- Gravity.
+- Turbulence.
+- Drag.
+- Size.
+- Size variation.
+- Rotation.
+- Colour.
+- Opacity.
+- Collision.
+- Wind.
+- Particle count.
+- Simulation quality.
+- Random seed.
+- Cache.
+- Motion blur.
+
+Support deterministic simulation where practical.
+
+## 8.8 Atmospheric and Simulation Effects
+
+Develop actual processing systems for:
+
+- Smoke.
+- Fire.
+- Fog.
+- Dust.
+- Sparks.
+- Volumetric light.
+- Fluid effects.
+- Liquid simulations.
+- Gas simulations.
+- Collision effects.
+- Destruction effects where supported.
+
+Expose physical and visual parameters appropriate to each simulation.
+
+Do not use simple decorative animations as substitutes for actual simulation.
+
+---
+
+# PART 9 — WORKSPACE 05: CGI
+
+## 9.1 Purpose
+
+Develop a professional 3D production workspace integrated with editing and VFX.
+
+## 9.2 Interface
+
+Include:
+
+- 3D viewport.
+- Scene hierarchy.
+- Outliner.
+- Object inspector.
+- Material editor.
+- Shader graph.
+- Geometry editor.
+- Animation timeline.
+- Dope sheet.
+- Graph editor.
+- Camera controls.
+- Lighting controls.
+- Render settings.
+- Simulation controls.
+
+## 9.3 Modelling
+
+Implement:
+
+- Primitive creation.
+- Mesh editing.
+- Vertex editing.
+- Edge editing.
+- Face editing.
+- Extrusion.
+- Bevel.
+- Inset.
+- Loop cuts.
+- Subdivision.
+- Boolean operations.
+- Symmetry.
+- Modifiers.
+- Sculpting.
+- Retopology tools where feasible.
+
+## 9.4 Materials and Shading
+
+Implement:
+
+- PBR materials.
+- Base colour.
+- Metallic.
+- Roughness.
+- Specular.
+- Normal maps.
+- Displacement.
+- Bump.
+- Transparency.
+- Emission.
+- Subsurface scattering.
+- Procedural textures.
+- Texture mapping.
+- Shader nodes.
+
+## 9.5 Lighting and Cameras
+
+Implement:
+
+- Point lights.
+- Spotlights.
+- Area lights.
+- Directional lights.
+- Environment lighting.
+- HDR environment maps.
+- Shadows.
+- Reflection controls.
+- Camera focal length.
+- Aperture.
+- Depth of field.
+- Focus distance.
+- Motion blur.
+- Camera animation.
+- Camera tracking integration.
+
+## 9.6 Animation
+
+Implement:
+
+- Object animation.
+- Transform animation.
+- Keyframes.
+- Graph editor.
+- Curve interpolation.
+- Rigging.
+- Skeletons.
+- Constraints.
+- Character animation foundations.
+- Animation clips.
+- Timeline integration.
+- Motion paths.
+
+## 9.7 Simulation
+
+Implement or integrate suitable systems for:
+
+- Rigid bodies.
+- Soft bodies.
+- Cloth.
+- Fluids.
+- Smoke.
+- Fire.
+- Particles.
+- Hair.
+- Fur.
+- Collisions.
+- Gravity.
+- Wind.
+- Constraints.
+
+Use established physics and rendering technologies when they provide better results.
+
+## 9.8 Rendering
+
+Support:
+
+- Rasterisation.
+- Ray tracing where implemented.
+- Path tracing where implemented.
+- Global illumination where implemented.
+- Shadows.
+- Reflections.
+- Ambient occlusion.
+- Depth of field.
+- Motion blur.
+- Render passes.
+- AOVs.
+- EXR output.
+
+Maintain a clear distinction between implemented render features and planned capabilities.
+
+---
+
+# PART 10 — WORKSPACE 06: AUDIO
+
+## 10.1 Purpose
+
+Develop a professional audio post-production and sound-design environment.
+
+## 10.2 Interface
+
+Include:
+
+- Multitrack timeline.
+- Waveform editor.
+- Mixer.
+- Channel strips.
+- Master bus.
+- Effects browser.
+- Plugin manager.
+- Audio inspector.
+- Automation editor.
+- Loudness meters.
+- Spectrum analyser.
+- Surround monitoring where supported.
+
+## 10.3 Audio Editing
+
+Implement:
+
+- Multitrack audio.
+- Clip trimming.
+- Splitting.
+- Fades.
+- Crossfades.
+- Gain.
+- Pan.
+- Time stretching.
+- Pitch adjustment.
+- Synchronisation.
+- Automation.
+- Grouping.
+- Bus routing.
+
+## 10.4 Audio Effects
+
+Implement:
+
+- Parametric EQ.
+- Graphic EQ.
+- Dynamic EQ.
+- High-pass filter.
+- Low-pass filter.
+- Band-pass filter.
+- Compressor.
+- Multiband compressor.
+- Limiter.
+- Gate.
+- Expander.
+- De-esser.
+- Reverb.
+- Delay.
+- Echo.
+- Chorus.
+- Flanger.
+- Phaser.
+- Distortion.
+- Saturation.
+- Noise reduction.
+- Restoration.
+- Pitch correction.
+- Time correction.
+- Stereo imaging.
+
+Each effect must expose appropriate controls.
+
+For example, a compressor should expose:
+
+- Threshold.
+- Ratio.
+- Attack.
+- Release.
+- Knee.
+- Makeup gain.
+- Sidechain.
+- Detection mode.
+- Metering.
+
+## 10.5 Cinematic Audio Production
+
+Support:
+
+- Dialogue editing.
+- Dialogue cleanup.
+- Foley editing.
+- Sound effects.
+- Ambient layers.
+- Music tracks.
+- Sound design.
+- Dynamic automation.
+- Surround workflows.
+- Spatial audio architecture.
+- Film mixing.
+- Loudness monitoring.
+- Mastering.
+
+## 10.6 Plugin Hosting
+
+Implement a safe plugin-hosting architecture, including VST3 where supported.
+
+Support:
+
+- Plugin discovery.
+- Plugin loading.
+- Plugin configuration.
+- Plugin bypass.
+- Presets.
+- Parameter automation.
+- Compatibility reporting.
+- Failure isolation where feasible.
+
+Avoid blocking the audio callback.
+
+---
+
+# PART 11 — WORKSPACE 07: DELIVER
+
+## 11.1 Purpose
+
+Develop a professional mastering and delivery environment.
+
+## 11.2 Interface
+
+Include:
+
+- Render queue.
+- Export settings.
+- Format selection.
+- Codec selection.
+- Resolution.
+- Frame rate.
+- Bitrate.
+- Colour settings.
+- Audio settings.
+- Render progress.
+- Preview.
+- Quality control.
+- Output reports.
+
+## 11.3 Export Formats
+
+Support appropriate workflows for:
+
+- H.264.
+- H.265/HEVC.
+- AV1.
+- ProRes where licensed and available.
+- DNxHR.
+- EXR.
+- PNG.
+- TIFF.
+- JPEG.
+- Professional image sequences.
+- WAV.
+- Other appropriate audio formats.
+
+Validate actual codec availability and encoding behaviour.
+
+## 11.4 Professional Controls
+
+Implement:
+
+- Container selection.
+- Resolution.
+- Frame rate.
+- Pixel format.
+- Bit depth.
+- Chroma subsampling.
+- Bitrate.
+- Constant or variable bitrate.
+- Encoder preset.
+- GOP settings where applicable.
+- Keyframe interval.
+- Audio sample rate.
+- Audio bit depth.
+- Channel layout.
+- Alpha output.
+- Colour-space selection.
+- HDR output metadata.
+- Hardware encoding.
+- Software encoding.
+
+## 11.5 Render Engine
+
+Implement:
+
+- Background rendering.
+- Render queue.
+- Multiple jobs.
+- Task prioritisation.
+- Cancellation.
+- Failure recovery.
+- Output validation.
+- Render logs.
+- Progress reporting.
+- Memory-aware rendering.
+- Frame caching.
+- Resume where safely supported.
+
+Final rendering must use the correct project state and processing graph.
+
+---
+
+# PART 12 — UNIFIED EFFECT ECOSYSTEM
+
+All seven workspaces must share compatible effect and parameter architecture.
+
+Effects must be searchable, categorised, reusable and capable of being saved as presets.
+
+## 12.1 Effect Categories
+
+Create a unified effect library with categories:
+
+- Transform.
+- Blur.
+- Sharpen.
+- Colour.
+- Light.
+- Film.
+- Lens.
+- Distortion.
+- Compositing.
+- Keying.
+- Masking.
+- Tracking.
+- Particle.
+- Simulation.
+- Motion graphics.
+- Audio.
+- CGI.
+- Utility.
+- Transitions.
+- Titles.
+
+Each workspace should display relevant effects and tools.
+
+## 12.2 Universal Effect Requirements
+
+Where appropriate, effects must support:
+
+- Real processing.
+- Parameter controls.
+- Numerical input.
+- Sliders.
+- Toggles.
+- Dropdowns.
+- Keyframes.
+- Masks.
+- Tracking.
+- Blend modes.
+- Presets.
+- Reset.
+- Bypass.
+- Comparison.
+- Preview.
+- Final render.
+- Undo/redo.
+- Resource management.
+
+Do not force every effect to support controls that do not make technical sense.
+
+## 12.3 Preset System
+
+Implement:
+
+- Built-in presets.
+- User presets.
+- Custom categories.
+- Preset thumbnails.
+- Preset search.
+- Preset import.
+- Preset export.
+- Preset versioning.
+- Parameter reset.
+
+A preset must store actual effect parameters and required metadata.
+
+---
+
+# PART 13 — UNIFIED FRAME, COLOUR AND TIME ARCHITECTURE
+
+## 13.1 Frame Representation
+
+Use a shared frame model that represents:
+
+- Width.
+- Height.
+- Pixel format.
+- Bit depth.
+- Colour space.
+- Transfer function.
+- Primaries.
+- Alpha mode.
+- Row stride.
+- Timestamp.
+- Duration.
+- Timebase.
+- HDR metadata where applicable.
+- CPU/GPU ownership.
+
+Support suitable formats including:
+
+- RGBA8.
+- BGRA8.
+- RGBA16F.
+- RGBA32F.
+- R32F.
+- YUV formats.
+- Audio sample formats.
+
+## 13.2 Colour Precision
+
+Maintain appropriate precision across the processing pipeline.
+
+Avoid unnecessary conversion to 8-bit.
+
+Support high-precision intermediate processing.
+
+Preserve HDR and scene-referred values where applicable.
+
+## 13.3 Time Architecture
+
+Use accurate timebase and timestamp handling.
+
+Support:
+
+- Constant frame rates.
+- Variable frame rates.
+- Frame-accurate editing.
+- Keyframe evaluation.
+- Audio/video synchronisation.
+- Retiming.
+- Reverse playback.
+- Frame interpolation.
+
+Do not rely on approximate floating-point timing where exact frame or sample timing is required.
+
+---
+
+# PART 14 — UNIFIED PROCESSING GRAPH
+
+Implement a shared processing graph.
+
+Support:
+
+- Input nodes.
+- Output nodes.
+- Processing nodes.
+- Transform nodes.
+- Colour nodes.
+- Compositing nodes.
+- Mask nodes.
+- Audio nodes.
+- CGI nodes.
+- Simulation nodes.
+- Format-conversion nodes.
+- Cache nodes.
+
+The graph must support:
+
+- Validated connections.
+- Dependency management.
+- Cycle detection.
+- Topological evaluation.
+- Parallel independent operations.
+- Cancellation.
+- Progress.
+- Partial graph re-execution.
+- Cache invalidation.
+- Error propagation.
+- CPU/GPU routing.
+
+Support appropriate graph workflows in Edit, Colour, VFX, CGI and Audio.
+
+Maintain deterministic results where the processing algorithms permit it.
+
+---
+
+# PART 15 — CORE PERFORMANCE ENGINEERING
+
+Performance must be engineered as a central product feature.
+
+## 15.1 CPU
+
+Implement:
+
+- Hardware detection.
+- Adaptive worker scheduling.
+- Thread budgeting.
+- Priority queues.
+- Background processing.
+- SIMD optimisation where beneficial.
+- Native multithreaded execution.
+- Backpressure.
+- Cancellation.
+
+Avoid oversubscription.
+
+## 15.2 GPU
+
+Implement a hardware-independent GPU architecture.
+
+Support NVIDIA, AMD and Intel from the architectural outset.
+
+Use genuine implemented backends.
+
+Prepare for future macOS Metal integration.
+
+## 15.3 CPU/GPU Routing
+
+Choose execution based on:
+
+- Operation type.
+- Resolution.
+- Input format.
+- Transfer cost.
+- Available memory.
+- Device capability.
+- Expected latency.
+- Workload priority.
+
+Avoid unnecessary transfers.
+
+Keep compatible operations on the same device when practical.
+
+## 15.4 Memory
+
+Implement:
+
+- Central memory budgets.
+- Buffer pools.
+- Texture pools.
+- Frame cache.
+- Media cache.
+- Render cache.
+- Memory-pressure handling.
+- Safe resource release.
+- GPU memory management.
+- Resource recovery.
+
+Do not destroy active resources.
+
+## 15.5 Real-Time Responsiveness
+
+Prioritise interactive tasks appropriately.
+
+Separate:
+
+- Interactive editing.
+- Timeline playback.
+- Background processing.
+- Final rendering.
+
+The UI must remain responsive during demanding workloads.
+
+Do not block UI or time-critical audio threads with expensive operations.
+
+---
+
+# PART 16 — CINEMATIC IMAGE QUALITY
+
+Cinematic output must come from real processing and accurate colour management, not from a collection of generic filters.
+
+Build the application to support:
+
+## Image quality
+
+- High-precision intermediate processing.
+- Correct alpha handling.
+- Highlight preservation.
+- Shadow detail.
+- Controlled sharpening.
+- Noise reduction.
+- Accurate resampling.
+- Motion blur.
+- Depth of field.
+- Lens characteristics.
+
+## Cinematic colour
+
+- Film response.
+- Contrast shaping.
+- Highlight roll-off.
+- Shadow separation.
+- Colour density.
+- Skin-tone protection.
+- Colour-space management.
+- HDR finishing.
+
+## Motion
+
+- Accurate temporal processing.
+- Motion estimation.
+- Stabilisation.
+- Retiming.
+- Optical flow where implemented.
+- Frame interpolation.
+- Motion blur.
+
+## Finishing
+
+- Film grain.
+- Halation.
+- Glow.
+- Bloom.
+- Diffusion.
+- Lens distortion.
+- Vignette.
+- Chromatic aberration.
+- Film emulation.
+
+All finishing effects must have individual controls and be capable of being combined.
+
+Avoid applying every cinematic effect automatically.
+
+The editor must retain artistic control.
+
+---
+
+# PART 17 — PROJECT MANAGEMENT AND PROFESSIONAL WORKFLOW
+
+Implement a reliable project system.
+
+Support:
+
+- Project creation.
+- Project templates.
+- Project loading.
+- Project saving.
+- Autosave.
+- Recovery.
+- Project versioning.
+- Media relinking.
+- Missing-media management.
+- Workspace state persistence.
+- Timeline persistence.
+- Node graph persistence.
+- Effect parameter persistence.
+- Preset persistence.
+- Undo/redo history.
+- Backup and recovery.
+
+Implement professional keyboard shortcuts and command management.
+
+Provide configurable shortcuts.
+
+Maintain project integrity through interrupted processing and application shutdown.
+
+---
+
+# PART 18 — PLUGIN AND FUTURE REMOTE STUDIO ARCHITECTURE
+
+Implement a versioned plugin foundation.
+
+Prepare contracts for:
+
+- Effects.
+- Transitions.
+- Media integrations.
+- Audio integrations.
+- CGI integrations.
+- External rendering.
+- Future Remote Studio.
+
+Remote Studio is a future plugin, not a current core implementation requirement.
+
+Prepare:
+
+- Plugin discovery.
+- Plugin metadata.
+- Version compatibility.
+- Capability declarations.
+- Resource contracts.
+- Error handling.
+- Lifecycle management.
+
+Do not implement complete remote access, networking or remote control in this transformation unless separately approved.
+
+---
+
+# PART 19 — PERFORMANCE AND QUALITY TESTING
+
+Every important engine and effect must be tested.
+
+## 19.1 Resolution Testing
+
+Test where hardware and memory permit:
+
+- 720p.
+- 1080p.
+- 1440p.
+- 4K.
+- 8K.
+
+## 19.2 Workspace Testing
+
+Test:
+
+- Media import and decoding.
+- Timeline editing.
+- Multi-track playback.
+- Colour grading.
+- HDR processing.
+- Compositing.
+- Masking.
+- Tracking.
+- Particles.
+- CGI scenes.
+- Audio processing.
+- Final rendering.
+
+## 19.3 Stress Testing
+
+Test:
+
+- Long timelines.
+- Many tracks.
+- Many effects.
+- Large node graphs.
+- Large media files.
+- Multiple concurrent operations.
+- Long-duration playback.
+- Long-duration rendering.
+- Memory pressure.
+- GPU allocation failures.
+- Worker failures.
+- Cancellation.
+
+## 19.4 Quality Testing
+
+Verify:
+
+- Colour correctness.
+- Frame accuracy.
+- Audio synchronisation.
+- Alpha correctness.
+- CPU/GPU parity for implemented backends.
+- Preview/final-render consistency.
+- Effect parameter correctness.
+- Project recovery.
+- No corrupted frames.
+- No stale cache output.
+
+## 19.5 Performance Reporting
+
+Report:
+
+- Processing latency.
+- Frame time.
+- Playback performance.
+- Render speed.
+- CPU use.
+- Memory use.
+- GPU use where measurable.
+- Cache efficiency.
+- Dropped frames.
+- Test resolution.
+- Hardware used.
+
+Do not invent performance numbers.
+
+Do not report estimated GPU memory as measured hardware telemetry.
+
+---
+
+# PART 20 — IMPLEMENTATION PROGRAMME
+
+The final product scope is comprehensive, but implementation must respect technical dependencies.
+
+Use the following programme.
+
+## STAGE 01 — EXISTING APPLICATION AUDIT
+
+Inspect all current source and document the real implementation state.
+
+## STAGE 02 — ARCHITECTURE AND NATIVE COMPUTE FOUNDATION
+
+Complete and verify the native processing architecture, ABI and application integration.
+
+## STAGE 03 — PROCESSING INTEGRATION
+
+Integrate verified native processing operations into the existing engines.
+
+## STAGE 04 — ADAPTIVE SCHEDULING
+
+Improve CPU, worker and task scheduling.
+
+## STAGE 05 — CROSS-PLATFORM AND RUNTIME VERIFICATION
+
+Verify native, Rust, Tauri and supported platform integrations on actual environments.
+
+Do not mark external verification complete without running it.
+
+## STAGE 06 — UNIFIED PROCESSING ARCHITECTURE
+
+Complete:
+
+- Unified frame and buffer architecture.
+- Unified processing graph.
+- CPU/GPU resource management.
+- Playback optimisation.
+- Rendering optimisation.
+- Integration and verification.
+
+## STAGE 07 — COMPLETE PROFESSIONAL UI REDESIGN
+
+Redesign all seven workspaces.
+
+Implement real workspace-specific layouts, professional panels, viewers, timelines, inspectors, node editors and effect browsers.
+
+Connect the UI to existing functional engines.
+
+Do not create decorative controls.
+
+## STAGE 08 — MEDIA AND EDIT ENGINE COMPLETION
+
+Complete the professional media workflow and nonlinear editing engine.
+
+## STAGE 09 — COLOUR ENGINE COMPLETION
+
+Complete high-precision colour processing, HDR, grading and scopes.
+
+## STAGE 10 — VFX ENGINE COMPLETION
+
+Complete compositing, keying, tracking, roto, particles and simulations.
+
+## STAGE 11 — CGI ENGINE COMPLETION
+
+Complete 3D production, shading, animation, physics and rendering workflows.
+
+## STAGE 12 — AUDIO ENGINE COMPLETION
+
+Complete professional audio editing, DSP, mixing, plugin hosting and mastering.
+
+## STAGE 13 — DELIVER ENGINE COMPLETION
+
+Complete professional encoding, mastering, rendering and QC.
+
+## STAGE 14 — UNIFIED EFFECT AND PLUGIN ECOSYSTEM
+
+Integrate effects, controls, presets, plugins and cross-workspace processing.
+
+## STAGE 15 — FULL APPLICATION INTEGRATION
+
+Ensure every workspace operates within one shared project, processing and resource architecture.
+
+## STAGE 16 — PROFESSIONAL QUALITY ASSURANCE
+
+Perform comprehensive testing, profiling, performance verification, reliability testing and output validation.
+
+This programme is a dependency roadmap, not an instruction to rebuild completed work.
+
+Audit existing stages and reuse verified implementations.
+
+Some stages may require multiple execution passes.
+
+Do not skip necessary verification merely to reach the final stage faster.
+
+---
+
+# PART 21 — IMPLEMENTATION RULES
+
+These rules are mandatory.
+
+1. Inspect before modifying.
+2. Preserve working functionality.
+3. Use existing architecture wherever suitable.
+4. Do not rebuild the application from scratch.
+5. Do not implement every engine in TypeScript.
+6. Use C++ for appropriate intensive native computation.
+7. Use Rust for appropriate system-level responsibilities.
+8. Keep GPU backends vendor-independent.
+9. Do not make CUDA mandatory.
+10. Do not create placeholder effects.
+11. Do not create decorative controls disconnected from processing.
+12. Do not claim unimplemented features.
+13. Do not sacrifice colour precision unnecessarily.
+14. Do not allow one workspace to starve the others.
+15. Do not introduce unbounded memory usage.
+16. Do not break existing project files.
+17. Do not remove existing features without justification.
+18. Do not introduce AI features unless explicitly requested.
+19. Do not implement complete Remote Studio now.
+20. Do not claim Hollywood-level output merely because cinematic presets exist.
+21. Use real processing, measurable quality and professional controls.
+22. Verify changes after implementation.
+23. Maintain accurate documentation.
+24. Record every known limitation.
+25. Never report an untested feature as production-ready.
+
+---
+
+# PART 22 — FEATURE COMPLETION REQUIREMENTS
+
+A feature is not complete merely because its UI is visible.
+
+Every feature must pass the following requirements.
+
+**A. User Interface**
+
+The feature must have a professional, usable interface.
+
+**B. Functional Controls**
+
+Its parameters must actually change its output.
+
+**C. Processing Engine**
+
+The correct processing algorithm must exist.
+
+**D. Integration**
+
+It must work in the appropriate workspace and project workflow.
+
+**E. Preview**
+
+It must provide appropriate preview behaviour.
+
+**F. Rendering**
+
+It must produce correct final output.
+
+**G. Performance**
+
+Its resource usage must be measured and reasonable.
+
+**H. Reliability**
+
+It must handle errors, cancellation and invalid input.
+
+**I. Persistence**
+
+Its settings and project data must be saved and restored correctly.
+
+**J. Verification**
+
+Its functionality must be tested and documented.
+
+Use these status labels:
+
+- NOT STARTED.
+- DESIGNED.
+- IN DEVELOPMENT.
+- IMPLEMENTED.
+- COMPILED.
+- UNIT TESTED.
+- INTEGRATION TESTED.
+- RUNTIME VERIFIED.
+- HARDWARE VERIFIED.
+- PRODUCTION READY.
+
+Only use the status supported by actual evidence.
+
+---
+
+# PART 23 — REQUIRED FINAL PRODUCT EXPERIENCE
+
+The user must be able to perform a complete cinematic workflow within LOOKOUT.
+
+Example workflow:
+
+1. Import original camera footage in Media.
+2. Inspect metadata and create proxies.
+3. Organise clips into bins.
+4. Assemble a multi-track sequence in Edit.
+5. Trim and synchronise video and audio.
+6. Add transitions and animated titles.
+7. Stabilise footage.
+8. Apply motion tracking.
+9. Add visual effects and compositing.
+10. Create CGI elements and integrate them into the sequence.
+11. Perform primary and secondary colour grading.
+12. Apply film emulation and controlled finishing effects.
+13. Edit dialogue, music, Foley and sound effects.
+14. Mix and master the soundtrack.
+15. Render the complete project through Deliver.
+16. Validate the final video, audio, colour and metadata.
+
+All seven workspaces must cooperate without unnecessary manual conversion, duplicated media management or broken project references.
+
+The final rendered result must be consistent with the intended project settings.
+
+---
+
+# PART 24 — FINAL ACCEPTANCE CRITERIA
+
+The complete transformation is accepted only when:
+
+1. All seven workspaces have professional, functional interfaces.
+2. Their specialised engines are implemented.
+3. The required effects are functional.
+4. Effect controls genuinely affect output.
+5. Editing tools work correctly.
+6. Colour processing preserves appropriate precision.
+7. VFX and CGI workflows are integrated.
+8. Audio processing and synchronisation work correctly.
+9. Deliver produces validated outputs.
+10. The unified processing architecture is stable.
+11. CPU/GPU routing is accurate and verified.
+12. Memory management is stable.
+13. Projects remain compatible and recoverable.
+14. Cross-workspace integration works.
+15. Performance has been measured.
+16. Regression testing passes.
+17. Supported platforms have been tested on actual hardware.
+18. Remaining limitations are documented honestly.
+
+Do not declare the complete product finished if critical acceptance criteria remain unmet.
+
+---
+
+# PART 25 — FIRST EXECUTION INSTRUCTION
+
+Use the permanent LOOKOUT Master System Instruction as the engineering constitution.
+
+Use this document as the complete product target.
+
+First, inspect the existing LOOKOUT source code and all available implementation reports.
+
+Do not immediately generate a new application or replace the existing architecture.
+
+Produce a complete implementation audit and map the existing application against every requirement in this specification.
+
+Then:
+
+1. Identify completed features.
+2. Identify incomplete features.
+3. Identify missing features.
+4. Identify necessary UI redesign.
+5. Identify engine work.
+6. Identify technical dependencies.
+7. Identify platform verification gaps.
+8. Identify performance limitations.
+9. Establish the safest implementation order.
+10. Produce a detailed execution plan.
+
+After presenting the audit, wait for approval before major changes.
+
+Once approved, execute the transformation in controlled implementation phases.
+
+Maintain a progress ledger and update it after every phase.
+
+Resume from the last verified point when execution is interrupted.
+
+Do not repeat completed work without a technical reason.
+
+Do not stop at UI implementation.
+
+Do not stop at engine implementation.
+
+Continue until the complete product acceptance criteria are satisfied, or clearly report the remaining work and verification limitations.
+
+**FINAL DIRECTIVE: BUILD LOOKOUT AS A REAL, INTEGRATED, PROFESSIONAL CINEMATIC PRODUCTION SUITE. THE QUALITY OF ITS ENGINES, EFFECTS, CONTROLS, IMAGE OUTPUT, AUDIO, PERFORMANCE AND RELIABILITY MUST MATCH THE AMBITION OF ITS PROFESSIONAL INTERFACE.**

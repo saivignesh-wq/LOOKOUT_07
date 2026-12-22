@@ -1,0 +1,1737 @@
+# LOOKOUT — MASTER ARCHITECTURE AND ENGINE UPGRADE
+## Complete Professional Desktop Video Production Application
+
+**Development platform:** Google AI Studio / Antigravity  
+**Application:** LOOKOUT  
+**Update type:** Major architectural and engine upgrade  
+**Architecture:** Hybrid Native C++ + Rust + TypeScript + GPU  
+**Initial operating system:** Windows  
+**Future operating system:** macOS  
+**GPU compatibility:** NVIDIA + AMD + Intel  
+**Development strategy:** Hybrid custom engines + proven professional libraries  
+**Performance strategy:** Adaptive hardware-aware processing  
+**AI integration:** Not included in this development scope  
+**Remote Studio:** Plugin-ready architecture; full implementation deferred
+
+---
+
+# MASTER INSTRUCTION
+
+You are working as a senior software architect, professional video-engine developer, GPU computing engineer, graphics engineer, colour scientist, audio systems engineer and desktop application developer.
+
+Your task is to upgrade the existing LOOKOUT application into a professional desktop video production platform.
+
+The application must be engineered with the standards expected of serious professional video editing, cinematic colour grading, visual effects, CGI, audio production and final rendering software.
+
+This is not a request to create a visual prototype.
+
+This is not a request to generate a collection of buttons, panels and placeholder tools.
+
+This is not a request to rebuild the entire application without understanding its current implementation.
+
+The objective is to evolve the existing LOOKOUT codebase into a modular, native-capable, GPU-accelerated production environment with seven specialised workspaces and reliable shared infrastructure.
+
+**Every feature represented as implemented must have actual functionality behind it.**
+
+Do not declare an engine complete merely because its interface exists.
+
+---
+
+# PART 1 — FIRST: AUDIT THE EXISTING APPLICATION
+
+Before changing any source code, thoroughly inspect the complete existing LOOKOUT project.
+
+Do not begin implementation immediately.
+
+Inspect:
+
+1. Existing repository structure.
+2. Programming languages currently used.
+3. Frontend architecture.
+4. Rust backend.
+5. Existing native integrations.
+6. Existing engine implementations.
+7. Existing rendering pipeline.
+8. Existing GPU architecture.
+9. Existing project format.
+10. Existing media management.
+11. Existing timeline architecture.
+12. Existing Colour processing.
+13. Existing VFX and compositing systems.
+14. Existing CGI implementation.
+15. Existing Audio engine.
+16. Existing Deliver and export system.
+17. Existing workspace layout system.
+18. Existing plugin architecture.
+19. Existing task scheduler.
+20. Existing caching system.
+21. Existing memory management.
+22. Existing tests and regression coverage.
+
+Identify the actual implementation status of every subsystem.
+
+Classify each feature into:
+
+- IMPLEMENTED AND VERIFIED
+- IMPLEMENTED BUT REQUIRES IMPROVEMENT
+- PARTIALLY IMPLEMENTED
+- PROTOTYPE ONLY
+- UI ONLY
+- MISSING
+- REQUIRES ARCHITECTURAL REFACTORING
+
+Do not assume that a feature is functional because a function, class, component or button exists.
+
+Trace the complete execution path from user interaction to actual processing result.
+
+For example, when evaluating colour grading:
+
+1. User changes a colour wheel.
+2. UI updates the corresponding parameter.
+3. Parameter reaches the Colour engine.
+4. Engine processes the frame.
+5. Viewer displays the processed result.
+6. Parameter persists in the project.
+7. Export uses the same grading configuration.
+
+If any stage is missing, classify the feature as incomplete.
+
+## Audit report requirements
+
+Produce a technical report containing:
+
+- Current architecture.
+- Existing programming languages.
+- Existing dependencies.
+- Existing processing engines.
+- Existing GPU capabilities.
+- Existing CPU processing.
+- Existing workspace status.
+- Existing functional features.
+- Missing capabilities.
+- Architectural weaknesses.
+- Performance bottlenecks.
+- Code duplication.
+- Technical debt.
+- Security concerns.
+- Compatibility risks.
+
+Also create a requirement-to-code mapping for every major proposed upgrade.
+
+Do not remove, rename or reorganise existing working modules merely to match a proposed folder structure.
+
+After the audit, prepare the implementation plan and proceed with changes that can be safely completed in the available development environment.
+
+---
+
+# PART 2 — REQUIRED PROGRAMMING LANGUAGES
+
+Use the following language architecture.
+
+Each language must have a defined purpose.
+
+Do not introduce unnecessary language dependencies.
+
+## 2.1 TypeScript
+
+Use TypeScript for:
+
+- Application coordination.
+- Project state.
+- Timeline state.
+- Engine orchestration.
+- Workspace management.
+- Command handling.
+- Event systems.
+- UI communication.
+- Application configuration.
+- Plugin management.
+- State validation.
+
+Do not use TypeScript for computationally expensive media-processing algorithms when native implementation is appropriate.
+
+## 2.2 TSX and React
+
+Use React and TSX for:
+
+- Seven workspace interfaces.
+- Timeline.
+- Viewer.
+- Inspector.
+- Media browser.
+- Node graph editors.
+- Colour controls.
+- CGI viewport interface.
+- Audio mixer.
+- Deliver interface.
+- Floating and dockable panels.
+
+Keep the UI separate from the processing engines.
+
+## 2.3 C++20 or newer
+
+C++ must become the primary language for computationally intensive native processing.
+
+Use it for:
+
+- Media engine.
+- Edit processing engine.
+- Colour engine.
+- VFX engine.
+- CGI engine.
+- Audio DSP engine.
+- Deliver processing.
+- Rendering.
+- GPU resource management.
+- High-performance image processing.
+
+Introduce native C++ infrastructure with a documented build system.
+
+Use CMake where appropriate.
+
+Use a controlled and versioned native API between C++ and Rust.
+
+Do not rewrite every existing TypeScript feature in C++.
+
+Move computationally expensive workloads to native engines where there is a demonstrated performance or architectural advantage.
+
+## 2.4 Rust
+
+Use Rust for:
+
+- Tauri desktop backend.
+- Native application integration.
+- File-system operations.
+- Project storage coordination.
+- System resource monitoring.
+- Background task supervision.
+- Native command handling.
+- Plugin hosting and isolation.
+- Application security.
+- Crash recovery.
+- Application updates.
+- Platform-specific operations.
+
+Rust must not duplicate the computational responsibilities of the C++ engines unnecessarily.
+
+## 2.5 WGSL
+
+Use WGSL for appropriate WebGPU graphics and compute workloads.
+
+Potential applications:
+
+- GPU image processing.
+- Real-time effects.
+- Colour operations.
+- Particle calculations.
+- Image transformations.
+- Compute pipelines.
+
+## 2.6 CUDA C++
+
+Implement optional NVIDIA-specific acceleration.
+
+Use it where justified for:
+
+- Image processing.
+- Denoising.
+- Optical flow.
+- Particle simulation.
+- Parallel computation.
+- Selected VFX operations.
+- Selected CGI operations.
+
+CUDA must never be a mandatory dependency for the entire application.
+
+## 2.7 GLSL
+
+Use GLSL only where required by the selected OpenGL or Vulkan graphics implementation.
+
+Avoid maintaining duplicate shaders without a genuine backend requirement.
+
+## 2.8 Metal Shading Language
+
+Design the architecture so a future macOS implementation can introduce Metal.
+
+Do not make the Windows application depend on Metal.
+
+## 2.9 Python
+
+Python is optional.
+
+Use only for:
+
+- Testing.
+- Benchmarking.
+- Development automation.
+- External utility scripts.
+
+Do not make Python mandatory for normal application operation.
+
+## 2.10 JavaScript
+
+Use for:
+
+- Build scripts.
+- Development tooling.
+- Packaging automation.
+- Supporting scripts.
+
+HTML and CSS remain the interface structure and styling technologies.
+
+---
+
+# PART 3 — CORE SOFTWARE ARCHITECTURE
+
+Build LOOKOUT as a layered, modular application.
+
+The architecture must contain the following layers.
+
+## Layer A — User Interface
+
+React + TypeScript + TSX.
+
+Responsibilities:
+
+- User interaction.
+- Workspace layout.
+- Panels.
+- Timelines.
+- Viewers.
+- Node editors.
+- Parameter controls.
+- Menus.
+- Project tabs.
+- Application notifications.
+
+The interface must not perform heavy native processing.
+
+## Layer B — Application Core
+
+TypeScript and Rust.
+
+Responsibilities:
+
+- Project lifecycle.
+- Workspace management.
+- Application state.
+- Command routing.
+- Event handling.
+- Undo and redo coordination.
+- Plugin management.
+- User settings.
+- Engine orchestration.
+
+## Layer C — Native Processing
+
+C++.
+
+Responsibilities:
+
+- Media processing.
+- Editing calculations.
+- Image processing.
+- Colour science.
+- Compositing.
+- VFX.
+- CGI.
+- Audio DSP.
+- Rendering.
+
+## Layer D — GPU Abstraction
+
+Responsibilities:
+
+- GPU discovery.
+- Device capabilities.
+- Compute backend selection.
+- Graphics backend selection.
+- GPU memory management.
+- Resource allocation.
+- GPU task scheduling.
+- Device recovery.
+
+## Layer E — Storage
+
+Responsibilities:
+
+- Project data.
+- Media references.
+- Cache.
+- Assets.
+- Proxies.
+- Render outputs.
+- Autosave.
+- Recovery.
+
+## Layer F — Platform Integration
+
+Responsibilities:
+
+- Windows desktop integration.
+- Hardware interfaces.
+- File-system access.
+- Audio devices.
+- Media acceleration.
+- Future macOS integration.
+
+All layers must communicate through defined interfaces.
+
+Avoid tightly coupling workspaces to native engine internals.
+
+---
+
+# PART 4 — NATIVE ENGINE SYSTEM
+
+Create or upgrade the following seven processing engines.
+
+1. Media Engine.
+2. Edit Engine.
+3. Colour Engine.
+4. VFX Engine.
+5. CGI Engine.
+6. Audio Engine.
+7. Deliver Engine.
+
+Each engine must have:
+
+- Clearly defined responsibilities.
+- Independent modules.
+- Input and output contracts.
+- CPU processing.
+- GPU processing where applicable.
+- Memory management.
+- Error handling.
+- Cancellation.
+- Progress reporting.
+- Performance measurements.
+- Unit tests.
+- Integration tests.
+
+The engines must share common infrastructure but maintain independent processing responsibilities.
+
+Do not create one massive engine responsible for everything.
+
+---
+
+# PART 5 — GPU ARCHITECTURE
+
+This is a foundational requirement.
+
+LOOKOUT must support NVIDIA, AMD and Intel GPUs.
+
+Do not design the entire application around NVIDIA CUDA.
+
+## 5.1 GPU abstraction
+
+Create a LOOKOUT GPU Abstraction Layer.
+
+It must detect:
+
+- GPU manufacturer.
+- GPU model.
+- Available GPU APIs.
+- VRAM capacity.
+- Available compute features.
+- Hardware decoding.
+- Hardware encoding.
+- Device availability.
+
+## 5.2 Backend selection
+
+Use appropriate backends:
+
+NVIDIA:
+- CUDA where suitable.
+- Vulkan or Direct3D 12 for supported graphics and compute workloads.
+- Supported NVIDIA hardware media acceleration.
+
+AMD:
+- Vulkan and suitable graphics or compute backends.
+- Supported hardware media acceleration.
+
+Intel:
+- Vulkan and suitable compute or graphics backends.
+- Supported hardware media acceleration.
+
+Future macOS:
+- Metal.
+- VideoToolbox.
+- Apple Silicon optimisation.
+
+The backend must be selected based on actual hardware and supported capabilities.
+
+## 5.3 CPU fallback
+
+Every essential production workflow must have a compatible CPU fallback wherever technically feasible.
+
+GPU failure must not automatically crash the application.
+
+Implement:
+
+- Device-loss handling.
+- GPU memory exhaustion handling.
+- Backend fallback.
+- Resource cleanup.
+- Recovery.
+- Diagnostic reporting.
+
+## 5.4 GPU memory
+
+Implement:
+
+- Memory pools.
+- Resource reuse.
+- Texture caching.
+- Buffer caching.
+- Memory budgeting.
+- Asynchronous transfers.
+- Cache eviction.
+- GPU synchronisation.
+
+Minimise unnecessary CPU-GPU transfers.
+
+---
+
+# PART 6 — ADAPTIVE PERFORMANCE SYSTEM
+
+Create a central LOOKOUT Performance Manager.
+
+It must continuously evaluate available system resources.
+
+Monitor:
+
+- CPU usage.
+- CPU core availability.
+- System RAM.
+- Available RAM.
+- GPU usage.
+- GPU memory.
+- Storage performance.
+- Decoder availability.
+- Encoder availability.
+- Current application workload.
+
+## 6.1 Adaptive preview
+
+Provide:
+
+- Full resolution.
+- Half resolution.
+- Quarter resolution.
+- Eighth resolution where appropriate.
+
+The system must automatically recommend or select an appropriate preview quality according to available resources.
+
+Preview-quality changes must never reduce final export quality.
+
+## 6.2 Task scheduling
+
+Implement priority-based scheduling.
+
+Priority order:
+
+1. Interactive playback.
+2. Viewer response.
+3. User interaction.
+4. Immediate timeline evaluation.
+5. Effect processing.
+6. Background cache generation.
+7. Proxy generation.
+8. Thumbnail generation.
+9. Non-urgent maintenance.
+
+Support:
+
+- Multithreading.
+- Cancellation.
+- Task dependencies.
+- Resource limits.
+- Priority adjustment.
+- Progress reporting.
+
+## 6.3 Caching
+
+Implement independent caches for:
+
+- Decoded frames.
+- Timeline frames.
+- Effects.
+- Colour grading.
+- VFX.
+- CGI previews.
+- Thumbnails.
+- Waveforms.
+- Proxies.
+- Render intermediates.
+
+Every cache must have a defined invalidation and eviction policy.
+
+## 6.4 Performance objective
+
+The application must remain responsive during expensive background operations.
+
+Prevent:
+
+- Unnecessary full-frame recomputation.
+- Excessive GPU readbacks.
+- Uncontrolled memory growth.
+- Repeated decoding.
+- Unnecessary re-rendering.
+- UI-thread blocking.
+- Audio dropouts caused by background work.
+
+Do not promise identical performance across all systems. Measure performance using defined benchmark workloads.
+
+---
+
+# PART 7 — SHARED PROJECT ARCHITECTURE
+
+All seven workspaces must use the same project system.
+
+The project must preserve:
+
+- Media references.
+- Timeline structure.
+- Clip positions.
+- Track structure.
+- Effects.
+- Colour nodes.
+- VFX graphs.
+- CGI scenes.
+- Audio sessions.
+- Export settings.
+- Plugin configurations.
+- Workspace preferences.
+
+Implement:
+
+- Versioned project format.
+- Project migration.
+- Autosave.
+- Recovery.
+- Missing-media detection.
+- Relinking.
+- Asset validation.
+- Project integrity checks.
+
+Do not silently break existing projects.
+
+Maintain backward compatibility where possible.
+
+Any unavoidable project migration must be explicit and tested.
+
+---
+
+# PART 8 — MEDIA ENGINE IMPLEMENTATION
+
+Develop a complete media management and ingestion system.
+
+Required functionality:
+
+## Import
+- Video.
+- Audio.
+- Images.
+- Image sequences.
+- 3D models.
+- Textures.
+- Supported production assets.
+- Batch import.
+
+## Decode
+- Video decoding.
+- Audio decoding.
+- Frame extraction.
+- Variable-frame-rate handling.
+- Hardware decoding.
+- Software fallback.
+
+## Asset management
+- Bins.
+- Folders.
+- Search.
+- Filtering.
+- Tags.
+- Metadata.
+- Sorting.
+- Relinking.
+- Duplicate detection.
+
+## Proxy management
+- Proxy generation.
+- Proxy replacement.
+- Proxy selection.
+- Original-media relinking.
+- Proxy resolution settings.
+- Proxy codec settings.
+
+## Preview preparation
+- Thumbnails.
+- Waveforms.
+- Metadata.
+- Frame indexes.
+- Media cache.
+
+Use FFmpeg integration for supported media formats and codecs.
+
+Ensure media decoding, colour conversion and playback are integrated with the shared pipeline.
+
+---
+
+# PART 9 — EDIT ENGINE IMPLEMENTATION
+
+Upgrade the editing engine to support professional nonlinear video editing.
+
+## Timeline
+
+Support:
+
+- Multiple video tracks.
+- Multiple audio tracks.
+- Track locking.
+- Track visibility.
+- Track muting.
+- Track solo.
+- Track grouping.
+- Nested sequences.
+- Timeline zoom.
+- Timeline navigation.
+
+## Editing operations
+
+Implement:
+
+- Insert.
+- Overwrite.
+- Append.
+- Replace.
+- Lift.
+- Extract.
+- Ripple.
+- Roll.
+- Slip.
+- Slide.
+- Trim.
+- Split.
+- Duplicate.
+- Delete.
+- Group.
+- Nest.
+
+All operations must preserve timeline consistency.
+
+## Clip controls
+
+Every clip must support:
+
+- Position.
+- Scale.
+- Rotation.
+- Anchor point.
+- Opacity.
+- Crop.
+- Blending.
+- Speed.
+- Time remapping.
+- Keyframes.
+- Audio gain.
+
+## Animation
+
+Support:
+
+- Linear keyframes.
+- Bezier keyframes.
+- Ease in.
+- Ease out.
+- Motion paths.
+- Keyframe interpolation.
+- Keyframe copying.
+- Keyframe grouping.
+
+## Masks and roto
+
+Implement:
+
+- Rectangle masks.
+- Ellipse masks.
+- Polygon masks.
+- Bezier masks.
+- Feather.
+- Expansion.
+- Inversion.
+- Tracking.
+- Animated masks.
+- Rotoscoping workflows.
+
+Masks must correctly preserve and composite image content.
+
+Do not implement a mask by simply turning the entire viewer black.
+
+## Motion processing
+
+Support:
+
+- Point tracking.
+- Planar tracking.
+- Stabilisation.
+- Optical flow where appropriate.
+- Tracking-data reuse.
+
+## Playback
+
+Implement:
+
+- Frame-accurate evaluation.
+- Playback buffering.
+- Proxy playback.
+- Cache reuse.
+- Scrubbing.
+- Audio synchronisation.
+- Dropped-frame reporting.
+
+---
+
+# PART 10 — COLOUR ENGINE IMPLEMENTATION
+
+Develop a high-precision colour processing architecture.
+
+Do not make 8-bit processing the universal internal pipeline.
+
+## Colour management
+
+Integrate a suitable professional colour-management architecture.
+
+Evaluate OpenColorIO.
+
+Support:
+
+- Input colour spaces.
+- Working colour spaces.
+- Timeline colour spaces.
+- Display transforms.
+- Output colour spaces.
+- Wide gamut.
+- HDR.
+- Linear-light processing.
+
+## Primary controls
+
+- Lift.
+- Gamma.
+- Gain.
+- Offset.
+- Exposure.
+- Contrast.
+- Pivot.
+- Temperature.
+- Tint.
+- Saturation.
+- Hue.
+
+## Secondary controls
+
+- Hue selection.
+- Saturation selection.
+- Luminance selection.
+- Qualifiers.
+- Matte refinement.
+- Power windows.
+- Window tracking.
+
+## Curves
+
+- RGB.
+- Individual colour channels.
+- Hue versus Hue.
+- Hue versus Saturation.
+- Hue versus Luminance.
+- Luminance versus Saturation.
+- Custom curves.
+
+## HDR
+
+- HDR exposure.
+- Highlights.
+- Shadows.
+- Specular.
+- Black point.
+- White point.
+
+## Node system
+
+Implement:
+
+- Serial nodes.
+- Parallel nodes.
+- Layer nodes.
+- Mixer nodes.
+- Key nodes.
+- Corrector nodes.
+- Transform nodes.
+- Colour-space nodes.
+
+Support graph validation, caching, bypass and node presets.
+
+## Scopes
+
+Implement:
+
+- Waveform.
+- RGB parade.
+- Vectorscope.
+- Histogram.
+- Gamut monitoring.
+
+## Cinematic processing
+
+Support:
+
+- Film emulation.
+- Film grain.
+- Halation.
+- Bloom.
+- Glow.
+- Highlight roll-off.
+- Sharpening.
+- Spatial noise reduction.
+- Temporal noise reduction.
+
+Every control must affect the actual processing pipeline.
+
+---
+
+# PART 11 — VFX ENGINE IMPLEMENTATION
+
+Create a professional node-based compositing and effects engine.
+
+## Node architecture
+
+Support:
+
+- Input.
+- Output.
+- Transform.
+- Colour.
+- Keying.
+- Masking.
+- Tracking.
+- Blur.
+- Distortion.
+- Lighting.
+- Particle.
+- Simulation.
+- Compositing.
+- Geometry.
+- Camera.
+- Utility.
+
+Every node must expose real processing parameters.
+
+Support:
+
+- Multiple inputs.
+- Multiple outputs.
+- Node connections.
+- Grouping.
+- Graph validation.
+- Graph caching.
+- Node bypass.
+- Presets.
+
+## Compositing
+
+Implement:
+
+- Alpha compositing.
+- Premultiplied alpha.
+- Blend modes.
+- Masks.
+- Mattes.
+- Layers.
+- Transformations.
+- 2D compositing.
+- 3D compositing.
+
+## Keying
+
+Implement:
+
+- Chroma key.
+- Luma key.
+- Colour difference.
+- Matte generation.
+- Spill suppression.
+- Despill.
+- Edge refinement.
+
+## Tracking
+
+Implement:
+
+- Point tracking.
+- Planar tracking.
+- Camera tracking.
+- Motion tracking.
+- Stabilisation.
+
+## Particles
+
+Support:
+
+- Emission.
+- Velocity.
+- Gravity.
+- Turbulence.
+- Collision.
+- Attraction.
+- Repulsion.
+- Lifetime.
+- Size.
+- Colour.
+- Trails.
+- Instancing.
+
+## Optical and lighting effects
+
+Implement:
+
+- Glow.
+- Bloom.
+- Lens flare.
+- Light streaks.
+- Light rays.
+- Motion blur.
+- Depth of field.
+- Lens distortion.
+- Chromatic aberration.
+- Volumetric lighting.
+
+## Simulations
+
+Design support for:
+
+- Rigid bodies.
+- Soft bodies.
+- Cloth.
+- Fluids.
+- Smoke.
+- Fire.
+- Gas.
+- Particles.
+- Viscosity.
+- Collision systems.
+
+Use appropriate specialised libraries where necessary.
+
+## Effect creation
+
+Allow users to:
+
+- Create custom effects.
+- Save effect presets.
+- Reuse node graphs.
+- Adjust effect parameters.
+- Organise effect categories.
+- Reuse processing configurations.
+
+---
+
+# PART 12 — CGI ENGINE IMPLEMENTATION
+
+Develop CGI as a dedicated 3D production workspace.
+
+It must not be limited to a basic Three.js demonstration.
+
+## Geometry
+
+Implement:
+
+- Mesh creation.
+- Mesh editing.
+- Vertex editing.
+- Edge editing.
+- Face editing.
+- Extrusion.
+- Bevel.
+- Subdivision.
+- Boolean operations.
+- Modifiers.
+- Procedural geometry.
+
+## Sculpting
+
+Implement:
+
+- Sculpt brushes.
+- Surface deformation.
+- Remeshing.
+- Smoothing.
+- Detail refinement.
+- Multiresolution.
+
+## UV and textures
+
+Implement:
+
+- UV unwrapping.
+- UV editing.
+- UV packing.
+- Texture painting.
+- Texture import.
+- Texture export.
+- Texture baking.
+
+## Materials
+
+Develop a node-based material system.
+
+Support:
+
+- Base colour.
+- Metallic.
+- Roughness.
+- Specular.
+- Normal.
+- Displacement.
+- Transmission.
+- Subsurface scattering.
+- Emission.
+- Opacity.
+- Procedural textures.
+- PBR workflows.
+
+## Lighting
+
+Support:
+
+- Directional.
+- Point.
+- Spot.
+- Area.
+- Environment.
+- HDRI.
+- Shadows.
+
+## Cameras
+
+Support:
+
+- Perspective.
+- Orthographic.
+- Focal length.
+- Aperture.
+- Focus distance.
+- Depth of field.
+- Camera animation.
+- Multi-camera scenes.
+
+## Animation
+
+Support:
+
+- Armatures.
+- Bones.
+- IK.
+- FK.
+- Constraints.
+- Skinning.
+- Weight painting.
+- Shape keys.
+- Animation curves.
+- Keyframes.
+
+## Simulation
+
+Support:
+
+- Rigid body.
+- Soft body.
+- Cloth.
+- Fluids.
+- Smoke.
+- Fire.
+- Particles.
+- Hair and fur workflows.
+
+## Rendering
+
+Develop:
+
+- Rasterisation.
+- PBR rendering.
+- Ray tracing where supported.
+- Path tracing where supported.
+- Global illumination solutions.
+- Reflection.
+- Refraction.
+- Volumetrics.
+- Denoising.
+- Render passes.
+- Render layers.
+- Offline rendering.
+
+Use an engine architecture with independent geometry, scene, material, animation, simulation and rendering systems.
+
+Do not implement every CGI feature as part of one monolithic renderer.
+
+---
+
+# PART 13 — AUDIO ENGINE IMPLEMENTATION
+
+Create a professional audio editing, sound design, mixing and mastering environment.
+
+## Audio processing
+
+Support:
+
+- Decoding.
+- Playback.
+- Recording.
+- Multitrack editing.
+- Waveforms.
+- Audio synchronisation.
+- Sample-accurate editing.
+
+## Mixer
+
+Implement:
+
+- Channel strips.
+- Volume.
+- Gain.
+- Pan.
+- Mute.
+- Solo.
+- Routing.
+- Buses.
+- Sends.
+- Inserts.
+- Automation.
+- Master output.
+
+## Audio effects
+
+Implement:
+
+- EQ.
+- Compression.
+- Limiting.
+- Reverb.
+- Delay.
+- Chorus.
+- Flanger.
+- Distortion.
+- Pitch processing.
+- Noise reduction.
+- Audio restoration.
+- Stereo imaging.
+
+## Plugin hosting
+
+Prepare a VST3-compatible plugin architecture where supported.
+
+Implement:
+
+- Plugin scanning.
+- Plugin loading.
+- Plugin state.
+- Parameter controls.
+- Automation.
+- Bypass.
+- Error handling.
+
+## Audio performance
+
+Support:
+
+- Low-latency playback.
+- Audio buffering.
+- Multithreaded processing.
+- Sample-rate management.
+- Device management.
+- Dropout monitoring.
+
+---
+
+# PART 14 — DELIVER ENGINE IMPLEMENTATION
+
+Develop a professional rendering and export system.
+
+## Rendering
+
+Implement:
+
+- Timeline rendering.
+- Background rendering.
+- Batch rendering.
+- Render queue.
+- Multiple render jobs.
+- Job cancellation.
+- Progress reporting.
+- Recovery.
+
+## Codec support
+
+Support appropriate builds and licensed workflows for:
+
+- H.264.
+- H.265.
+- AV1.
+- ProRes where supported and legally distributable.
+- DNxHR where supported.
+- Image sequences.
+
+## Export controls
+
+Provide:
+
+- Resolution.
+- Frame rate.
+- Bitrate.
+- Codec profile.
+- Quality.
+- Bit depth.
+- Colour space.
+- Transfer function.
+- Chroma subsampling.
+- Audio format.
+- Sample rate.
+
+## Hardware encoding
+
+Use supported hardware encoders where available.
+
+Provide reliable software fallback.
+
+## Quality control
+
+Validate:
+
+- Resolution.
+- Frame rate.
+- Duration.
+- Frame integrity.
+- Audio integrity.
+- Colour metadata.
+- Encoding status.
+
+---
+
+# PART 15 — USER INTERFACE UPGRADE
+
+The existing application must retain its professional dark graphite visual identity.
+
+Use:
+
+- Deep graphite.
+- Black surfaces.
+- Subtle transparent glass.
+- Restrained highlights.
+- Consistent typography.
+- Smooth transitions.
+- Clear panel organisation.
+
+Avoid:
+
+- Excessive decoration.
+- Unnecessary animation.
+- Opaque white navigation boxes.
+- Unnecessary blue accents.
+- Congested controls.
+- Non-functional buttons.
+
+## Seven workspaces
+
+### 1. Media
+Asset browser, bins, import, metadata, proxies and media organisation.
+
+### 2. Edit
+Timeline, viewer, tracks, clip controls, effects and inspector.
+
+### 3. Colour
+Grading viewer, node graph, wheels, curves, scopes and inspector.
+
+### 4. VFX
+Compositing viewer, node graph, effects, simulation controls and inspector.
+
+### 5. CGI
+3D viewport, scene hierarchy, geometry tools, material editor, animation timeline and rendering controls.
+
+### 6. Audio
+Multitrack timeline, mixer, effects, routing and inspector.
+
+### 7. Deliver
+Export settings, render queue, progress and output validation.
+
+Each workspace must have a specialised layout.
+
+Do not simply reuse one generic interface with different titles.
+
+## Application menus
+
+Provide:
+
+- File.
+- Windows.
+- Effects.
+- Settings.
+- Help.
+
+Export must be accessible inside File.
+
+Maintain normal operating-system controls at the top-right.
+
+Support up to five project or document tabs with correct project-state management.
+
+---
+
+# PART 16 — PLUGIN ARCHITECTURE AND REMOTE READINESS
+
+Develop a modular plugin foundation.
+
+Support:
+
+- Plugin discovery.
+- Plugin manifests.
+- Plugin versioning.
+- Compatibility checks.
+- Dependencies.
+- Installation.
+- Updating.
+- Removal.
+- Permissions.
+- Error reporting.
+- Isolation.
+
+Future plugin categories may include:
+
+- Effects.
+- Transitions.
+- Audio processors.
+- VFX tools.
+- CGI tools.
+- Codecs.
+- Export formats.
+- Remote Studio.
+
+## Remote Studio requirement
+
+The current core application must be compatible with a future Remote Studio plugin.
+
+Prepare the necessary stable interfaces for:
+
+- Application commands.
+- Project state.
+- Preview integration.
+- Device capabilities.
+- Authentication.
+- Permission management.
+- Secure sessions.
+
+Do not implement the full Remote Studio product now.
+
+Do not expose an insecure remote-control port.
+
+Remote Studio will be developed separately as a plugin in a future update.
+
+---
+
+# PART 17 — STORAGE AND PROJECT MANAGEMENT
+
+Implement:
+
+- Versioned project data.
+- Asset references.
+- Metadata database.
+- Cache storage.
+- Proxy storage.
+- Render storage.
+- Configuration storage.
+- Autosave.
+- Recovery.
+- Project migration.
+- Integrity validation.
+
+Use SQLite or an appropriate database for structured metadata where beneficial.
+
+Keep temporary caches separate from authoritative project data.
+
+Do not store the only copy of important project information in cache files.
+
+---
+
+# PART 18 — SECURITY AND STABILITY
+
+Implement:
+
+- Validated file operations.
+- Controlled native interfaces.
+- Safe memory ownership.
+- Plugin permissions.
+- Process isolation where appropriate.
+- Crash recovery.
+- Autosave.
+- Error logs.
+- Resource cleanup.
+- Project validation.
+- Secure update installation.
+
+One plugin failure must not automatically crash the entire application.
+
+---
+
+# PART 19 — TESTING AND VERIFICATION
+
+Every major feature must be tested.
+
+## Unit tests
+Test processing algorithms, data structures, parameters and calculations.
+
+## Integration tests
+Test:
+
+- TypeScript to Rust communication.
+- Rust to C++ communication.
+- Engine integration.
+- GPU backend selection.
+- Project saving and loading.
+- Media decoding.
+- Rendering.
+- Plugin interfaces.
+
+## Performance tests
+
+Measure:
+
+- Playback frame rate.
+- Timeline response.
+- Frame processing time.
+- CPU utilisation.
+- GPU utilisation.
+- RAM usage.
+- VRAM usage.
+- Render speed.
+- Audio latency.
+- Cache performance.
+
+## Hardware tests
+
+Test representative NVIDIA, AMD and Intel systems.
+
+Test integrated and dedicated graphics configurations.
+
+## Regression tests
+
+Every update must preserve existing verified functionality.
+
+Do not remove an existing feature without documenting the reason and migration path.
+
+---
+
+# PART 20 — IMPLEMENTATION STRATEGY
+
+Implement the upgrade through controlled engineering stages.
+
+## STAGE 01 — Source Audit and Architecture Validation
+
+- Inspect the entire existing project.
+- Verify all languages.
+- Verify dependencies.
+- Identify existing engines.
+- Identify missing systems.
+- Identify performance bottlenecks.
+- Map requirements to actual source files.
+- Produce the architecture report.
+
+## STAGE 02 — Core Architecture
+
+- Define module boundaries.
+- Define engine interfaces.
+- Define project contracts.
+- Define command interfaces.
+- Define event architecture.
+- Define native integration boundaries.
+
+## STAGE 03 — Native C++ and Rust Infrastructure
+
+- Introduce native build infrastructure.
+- Establish C++ and Rust communication.
+- Establish memory ownership.
+- Establish error propagation.
+- Establish versioned native interfaces.
+- Verify Windows builds.
+
+## STAGE 04 — GPU Architecture
+
+- Implement GPU discovery.
+- Implement capability detection.
+- Implement abstraction.
+- Implement backend selection.
+- Implement CPU fallback.
+- Implement GPU memory management.
+
+## STAGE 05 — Performance Architecture
+
+- Implement adaptive performance manager.
+- Implement task scheduler.
+- Implement preview-quality adaptation.
+- Implement caching.
+- Implement resource monitoring.
+
+## STAGE 06 — Shared Project Architecture
+
+- Upgrade project schemas.
+- Implement persistence.
+- Implement migration.
+- Implement autosave.
+- Implement recovery.
+- Implement shared asset management.
+
+## STAGE 07 — Media Engine
+
+Upgrade media ingestion, decoding, proxies and organisation.
+
+## STAGE 08 — Edit Engine
+
+Upgrade timeline, clip operations, animation, masks, tracking and playback.
+
+## STAGE 09 — Colour Engine
+
+Upgrade high-precision colour processing, colour management, nodes and scopes.
+
+## STAGE 10 — VFX Engine
+
+Upgrade compositing, node processing, keying, tracking, particles and simulations.
+
+## STAGE 11 — CGI Engine
+
+Upgrade geometry, materials, lighting, animation, simulation and rendering.
+
+## STAGE 12 — Audio Engine
+
+Upgrade multitrack processing, mixing, effects and plugin integration.
+
+## STAGE 13 — Deliver Engine
+
+Upgrade rendering, encoding, queues and quality validation.
+
+## STAGE 14 — Workspace Integration
+
+Integrate the seven specialised workspaces with the shared engine architecture.
+
+## STAGE 15 — Plugin Foundation
+
+Implement the plugin architecture and Remote Studio compatibility interfaces.
+
+## STAGE 16 — Cross-Platform Preparation
+
+Prepare the shared codebase for future macOS support.
+
+## STAGE 17 — Final Verification
+
+Perform:
+
+- Full build.
+- Unit tests.
+- Integration tests.
+- Regression tests.
+- Performance benchmarks.
+- Hardware compatibility checks.
+- Project compatibility checks.
+- Stability tests.
+
+These stages may require multiple implementation sessions. Do not artificially compress major engineering tasks into a single prompt.
+
+---
+
+# PART 21 — CRITICAL IMPLEMENTATION RULES
+
+1. Never rebuild the application from scratch unless explicitly authorised.
+2. Never delete working modules without an approved migration.
+3. Never replace working functionality with placeholders.
+4. Never declare a feature complete without testing it.
+5. Never use the UI as proof of engine functionality.
+6. Never make CUDA mandatory.
+7. Never make React responsible for heavy native processing.
+8. Never make all seven workspaces depend on one generic engine.
+9. Never duplicate project data unnecessarily.
+10. Never allow background processing to freeze the interface.
+11. Never ignore GPU memory limitations.
+12. Never use an 8-bit-only universal colour pipeline.
+13. Never turn the CGI workspace into only a demonstration viewport.
+14. Never silently change project formats.
+15. Never introduce AI features in this development scope.
+16. Never implement full Remote Studio functionality in this update.
+17. Never introduce unnecessary programming languages.
+18. Never change unrelated workspaces without a technical reason.
+19. Never claim support for a GPU backend that has not been built and tested.
+20. Never claim professional codec support without verifying actual codec availability and licensing.
+21. Preserve existing verified tests and add new regression coverage.
+22. Document all major architectural changes.
+23. Make the build reproducible.
+24. Maintain compatibility with the existing application wherever possible.
+
+---
+
+# PART 22 — REQUIRED REPORT AFTER EVERY IMPLEMENTATION STAGE
+
+After completing each stage, produce a report with:
+
+1. Stage objective.
+2. Source files inspected.
+3. Source files modified.
+4. New files created.
+5. Existing files preserved.
+6. Languages introduced or changed.
+7. Architecture changes.
+8. Features implemented.
+9. Features still incomplete.
+10. Tests executed.
+11. Test results.
+12. Build results.
+13. Performance results where applicable.
+14. Known limitations.
+15. Regression risks.
+16. Next recommended stage.
+
+Clearly distinguish:
+
+- Implemented.
+- Tested.
+- Verified.
+- Partially implemented.
+- Not implemented.
+
+Never report an untested feature as verified.
+
+---
+
+# FINAL OBJECTIVE
+
+Transform the existing LOOKOUT application into a professional, scalable, high-performance desktop production platform.
+
+The application must combine:
+
+- Seven specialised workspaces.
+- Dedicated native processing engines.
+- C++ computational infrastructure.
+- Rust desktop and system integration.
+- TypeScript and React application interface.
+- Multi-vendor GPU support.
+- Adaptive CPU/GPU performance.
+- Professional colour science.
+- Advanced VFX and CGI architecture.
+- Professional audio processing.
+- Reliable rendering and delivery.
+- Shared project management.
+- Modular plugin support.
+- Future remote-control compatibility.
+- Future macOS compatibility.
+
+The result must be a cohesive production application, not seven disconnected tools.
+
+**FIRST ACTION: AUDIT THE EXISTING LOOKOUT SOURCE CODE, VERIFY ITS CURRENT IMPLEMENTATION, AND PRODUCE THE ARCHITECTURE GAP REPORT. DO NOT MAKE DESTRUCTIVE CHANGES BEFORE THIS AUDIT.**
+
+After the audit, proceed with the safest implementation stage supported by the existing codebase. Preserve working functionality, verify each change and report the actual results.

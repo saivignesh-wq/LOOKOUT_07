@@ -1,0 +1,1346 @@
+# LOOKOUT PROFESSIONAL STUDIO – COMPLETE WORKSPACE, LIQUID GLASS UI AND SOFTWARE UPDATE SYSTEM UPGRADE
+
+## PROJECT CONTEXT
+
+You are working on the existing LOOKOUT professional video-editing application.
+
+The project already has:
+- React 19 + TypeScript frontend.
+- Vite development and production build system.
+- Tauri desktop application integration.
+- Existing Edit, Colour and Audio workspaces.
+- Existing video rendering and compositing engines.
+- Existing colour-science processing engine.
+- Existing audio processing engine.
+- Existing timeline and keyframe systems.
+- Existing GPU/WebGPU backend.
+- Existing liquid-glass components.
+- Existing plugin management system.
+- Existing update management system.
+
+Important existing files include:
+
+- `src/App.tsx`
+- `src/index.css`
+- `src/engine/effectsEngine.ts`
+- `src/engine/colorScience.ts`
+- `src/engine/audioEngine.ts`
+- `src/engine/renderer.ts`
+- `src/engine/webgpuBackend.ts`
+- `src/components/Timeline.tsx`
+- `src/components/ProgramMonitor.tsx`
+- `src/components/RightInspector.tsx`
+- `src/components/ColorWorkspace.tsx`
+- `src/components/AudioWorkspace.tsx`
+- `src/components/ColorWheels.tsx`
+- `src/components/CurvesEditor.tsx`
+- `src/components/ScopesPanel.tsx`
+- `src/components/AudioMixerPanel.tsx`
+- `src/components/LiquidGlassSurface.tsx`
+- `src/components/UpdatesModal.tsx`
+- `src/engine/updateManager.ts`
+- `src-tauri/src/updater.rs`
+- `src-tauri/tauri.conf.json`
+
+These are existing project components. Inspect their actual implementations before changing anything.
+
+# PRIMARY OBJECTIVE
+
+Transform LOOKOUT into a more advanced professional video editing, colour grading, motion graphics and audio post-production application.
+
+There are THREE primary workspaces:
+
+1. EDIT
+2. COLOUR
+3. AUDIO
+
+Upgrade their functionality, controls, processing capabilities and UI/UX.
+
+Additionally, implement a professional software update experience in which:
+
+1. New application updates appear inside the existing Updates section.
+2. Users can inspect all available changes before downloading.
+3. Users can download an update.
+4. The application verifies and installs the downloaded update.
+5. A professional installation interface displays the actual progress.
+6. The user can restart the application to start using the newly installed version.
+
+The entire application must maintain a consistent premium black liquid-glass visual identity.
+
+---
+
+# PART 1 – COMPLETE UI REDESIGN
+
+## 1.1 Visual identity
+
+Use a Deep Obsidian Glass design direction.
+
+The application should look like a premium professional creative workstation.
+
+Design characteristics:
+
+- Deep black and obsidian background.
+- Graphite surfaces with genuine transparency.
+- Subtle white optical reflections.
+- Smooth glass edges.
+- Layered translucent panels.
+- Professional dark typography.
+- Subtle depth and shadow.
+- Smooth interaction animations.
+- Carefully controlled highlights.
+- Minimal visual clutter.
+
+Avoid:
+- Solid grey panels.
+- Excessively white surfaces.
+- Excessive glow.
+- Bright decorative gradients.
+- Unnecessary colourful borders.
+- Excessive rounded buttons.
+- Oversized controls.
+- Inconsistent spacing.
+
+## 1.2 Genuine liquid-glass transparency
+
+The existing interface uses relatively opaque surfaces.
+
+Improve the existing `LiquidGlassSurface.tsx` and associated CSS implementation.
+
+Implement:
+
+- Actual backdrop blur.
+- Background saturation.
+- Multiple transparency levels.
+- Subtle inner reflections.
+- Thin translucent borders.
+- Light refraction-inspired edge treatments.
+- Soft shadows.
+- Layered surface depth.
+- Appropriate transparency transitions.
+
+Use `backdrop-filter: blur()` and `saturate()` where supported.
+
+Create reusable glass surface variants:
+
+1. Main workspace glass.
+2. Floating panel glass.
+3. Inspector glass.
+4. Toolbar glass.
+5. Context menu glass.
+6. Modal glass.
+7. Selection glass.
+8. Control glass.
+
+Suggested initial opacity ranges:
+
+- Main panels: 65–78%.
+- Floating panels: 45–65%.
+- Inspector surfaces: 60–75%.
+- Controls: 75–85%.
+- Context menus: 55–70%.
+
+Adjust based on readability.
+
+The panels must reveal the background naturally without compromising the visibility of text, sliders, waveforms and numerical values.
+
+## 1.3 Background
+
+Use a much darker background than the current interface.
+
+- Deep obsidian black.
+- Subtle graphite variations.
+- No unnecessary background illustrations.
+- No strong gradients.
+- No distracting textures.
+
+The background must make the translucent panels visually distinguishable.
+
+## 1.4 Global control design
+
+Standardize all controls throughout the application.
+
+Improve:
+
+- Buttons.
+- Sliders.
+- Numerical inputs.
+- Dropdowns.
+- Tabs.
+- Checkboxes.
+- Toggle switches.
+- Tooltips.
+- Popovers.
+- Context menus.
+- Scrollbars.
+- Selection boxes.
+
+Every control should use the same design language.
+
+---
+
+# PART 2 – PROFESSIONAL SLIDER AND PARAMETER SYSTEM
+
+Create a reusable precision parameter-control system.
+
+This must be shared across Edit, Colour and Audio.
+
+Features:
+
+- Smooth continuous adjustment.
+- Numerical value input.
+- Drag-based adjustment.
+- Fine adjustment using Shift + drag.
+- Double-click reset.
+- Reset-to-default button.
+- Minimum and maximum indicators.
+- Current-value indicators.
+- Keyframe activation.
+- Parameter animation.
+- Linked and unlinked parameters.
+- Smooth hover and active states.
+- Proper value formatting.
+- Unit labels.
+- Parameter grouping.
+- Tooltips explaining controls.
+
+For example:
+
+Exposure: -5 to +5 stops.
+
+Saturation: 0–200%.
+
+Opacity: 0–100%.
+
+Rotation: -360° to +360°.
+
+Frequency: Hz.
+
+All ranges should be appropriate to their respective parameters rather than using arbitrary shared values.
+
+Numerical input and slider adjustments must always remain synchronized.
+
+Avoid React performance problems when sliders are continuously moved.
+
+Use efficient state updates and requestAnimationFrame where appropriate.
+
+---
+
+# PART 3 – EDIT WORKSPACE
+
+The Edit workspace should become the primary professional editing environment.
+
+Preserve the existing overall layout:
+
+- Left media/effects browser.
+- Centre program monitor.
+- Right inspector.
+- Bottom timeline.
+
+Improve the functionality and appearance without replacing the entire architecture.
+
+## 3.1 Advanced effects system
+
+Retain all existing effects and expand their functionality.
+
+Create proper Basic and Advanced parameter sections.
+
+### Blur effects
+
+Add or expand:
+
+- Gaussian Blur.
+- Directional Blur.
+- Radial Blur.
+- Motion Blur.
+- Lens Blur.
+- Bokeh Blur.
+- Anamorphic Blur.
+
+Controls:
+
+- Radius.
+- Angle.
+- Direction.
+- Blur quality.
+- Aperture shape.
+- Blade count.
+- Rotation.
+- Falloff.
+- Threshold.
+
+### Sharpening effects
+
+Add:
+
+- Unsharp Mask.
+- High-pass sharpening.
+- Edge enhancement.
+- Detail recovery.
+
+Controls:
+
+- Amount.
+- Radius.
+- Threshold.
+- Edge protection.
+- Texture preservation.
+
+### Lighting effects
+
+Add:
+
+- Bloom.
+- Glow.
+- Lens Flare.
+- Light Rays.
+- Light Leaks.
+- Volumetric-style light effects.
+
+Controls:
+
+- Intensity.
+- Threshold.
+- Spread.
+- Radius.
+- Colour.
+- Falloff.
+- Position.
+- Blend mode.
+
+### Optical effects
+
+Add:
+
+- Chromatic Aberration.
+- Lens Distortion.
+- Vignette.
+- Film Halation.
+- Anamorphic Streaks.
+
+### Distortion effects
+
+Add:
+
+- Displacement.
+- Turbulence.
+- Wave Distortion.
+- Ripple.
+- Pixel Sorting.
+- Optical Flow-based distortion where supported.
+
+### Film effects
+
+Add:
+
+- Film Grain.
+- Film Gate Weave.
+- Film Flicker.
+- Halation.
+- Vintage Film.
+- Film Stock Emulation.
+
+Controls should include:
+
+- Grain size.
+- Grain intensity.
+- Grain response.
+- Flicker frequency.
+- Film exposure.
+- Colour response.
+
+### Effect management
+
+Every effect must support:
+
+- Individual parameter keyframes.
+- Effect masks.
+- Opacity.
+- Blend modes.
+- Effect ordering.
+- Enable/disable.
+- Before/after comparison.
+- Presets.
+- Reset.
+- Effect duplication.
+- Effect removal.
+- Non-destructive processing.
+
+IMPORTANT: Every new effect must have actual rendering or processing logic. Do not create controls that merely change their displayed values.
+
+Use the existing effects engine and renderer wherever possible.
+
+---
+
+# PART 4 – PROFESSIONAL TEXT AND MOTION GRAPHICS
+
+Upgrade the existing text and typography functionality.
+
+## 4.1 Typography controls
+
+Add:
+
+- Font family.
+- Font weight.
+- Font style.
+- Character spacing.
+- Kerning.
+- Line spacing.
+- Paragraph alignment.
+- Text wrapping.
+- Text path.
+- Character positioning.
+- Word spacing.
+- Baseline shift.
+
+## 4.2 Advanced 2D text effects
+
+Add:
+
+- Gradient fill.
+- Stroke.
+- Outline.
+- Inner shadow.
+- Outer shadow.
+- Multiple shadows.
+- Glow.
+- Bloom.
+- Texture fill.
+- Metallic finish.
+- Glass finish.
+- Reflection.
+- Refraction-inspired effects.
+- Displacement.
+- Mask-based reveals.
+
+## 4.3 Professional 3D typography
+
+Implement real 3D typography controls.
+
+Parameters:
+
+- Extrusion depth.
+- Bevel depth.
+- Bevel profile.
+- Front material.
+- Side material.
+- Bevel material.
+- Metallic value.
+- Roughness.
+- Reflection.
+- 3D lighting.
+- Shadow.
+- Perspective.
+- Camera position.
+
+Use the existing rendering architecture or a suitable 3D rendering subsystem.
+
+Do not simulate 3D extrusion using only CSS shadows.
+
+## 4.4 Text animation system
+
+Add:
+
+- Character-by-character animation.
+- Word-by-word animation.
+- Line-by-line animation.
+- Text reveal.
+- Typewriter animation.
+- Tracking animation.
+- Blur reveal.
+- 3D rotation.
+- Position animation.
+- Opacity animation.
+- Scale animation.
+- Motion-path animation.
+
+Support:
+
+- Animation duration.
+- Start delay.
+- End delay.
+- Easing.
+- Interpolation.
+- Keyframes.
+- Stagger.
+- Direction.
+- In and out animations.
+
+Create a dedicated typography animation control section.
+
+All animation controls must integrate with the existing keyframe and timeline systems.
+
+---
+
+# PART 5 – TIMELINE UPGRADE
+
+Transform the existing timeline into a professional nonlinear editing timeline.
+
+Add or improve:
+
+- Detailed time ruler.
+- Accurate timecode.
+- Better clip thumbnails.
+- Detailed audio waveforms.
+- Resizable tracks.
+- Smooth zoom.
+- Horizontal and vertical scrolling.
+- Clip trimming.
+- Ripple editing.
+- Roll editing.
+- Slip editing.
+- Slide editing.
+- Snapping.
+- Magnetic alignment.
+- Track locking.
+- Track visibility.
+- Track muting.
+- Track solo.
+- Keyframe visualization.
+- Effect indicators.
+- Transition indicators.
+- In/out markers.
+- Improved playhead.
+- Selection highlighting.
+- Drag-and-drop feedback.
+
+Add multiple timeline display densities:
+
+- Compact.
+- Balanced.
+- Expanded.
+
+Preserve existing editing behaviour and project serialization.
+
+Do not break existing timeline operations.
+
+---
+
+# PART 6 – PROGRAM MONITOR AND CANVAS
+
+Improve the existing ProgramMonitor.tsx.
+
+Add:
+
+- Fit.
+- Fill.
+- Actual size.
+- Custom zoom.
+- Pan.
+- Safe areas.
+- Grid.
+- Rulers.
+- Alignment guides.
+- Transform handles.
+- Anchor-point controls.
+- Rotation.
+- Position.
+- Scaling.
+- Full-screen preview.
+- Before/after preview.
+- Split comparison.
+- Preview quality settings.
+
+Improve the canvas interaction system.
+
+When manipulating text, images, effects or visual elements, provide accurate selection handles and transform controls.
+
+Ensure the program monitor remains responsive when the surrounding panels are resized.
+
+---
+
+# PART 7 – COLOUR WORKSPACE
+
+Expand the existing ColorWorkspace.tsx and colour-science processing engine.
+
+Do not remove the existing grading modules.
+
+## 7.1 Primary grading
+
+Provide professional controls for:
+
+- Lift.
+- Gamma.
+- Gain.
+- Offset.
+- Contrast.
+- Pivot.
+- Exposure.
+- Temperature.
+- Tint.
+- Saturation.
+- Vibrance.
+- Highlights.
+- Shadows.
+- Whites.
+- Blacks.
+
+## 7.2 Advanced colour wheels
+
+Support:
+
+- Global.
+- Shadows.
+- Midtones.
+- Highlights.
+- Offset.
+- HDR tonal zones.
+
+Improve wheel interaction, numerical controls and precision.
+
+## 7.3 RGB and advanced curves
+
+Expand:
+
+- Master RGB curve.
+- Red curve.
+- Green curve.
+- Blue curve.
+- Luma curve.
+- Hue vs Hue.
+- Hue vs Saturation.
+- Hue vs Luma.
+- Luma vs Saturation.
+- Saturation vs Saturation.
+
+Support:
+
+- Multiple control points.
+- Smooth curve interpolation.
+- Tangent control.
+- Precise numerical adjustment.
+- Reset.
+- Keyframes where appropriate.
+
+## 7.4 Advanced HSL qualification
+
+Add:
+
+- Hue range.
+- Saturation range.
+- Luminance range.
+- Softness.
+- Denoise.
+- Blur.
+- Matte refinement.
+- Highlight and shadow restrictions.
+
+Provide a visual selection and mask preview.
+
+## 7.5 Advanced colour-science formulas
+
+Implement additional mathematically defined colour operations.
+
+Prioritize:
+
+1. ACES colour transforms.
+2. Scene-referred and display-referred workflows.
+3. Logarithmic exposure processing.
+4. Per-channel tone mapping.
+5. Luminance-preserving saturation.
+6. Lab and OKLab colour operations.
+7. Hue-dependent saturation.
+8. Hue rotation.
+9. Gamut mapping.
+10. HDR tone mapping.
+11. Film response curves.
+12. Advanced white-balance adaptation.
+13. Selective tonal contrast.
+14. Colour-space conversion.
+
+Use proper transfer functions and colour-space conversions.
+
+Avoid applying operations in an inappropriate colour space.
+
+Implement numerical safeguards and prevent invalid values, clipping and NaN propagation.
+
+Do not simply add formula names to the UI. The mathematical operations must actually affect the rendered image.
+
+## 7.6 LUT management
+
+Expand the existing LUT system.
+
+Support:
+
+- 1D LUT.
+- 3D LUT.
+- `.cube` import.
+- LUT intensity.
+- LUT blending.
+- LUT comparison.
+- LUT stacking.
+- LUT management.
+- Custom LUT library.
+
+Preserve existing interpolation functionality.
+
+## 7.7 Video scopes
+
+Improve the existing scope components.
+
+Support:
+
+- Luma Waveform.
+- RGB Parade.
+- Vectorscope.
+- RGB Histogram.
+- Luma Histogram.
+- CIE chromaticity visualization.
+- HDR Waveform.
+- Skin-tone reference line.
+
+Scopes must display data from the actual processed frame.
+
+Add scale, zoom, brightness and display options.
+
+---
+
+# PART 8 – AUDIO WORKSPACE
+
+Expand the existing AudioWorkspace.tsx, AudioMixerPanel.tsx and audioEngine.ts.
+
+All new effects must be functional.
+
+## 8.1 Equalization
+
+Add:
+
+- Parametric EQ.
+- High-pass filter.
+- Low-pass filter.
+- Low shelf.
+- High shelf.
+- Bell filter.
+- Notch filter.
+- Resonant filters.
+
+Provide an interactive frequency-response graph.
+
+## 8.2 Dynamics
+
+Add:
+
+- Compressor.
+- Multiband Compressor.
+- Limiter.
+- Expander.
+- Noise Gate.
+- Transient Shaper.
+
+Controls:
+
+- Threshold.
+- Ratio.
+- Attack.
+- Release.
+- Knee.
+- Makeup Gain.
+- Sidechain.
+- Band crossover.
+
+## 8.3 Noise reduction and restoration
+
+Add:
+
+- Noise Reduction.
+- De-click.
+- De-hum.
+- De-clip.
+- Spectral Noise Suppression.
+- Background Noise Control.
+
+Use actual audio processing rather than decorative controls.
+
+## 8.4 Spatial effects
+
+Add:
+
+- Stereo Imaging.
+- Mid-Side Processing.
+- Stereo Width.
+- Binaural Panning.
+- Spatial Panning.
+- Phase Control.
+
+## 8.5 Reverb and delay
+
+Expand the existing systems with:
+
+- Room Reverb.
+- Hall Reverb.
+- Plate Reverb.
+- Convolution Reverb.
+- Ping-Pong Delay.
+- Multi-tap Delay.
+- Tempo-synchronized Delay.
+
+## 8.6 Modulation and sound design
+
+Add:
+
+- Chorus.
+- Flanger.
+- Phaser.
+- Tremolo.
+- Vibrato.
+- Tape Saturation.
+- Tube Saturation.
+- Harmonic Distortion.
+- Pitch Shifting.
+- Formant Shifting.
+
+## 8.7 Audio monitoring
+
+Add:
+
+- Frequency Spectrum Analyzer.
+- Peak Meter.
+- RMS Meter.
+- LUFS Meter.
+- Stereo Correlation Meter.
+- Phase Meter.
+- Master Bus Metering.
+
+Support:
+
+- Per-track automation.
+- Audio effect chains.
+- Track routing.
+- Master bus processing.
+- Sidechain routing.
+- Audio presets.
+
+Maintain accurate synchronization with video playback and export.
+
+Use Web Audio DSP and suitable native processing where appropriate.
+
+---
+
+# PART 9 – PROFESSIONAL WORKSPACE INTERACTION
+
+Maintain three clearly accessible workspace interfaces:
+
+EDIT | COLOUR | AUDIO
+
+Each workspace should have contextual controls.
+
+### Edit
+Media, effects, text, compositing and animation.
+
+### Colour
+Grading wheels, curves, HDR controls, qualification, LUTs and scopes.
+
+### Audio
+Mixing, effects, restoration, routing and monitoring.
+
+The interface must preserve consistent panel behaviour and visual styling.
+
+Improve panel resizing, docking, collapsing, scrolling and layout persistence.
+
+Do not unnecessarily change the existing application navigation.
+
+---
+
+# PART 10 – SOFTWARE UPDATE AND INSTALLATION SYSTEM
+
+THIS IS A CRITICAL REQUIREMENT.
+
+Upgrade the existing LOOKOUT Updates system.
+
+The project already contains:
+
+- `UpdatesModal.tsx`
+- `updateManager.ts`
+- `src-tauri/src/updater.rs`
+- `src-tauri/tauri.conf.json`
+
+Inspect these files and their existing functionality first.
+
+Extend the current system rather than introducing an unrelated updater.
+
+## 10.1 Updates interface
+
+When the user clicks Updates in the top toolbar, open a professional liquid-glass Updates interface.
+
+The interface must display all available updates before the user downloads anything.
+
+For every available update, show:
+
+- Version number.
+- Release date.
+- Update title.
+- Update description.
+- New features.
+- Improvements.
+- Bug fixes.
+- Performance improvements.
+- Security fixes, when applicable.
+- Download size, when provided by the release manifest.
+- Installation requirements, when applicable.
+
+Organize the update information into categories:
+
+1. New Features.
+2. Improvements.
+3. Performance.
+4. Bug Fixes.
+5. Security.
+6. Compatibility.
+
+Use expandable release notes.
+
+Display the current installed version separately from the available version.
+
+If multiple releases are available, show the release history in a clean chronological format.
+
+The user must be able to inspect the update information before downloading.
+
+## 10.2 Update availability states
+
+Implement proper update states:
+
+### State 1 – Checking
+
+Display:
+
+- Checking for updates.
+- Animated progress indicator.
+- Current application version.
+
+### State 2 – Up to date
+
+Display:
+
+- Installed version.
+- A clear confirmation that LOOKOUT is up to date.
+- Last successful check time.
+
+### State 3 – Update available
+
+Display:
+
+- Available version.
+- Release notes.
+- Update size if known.
+- New features and improvements.
+- Download & Install button.
+
+### State 4 – Downloading
+
+Display:
+
+- Download progress percentage.
+- Progress bar.
+- Downloaded size.
+- Total size when known.
+- Download speed when available.
+- Remaining time only when it can be reliably calculated.
+
+Provide a Cancel option only if the updater supports safe cancellation.
+
+### State 5 – Verifying
+
+Display:
+
+- Verifying downloaded update.
+- Signature verification status.
+- Package integrity status.
+
+Never skip signature or integrity validation.
+
+### State 6 – Installing
+
+Display:
+
+- Installing update.
+- Installation progress where supported.
+- Current installation stage.
+- Clear installation status.
+
+### State 7 – Restart required
+
+Display:
+
+- Update successfully installed or staged.
+- Newly installed version.
+- Restart to complete button.
+
+When appropriate, use the native Tauri updater's installation and relaunch flow.
+
+### State 8 – Error
+
+Display:
+
+- Clear error description.
+- Retry option.
+- Current installed version.
+- Diagnostic information when useful.
+
+Do not display fake progress or claim successful installation when the updater has not confirmed it.
+
+## 10.3 Download and installation behaviour
+
+When the user selects Download & Install:
+
+1. Check the available update.
+2. Download the signed update package.
+3. Show actual download progress.
+4. Verify the downloaded package.
+5. Install the update using the existing Tauri updater.
+6. Show the installation experience.
+7. Ask the user to restart if required.
+8. Relaunch LOOKOUT into the updated version.
+
+The user should not need to manually locate an installer or replace application files.
+
+The downloaded update should be installed automatically through the native update mechanism once the download and verification succeed.
+
+Do not silently install an update while the user is editing a project.
+
+If a restart is necessary, protect the user's unsaved work and require appropriate confirmation.
+
+## 10.4 Professional installation UI
+
+Create a dedicated installation experience using the LOOKOUT liquid-glass design.
+
+Design direction:
+
+- Deep black background.
+- Translucent glass installation panel.
+- Smooth progress animation.
+- Subtle white edge reflections.
+- Large installation progress indicator.
+- Clear status typography.
+- Smooth state transitions.
+- Minimal visual clutter.
+
+Suggested installation layout:
+
+LOOKOUT UPDATE
+
+Version 2.x.x
+
+[Progress indicator]
+
+Downloading update...
+
+Verifying package...
+
+Installing update...
+
+Finalizing...
+
+[Restart Application]
+
+These are examples of the stages, not fixed text. Display only the stage that accurately represents the updater's current state.
+
+Use smooth animated progress transitions without inventing progress values.
+
+The installation screen must look like a premium desktop software installer, not a generic browser loading page.
+
+## 10.5 Tauri native updater integration
+
+Use the existing native Tauri updater implementation.
+
+Inspect:
+
+- `src-tauri/src/updater.rs`
+- `src/engine/updateManager.ts`
+- `src/components/UpdatesModal.tsx`
+- `src-tauri/tauri.conf.json`
+- `src-tauri/Cargo.toml`
+- Relevant Tauri capabilities and permissions.
+
+Verify compatibility with the installed Tauri version.
+
+Use the appropriate native updater APIs, such as the supported update-checking, download and installation methods.
+
+Requirements:
+
+- Proper update endpoint configuration.
+- Version comparison.
+- Signed update packages.
+- Public-key verification.
+- Secure update manifest.
+- Download progress events.
+- Installation status.
+- Error handling.
+- Relaunch integration.
+
+Never embed private signing keys in the frontend, repository or distributed application.
+
+Use environment variables and a secure release-signing workflow.
+
+Do not bypass signature verification.
+
+Do not pretend that an update can be installed by simply downloading a ZIP file and replacing frontend assets.
+
+Use native Tauri update packages and their supported installation mechanism.
+
+## 10.6 Update release publishing workflow
+
+The update system must also be ready for actual future releases.
+
+Design a release workflow:
+
+1. Update the application version.
+2. Build the frontend.
+3. Build the Windows desktop application.
+4. Generate the required signed updater artifacts.
+5. Generate the release manifest.
+6. Upload artifacts to the configured update hosting endpoint.
+7. Publish release notes.
+8. Make the update discoverable through the application's Updates section.
+
+Do not hardcode fictional release URLs or version information.
+
+Inspect the existing configuration and use its actual update infrastructure if configured.
+
+If the release endpoint, signing keys or hosting credentials are not configured, implement the integration points and document exactly what needs to be configured.
+
+Do not claim the updater is production-ready until a real signed update has been tested end-to-end.
+
+## 10.7 Browser and development fallback
+
+When LOOKOUT runs in a normal browser or development environment:
+
+- Do not attempt to execute native installation.
+- Display an appropriate desktop-only installation message.
+- Allow developers to test update UI using clearly labelled mock data.
+- Never confuse mock update status with real installation status.
+
+Actual downloads and installation must be performed through the native desktop updater.
+
+---
+
+# PART 11 – PROJECT COMPATIBILITY AND DATA SAFETY
+
+This update must not damage existing LOOKOUT projects.
+
+Preserve:
+
+- Existing project files.
+- Media references.
+- Timeline structure.
+- Track information.
+- Keyframes.
+- Effect settings.
+- Colour grading settings.
+- Audio settings.
+- LUT references.
+- Plugin configurations.
+- Export configurations.
+
+When adding new parameters, use safe defaults and project schema migration.
+
+Existing projects must continue to open correctly.
+
+Do not remove or rename existing project properties without a migration strategy.
+
+Before changing data formats, implement backward compatibility.
+
+Ensure that application updates do not delete user projects, media or saved work.
+
+---
+
+# PART 12 – PERFORMANCE AND GPU OPTIMIZATION
+
+Improve performance without compromising rendering quality.
+
+Requirements:
+
+- GPU acceleration where supported.
+- WebGPU backend fallback.
+- Efficient CPU fallback.
+- Efficient React rendering.
+- requestAnimationFrame for interactive controls.
+- Preview-resolution scaling.
+- Full-quality export processing.
+- Caching of expensive operations.
+- Efficient audio graph processing.
+- Avoid unnecessary memory allocations.
+- Resource cleanup.
+- Video/audio synchronization.
+- Efficient timeline rendering.
+
+Do not make unsupported claims about GPU acceleration.
+
+If a particular operation is CPU-based, identify it rather than presenting it as GPU accelerated.
+
+Preserve the existing renderer and backend architecture.
+
+---
+
+# PART 13 – TESTING AND QUALITY ASSURANCE
+
+Test every major area after implementation.
+
+## UI tests
+
+- Transparency.
+- Glass surfaces.
+- Sliders.
+- Numerical inputs.
+- Tooltips.
+- Resizable panels.
+- Scrolling.
+- Workspace switching.
+- Responsive layout.
+
+## Edit tests
+
+- All existing effects.
+- Newly added effects.
+- Text controls.
+- 3D typography.
+- Animation.
+- Keyframes.
+- Timeline editing.
+- Preview rendering.
+- Export rendering.
+
+## Colour tests
+
+- RGB curves.
+- Colour wheels.
+- HSL qualification.
+- LUT import.
+- Colour-space conversion.
+- HDR operations.
+- Scopes.
+- Preview/export consistency.
+
+## Audio tests
+
+- EQ.
+- Compression.
+- Reverb.
+- Delay.
+- Modulation.
+- Noise reduction.
+- Stereo processing.
+- Audio meters.
+- Playback synchronization.
+- Export audio.
+
+## Update tests
+
+- No update available.
+- Update available.
+- Release notes display.
+- Download initiation.
+- Download progress.
+- Signature verification.
+- Installation.
+- Restart.
+- Failed download.
+- Invalid signature.
+- Network failure.
+- Interrupted download.
+- Recovery after failure.
+- Existing project preservation.
+
+Perform actual Windows desktop updater testing with signed test releases before declaring installation complete.
+
+---
+
+# PART 14 – DEVELOPMENT RULES
+
+These instructions are mandatory.
+
+1. Inspect the existing source code before modifying it.
+2. Preserve existing working features.
+3. Do not rebuild the application from scratch.
+4. Do not replace functional systems with visual mockups.
+5. Do not add controls without connecting them to actual functionality.
+6. Reuse existing components and engines where possible.
+7. Avoid unnecessary dependencies.
+8. Maintain TypeScript type safety.
+9. Keep frontend and native responsibilities properly separated.
+10. Preserve project compatibility.
+11. Maintain the existing Tauri architecture.
+12. Do not expose API keys or signing credentials.
+13. Do not fabricate download or installation progress.
+14. Do not remove existing application functionality.
+15. Test all three workspaces and the update system.
+
+Implement changes incrementally.
+
+After each major stage:
+- Run TypeScript checks.
+- Run relevant existing tests.
+- Fix errors.
+- Run the production build.
+- Verify that existing features still work.
+
+Do not stop after redesigning the interface.
+
+The actual processing engines and update installation system must work.
+
+---
+
+# FINAL EXPECTED RESULT
+
+LOOKOUT should become a professional creative workstation with:
+
+**EDIT**
+- Advanced video editing.
+- Professional effects.
+- Advanced typography.
+- Motion graphics.
+- Compositing.
+- Professional timeline and canvas.
+
+**COLOUR**
+- Advanced colour science.
+- Professional grading.
+- RGB and perceptual colour operations.
+- HDR processing.
+- Advanced scopes.
+- Professional LUT management.
+
+**AUDIO**
+- Advanced sound effects.
+- Professional equalization.
+- Dynamics processing.
+- Noise reduction.
+- Spatial audio.
+- Audio analysis and mixing.
+
+**UI**
+- Deep black obsidian theme.
+- Genuine liquid-glass transparency.
+- Premium precision controls.
+- Professional panels.
+- Smooth interactions.
+- Consistent design language.
+
+**UPDATES**
+- Available updates shown in the existing Updates section.
+- Complete release notes before download.
+- Actual update downloads.
+- Signature and integrity verification.
+- Native installation.
+- Professional installation interface.
+- Restart into the new version.
+- Safe preservation of projects and user data.
+
+## FINAL PRIORITY
+
+The result must be a genuinely functional professional application, not merely an attractive UI prototype.
+
+Preserve the existing LOOKOUT architecture and improve it systematically.
+
+The three workspaces must share a unified professional liquid-glass design.
+
+The Updates section must become a real software update and installation experience using the existing Tauri infrastructure.
+
+Complete the implementation, validate the functionality and provide a clear summary of:
+
+1. Features implemented.
+2. Existing features improved.
+3. New processing formulas and effects.
+4. UI improvements.
+5. Update and installation functionality.
+6. Tests performed.
+7. Remaining configuration requirements.
+8. Any functionality that could not be completed.
